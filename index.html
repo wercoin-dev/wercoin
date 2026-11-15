@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Werccoin</title>
+<script src="https://telegram.org"></script>
+<style>
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+  body { margin: 0; background: #0d0f17; color: #fff; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  .header { text-align: center; padding: 20px 10px 10px; }
+  .balance-title { font-size: 14px; color: #8b949e; text-transform: uppercase; letter-spacing: 1px; }
+  .balance { font-size: 42px; font-weight: 800; color: #ffd700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.4); margin-top: 5px; }
+  .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; overflow-y: auto; }
+  .tab { display: none; width: 100%; max-width: 400px; flex-direction: column; align-items: center; }
+  .tab.active { display: flex; }
+  .coin-wrap { position: relative; margin: 20px 0; }
+  .coin { width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffe866, #d49b00); border: 8px solid #b38000; box-shadow: 0 0 40px rgba(255, 200, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.6); display: flex; align-items: center; justify-content: center; font-size: 90px; font-weight: 900; color: #5c3d00; cursor: pointer; transition: transform 0.08s; }
+  .coin:active { transform: scale(0.93); }
+  .plus-one { position: absolute; font-size: 28px; font-weight: bold; color: #fff; pointer-events: none; animation: floatUp 0.8s ease-out forwards; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+  @keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-90px); } }
+  .energy-box { width: 100%; max-width: 320px; margin-top: 20px; }
+  .energy-text { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; color: #ccc; }
+  .energy-bar { width: 100%; height: 12px; background: #1f2433; border-radius: 6px; overflow: hidden; }
+  .energy-fill { height: 100%; background: linear-gradient(90deg, #ff9900, #ffd700); width: 100%; transition: width 0.2s; }
+  .card { background: #161b26; border: 1px solid #283044; border-radius: 14px; padding: 15px; width: 100%; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .btn { background: #ffd700; color: #000; border: none; padding: 10px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+  .btn:disabled { background: #333; color: #777; }
+  .nav { display: flex; background: #161b26; border-top: 1px solid #283044; padding: 10px; justify-content: space-around; }
+  .nav-btn { background: none; border: none; color: #8b949e; font-size: 14px; font-weight: 600; cursor: pointer; padding: 8px 16px; border-radius: 8px; }
+  .nav-btn.active { color: #ffd700; background: rgba(255, 215, 0, 0.1); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="balance-title">Баланс Werccoin</div>
+    <div class="balance" id="balance">0</div>
+  </div>
+
+  <div class="content">
+    <div id="tab-tap" class="tab active">
+      <div class="coin-wrap" id="coin-wrap">
+        <div class="coin" id="coin">W</div>
+      </div>
+      <div class="energy-box">
+        <div class="energy-text"><span>⚡ Энергия</span><span id="energy-val">1000 / 1000</span></div>
+        <div class="energy-bar"><div class="energy-fill" id="energy-fill"></div></div>
+      </div>
+    </div>
+
+    <div id="tab-boost" class="tab">
+      <div class="card">
+        <div><b>Сила клика (+1)</b><br><small style="color:#8b949e">Уровень: <span id="lvl-tap">1</span></small></div>
+        <button class="btn" id="buy-tap" onclick="buyTap()">100 W</button>
+      </div>
+      <div class="card">
+        <div><b>Запас энергии (+500)</b><br><small style="color:#8b949e">Макс: <span id="max-en">1000</span></small></div>
+        <button class="btn" id="buy-en" onclick="buyEn()">200 W</button>
+      </div>
+    </div>
+
+    <div id="tab-market" class="tab">
+      <div class="card" style="flex-direction:column; align-items:flex-start; gap:10px;">
+        <b>P2P Рынок (Демо-режим)</b>
+        <small style="color:#8b949e">Здесь игроки смогут продавать Werccoin за TON/USDT после подключения кошельков.</small>
+        <button class="btn" style="width:100%" onclick="sellMock()">Выставить 500 W за 1 TON</button>
+      </div>
+      <div id="orders" style="width:100%"></div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="switchTab('tap', this)">🪙 Тапать</button>
+    <button class="nav-btn" onclick="switchTab('boost', this)">🚀 Бусты</button>
+    <button class="nav-btn" onclick="switchTab('market', this)">💱 Рынок</button>
+  </div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.expand();
+
+  let coins = Number(localStorage.getItem('w_coins')) || 0;
+  let tapPower = Number(localStorage.getItem('w_tap')) || 1;
+  let maxEnergy = Number(localStorage.getItem('w_max_en')) || 1000;
+  let energy = Number(localStorage.getItem('w_en')) || maxEnergy;
+  let tapCost = tapPower * 100;
+  let enCost = (maxEnergy / 500) * 100;
+
+  function updateUI() {
+    document.getElementById('balance').innerText = Math.floor(coins);
+    document.getElementById('energy-val').innerText = `${Math.floor(energy)} / ${maxEnergy}`;
+    document.getElementById('energy-fill').style.width = `${(energy / maxEnergy) * 100}%`;
+    document.getElementById('lvl-tap').innerText = tapPower;
+    document.getElementById('max-en').innerText = maxEnergy;
+    document.getElementById('buy-tap').innerText = `${tapCost} W`;
+    document.getElementById('buy-en').innerText = `${enCost} W`;
+    document.getElementById('buy-tap').disabled = coins < tapCost;
+    document.getElementById('buy-en').disabled = coins < enCost;
+    localStorage.setItem('w_coins', coins);
+    localStorage.setItem('w_tap', tapPower);
+    localStorage.setItem('w_max_en', maxEnergy);
+    localStorage.setItem('w_en', energy);
+  }
+
+  document.getElementById('coin').addEventListener('pointerdown', (e) => {
+    if (energy < tapPower) return;
+    coins += tapPower;
+    energy -= tapPower;
+    if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+    
+    const el = document.createElement('div');
+    el.className = 'plus-one';
+    el.innerText = `+${tapPower}`;
+    el.style.left = `${e.offsetX}px`;
+    el.style.top = `${e.offsetY}px`;
+    document.getElementById('coin-wrap').appendChild(el);
+    setTimeout(() => el.remove(), 800);
+    updateUI();
+  });
+
+  setInterval(() => {
+    if (energy < maxEnergy) { energy = Math.min(maxEnergy, energy + 2); updateUI(); }
+  }, 1000);
+
+  function buyTap() { if (coins >= tapCost) { coins -= tapCost; tapPower++; tapCost = tapPower * 100; updateUI(); } }
+  function buyEn() { if (coins >= enCost) { coins -= enCost; maxEnergy += 500; enCost = (maxEnergy / 500) * 100; updateUI(); } }
+
+  function sellMock() {
+    if (coins < 500) { alert('Нужно минимум 500 Werccoin!'); return; }
+    coins -= 500;
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = `<div><b>Лот: 500 W</b><br><small style="color:#ffd700">Цена: 1 TON</small></div><span style="color:#4ade80">Активен</span>`;
+    document.getElementById('orders').prepend(div);
+    updateUI();
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+  updateUI();
+</script>
+</body>
+  </html>
+  
