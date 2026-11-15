@@ -4,30 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Werccoin</title>
-<script src="https://telegram.org"></script>
 <style>
-  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+  * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; font-family: sans-serif; }
   body { margin: 0; background: #0d0f17; color: #fff; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-  .header { text-align: center; padding: 20px 10px 10px; }
-  .balance-title { font-size: 14px; color: #8b949e; text-transform: uppercase; letter-spacing: 1px; }
-  .balance { font-size: 42px; font-weight: 800; color: #ffd700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.4); margin-top: 5px; }
-  .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; overflow-y: auto; }
+  .header { text-align: center; padding: 12px 10px 5px; }
+  .balance-title { font-size: 12px; color: #8b949e; text-transform: uppercase; }
+  .balance { font-size: 36px; font-weight: 800; color: #ffd700; margin-top: 2px; }
+  .content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 10px 14px; overflow-y: auto; }
   .tab { display: none; width: 100%; max-width: 400px; flex-direction: column; align-items: center; }
   .tab.active { display: flex; }
-  .coin-wrap { position: relative; margin: 20px 0; }
-  .coin { width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffe866, #d49b00); border: 8px solid #b38000; box-shadow: 0 0 40px rgba(255, 200, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.6); display: flex; align-items: center; justify-content: center; font-size: 90px; font-weight: 900; color: #5c3d00; cursor: pointer; transition: transform 0.08s; }
+  .coin { width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffe866, #d49b00); border: 8px solid #b38000; box-shadow: 0 0 35px rgba(255, 200, 0, 0.4); display: flex; align-items: center; justify-content: center; font-size: 80px; font-weight: 900; color: #5c3d00; cursor: pointer; margin-top: 20px; }
   .coin:active { transform: scale(0.93); }
-  .plus-one { position: absolute; font-size: 28px; font-weight: bold; color: #fff; pointer-events: none; animation: floatUp 0.8s ease-out forwards; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
-  @keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-90px); } }
-  .energy-box { width: 100%; max-width: 320px; margin-top: 20px; }
+  .energy-box { width: 100%; max-width: 320px; margin-top: 25px; }
   .energy-text { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; color: #ccc; }
   .energy-bar { width: 100%; height: 12px; background: #1f2433; border-radius: 6px; overflow: hidden; }
-  .energy-fill { height: 100%; background: linear-gradient(90deg, #ff9900, #ffd700); width: 100%; transition: width 0.2s; }
-  .card { background: #161b26; border: 1px solid #283044; border-radius: 14px; padding: 15px; width: 100%; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-  .btn { background: #ffd700; color: #000; border: none; padding: 10px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+  .energy-fill { height: 100%; background: #ffd700; width: 100%; }
+  .card { background: #161b26; border: 1px solid #283044; border-radius: 14px; padding: 14px; width: 100%; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .game-box { background: #161b26; border: 1px solid #283044; border-radius: 14px; padding: 12px; width: 100%; margin-bottom: 10px; text-align: center; }
+  .bet-panel { background: #1c2230; border: 1px solid #ffd700; border-radius: 14px; padding: 10px; width: 100%; margin-bottom: 10px; text-align: center; }
+  .bet-row { display: flex; justify-content: center; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+  .bet-chip { background: #283044; color: #fff; border: 1px solid #3c4763; padding: 6px 10px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
+  .bet-chip.active { background: #ffd700; color: #000; border-color: #ffd700; }
+  .bet-input { width: 90px; background: #0d0f17; border: 1px solid #3c4763; color: #ffd700; font-weight: bold; border-radius: 8px; padding: 6px; text-align: center; font-size: 14px; user-select: auto; }
+  .btn { background: #ffd700; color: #000; border: none; padding: 9px 14px; border-radius: 10px; font-weight: bold; cursor: pointer; margin: 3px; font-size: 14px; }
   .btn:disabled { background: #333; color: #777; }
-  .nav { display: flex; background: #161b26; border-top: 1px solid #283044; padding: 10px; justify-content: space-around; }
-  .nav-btn { background: none; border: none; color: #8b949e; font-size: 14px; font-weight: 600; cursor: pointer; padding: 8px 16px; border-radius: 8px; }
+  .btn-green { background: #22c55e; color: #000; border: none; padding: 9px 14px; border-radius: 10px; font-weight: bold; cursor: pointer; margin: 3px; font-size: 14px; }
+  .btn-sec { background: #283044; color: #fff; border: none; padding: 9px 14px; border-radius: 10px; font-weight: bold; cursor: pointer; margin: 3px; font-size: 14px; }
+  .mines-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 210px; margin: 10px auto; }
+  .mine-cell { height: 52px; background: #22293a; border: 1px solid #354059; border-radius: 10px; font-size: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .mine-cell.open { background: #121620; border-color: #ffd700; }
+  .mine-cell.boom { background: #451a1a; border-color: #ef4444; }
+  .nav { display: flex; background: #161b26; border-top: 1px solid #283044; padding: 8px 4px; justify-content: space-around; }
+  .nav-btn { background: none; border: none; color: #8b949e; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
   .nav-btn.active { color: #ffd700; background: rgba(255, 215, 0, 0.1); }
 </style>
 </head>
@@ -36,12 +44,9 @@
     <div class="balance-title">Баланс Werccoin</div>
     <div class="balance" id="balance">0</div>
   </div>
-
   <div class="content">
     <div id="tab-tap" class="tab active">
-      <div class="coin-wrap" id="coin-wrap">
-        <div class="coin" id="coin">W</div>
-      </div>
+      <div class="coin" id="coin">W</div>
       <div class="energy-box">
         <div class="energy-text"><span>⚡ Энергия</span><span id="energy-val">1000 / 1000</span></div>
         <div class="energy-bar"><div class="energy-fill" id="energy-fill"></div></div>
@@ -50,20 +55,59 @@
 
     <div id="tab-boost" class="tab">
       <div class="card">
-        <div><b>Сила клика (+1)</b><br><small style="color:#8b949e">Уровень: <span id="lvl-tap">1</span></small></div>
-        <button class="btn" id="buy-tap" onclick="buyTap()">100 W</button>
+        <div><b>Сила клика (+1)</b><br><small style="color:#8b949e">Ур. <span id="lvl-tap">1</span> / 20</small></div>
+        <button class="btn" id="buy-tap" onclick="buyTap()">150 W</button>
       </div>
       <div class="card">
-        <div><b>Запас энергии (+500)</b><br><small style="color:#8b949e">Макс: <span id="max-en">1000</span></small></div>
-        <button class="btn" id="buy-en" onclick="buyEn()">200 W</button>
+        <div><b>Запас энергии (+500)</b><br><small style="color:#8b949e">Ур. <span id="lvl-en">1</span> / 15</small></div>
+        <button class="btn" id="buy-en" onclick="buyEn()">250 W</button>
+      </div>
+    </div>
+
+    <div id="tab-games" class="tab">
+      <div class="bet-panel">
+        <div style="font-size:13px; color:#ffd700; font-weight:bold;">Ваша ставка: <span id="current-bet-lbl">50</span> W</div>
+        <div class="bet-row">
+          <button class="bet-chip active" onclick="setBet(50, this)">50</button>
+          <button class="bet-chip" onclick="setBet(100, this)">100</button>
+          <button class="bet-chip" onclick="setBet(200, this)">200</button>
+          <button class="bet-chip" onclick="setBet(1000, this)">1000</button>
+          <button class="bet-chip" onclick="setBet('all', this)">Всё</button>
+          <input type="number" id="custom-bet" class="bet-input" placeholder="Своя" oninput="setCustomBet(this.value)">
+        </div>
+      </div>
+
+      <div class="game-box">
+        <b>💣 Минное поле</b>
+        <div id="mines-status" style="color:#8b949e; font-size:13px; margin-top:4px;">3 мины на поле 3×3</div>
+        <div class="mines-grid" id="mines-grid"></div>
+        <button class="btn" id="mines-start" onclick="startMines()">Играть</button>
+        <button class="btn-green" id="mines-cashout" style="display:none;" onclick="cashoutMines()">Забрать</button>
+      </div>
+
+      <div class="game-box">
+        <b>🪙 Орел или Решка (x2)</b>
+        <div id="flip-status" style="color:#8b949e; font-size:13px; margin:6px 0;">Угадайте сторону монеты</div>
+        <button class="btn" onclick="playFlip('Орел')">🦅 Орел</button>
+        <button class="btn" onclick="playFlip('Решка')">🪙 Решка</button>
+      </div>
+
+      <div class="game-box">
+        <b>🃏 Блэкджек (x2)</b>
+        <div id="bj-status" style="color:#8b949e; font-size:13px; margin:6px 0;">Наберите ближе к 21, чем дилер</div>
+        <div id="bj-scores" style="font-size:15px; font-weight:bold; margin-bottom:6px;"></div>
+        <button class="btn" id="bj-start" onclick="startBJ()">Играть</button>
+        <div id="bj-controls" style="display:none;">
+          <button class="btn" onclick="hitBJ()">Ещё карту</button>
+          <button class="btn-sec" onclick="standBJ()">Хватит</button>
+        </div>
       </div>
     </div>
 
     <div id="tab-market" class="tab">
       <div class="card" style="flex-direction:column; align-items:flex-start; gap:10px;">
-        <b>P2P Рынок (Демо-режим)</b>
-        <small style="color:#8b949e">Здесь игроки смогут продавать Werccoin за TON/USDT после подключения кошельков.</small>
-        <button class="btn" style="width:100%" onclick="sellMock()">Выставить 500 W за 1 TON</button>
+        <b>P2P Рынок (Демо)</b>
+        <button class="btn" style="width:100%" onclick="sellMock()">Выставить 5000 W за 1 TON</button>
       </div>
       <div id="orders" style="width:100%"></div>
     </div>
@@ -72,77 +116,211 @@
   <div class="nav">
     <button class="nav-btn active" onclick="switchTab('tap', this)">🪙 Тапать</button>
     <button class="nav-btn" onclick="switchTab('boost', this)">🚀 Бусты</button>
+    <button class="nav-btn" onclick="switchTab('games', this)">🎰 Игры</button>
     <button class="nav-btn" onclick="switchTab('market', this)">💱 Рынок</button>
   </div>
 
 <script>
-  const tg = window.Telegram.WebApp;
-  tg.expand();
-
   let coins = Number(localStorage.getItem('w_coins')) || 0;
-  let tapPower = Number(localStorage.getItem('w_tap')) || 1;
-  let maxEnergy = Number(localStorage.getItem('w_max_en')) || 1000;
+  let tapLvl = Number(localStorage.getItem('w_tap_lvl')) || 1;
+  let enLvl = Number(localStorage.getItem('w_en_lvl')) || 1;
+  let maxEnergy = 1000 + (enLvl - 1) * 500;
   let energy = Number(localStorage.getItem('w_en')) || maxEnergy;
-  let tapCost = tapPower * 100;
-  let enCost = (maxEnergy / 500) * 100;
+  let currentBet = 50;
+
+  function getTapCost() { return Math.floor(150 * Math.pow(2.5, tapLvl - 1)); }
+  function getEnCost() { return Math.floor(250 * Math.pow(2.4, enLvl - 1)); }
 
   function updateUI() {
     document.getElementById('balance').innerText = Math.floor(coins);
-    document.getElementById('energy-val').innerText = `${Math.floor(energy)} / ${maxEnergy}`;
-    document.getElementById('energy-fill').style.width = `${(energy / maxEnergy) * 100}%`;
-    document.getElementById('lvl-tap').innerText = tapPower;
-    document.getElementById('max-en').innerText = maxEnergy;
-    document.getElementById('buy-tap').innerText = `${tapCost} W`;
-    document.getElementById('buy-en').innerText = `${enCost} W`;
-    document.getElementById('buy-tap').disabled = coins < tapCost;
-    document.getElementById('buy-en').disabled = coins < enCost;
+    document.getElementById('energy-val').innerText = Math.floor(energy) + ' / ' + maxEnergy;
+    document.getElementById('energy-fill').style.width = ((energy / maxEnergy) * 100) + '%';
+    
+    document.getElementById('lvl-tap').innerText = tapLvl;
+    document.getElementById('lvl-en').innerText = enLvl;
+    
+    const tBtn = document.getElementById('buy-tap');
+    const eBtn = document.getElementById('buy-en');
+    if (tapLvl >= 20) { tBtn.innerText = 'МАКС'; tBtn.disabled = true; }
+    else { tBtn.innerText = getTapCost() + ' W'; tBtn.disabled = coins < getTapCost(); }
+    
+    if (enLvl >= 15) { eBtn.innerText = 'МАКС'; eBtn.disabled = true; }
+    else { eBtn.innerText = getEnCost() + ' W'; eBtn.disabled = coins < getEnCost(); }
+
     localStorage.setItem('w_coins', coins);
-    localStorage.setItem('w_tap', tapPower);
-    localStorage.setItem('w_max_en', maxEnergy);
+    localStorage.setItem('w_tap_lvl', tapLvl);
+    localStorage.setItem('w_en_lvl', enLvl);
     localStorage.setItem('w_en', energy);
   }
 
-  document.getElementById('coin').addEventListener('pointerdown', (e) => {
-    if (energy < tapPower) return;
-    coins += tapPower;
-    energy -= tapPower;
-    if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-    
-    const el = document.createElement('div');
-    el.className = 'plus-one';
-    el.innerText = `+${tapPower}`;
-    el.style.left = `${e.offsetX}px`;
-    el.style.top = `${e.offsetY}px`;
-    document.getElementById('coin-wrap').appendChild(el);
-    setTimeout(() => el.remove(), 800);
+  document.getElementById('coin').onclick = function() {
+    if (energy < tapLvl) return;
+    coins += tapLvl;
+    energy -= tapLvl;
     updateUI();
-  });
+  };
 
-  setInterval(() => {
+  setInterval(function() {
     if (energy < maxEnergy) { energy = Math.min(maxEnergy, energy + 2); updateUI(); }
   }, 1000);
 
-  function buyTap() { if (coins >= tapCost) { coins -= tapCost; tapPower++; tapCost = tapPower * 100; updateUI(); } }
-  function buyEn() { if (coins >= enCost) { coins -= enCost; maxEnergy += 500; enCost = (maxEnergy / 500) * 100; updateUI(); } }
-
-  function sellMock() {
-    if (coins < 500) { alert('Нужно минимум 500 Werccoin!'); return; }
-    coins -= 500;
-    const div = document.createElement('div');
-    div.className = 'card';
-    div.innerHTML = `<div><b>Лот: 500 W</b><br><small style="color:#ffd700">Цена: 1 TON</small></div><span style="color:#4ade80">Активен</span>`;
-    document.getElementById('orders').prepend(div);
-    updateUI();
+  function buyTap() {
+    let cost = getTapCost();
+    if (coins >= cost && tapLvl < 20) { coins -= cost; tapLvl++; updateUI(); }
   }
+  function buyEn() {
+    let cost = getEnCost();
+Используйте код с осторожностью.
+if (coins >= cost && enLvl < 15) { coins -= cost; enLvl++; maxEnergy += 500; updateUI(); }
+}
+// --- УПРАВЛЕНИЕ СТАВКОЙ ---
+function setBet(val, btn) {
+document.querySelectorAll('.bet-chip').forEach(b => b.classList.remove('active'));
+if (btn) btn.classList.add('active');
+document.getElementById('custom-bet').value = '';
+currentBet = (val === 'all') ? Math.max(10, Math.floor(coins)) : val;
+document.getElementById('current-bet-lbl').innerText = currentBet;
+}
+function setCustomBet(val) {
+document.querySelectorAll('.bet-chip').forEach(b => b.classList.remove('active'));
+let num = Math.floor(Number(val));
+currentBet = num > 0 ? num : 10;
+document.getElementById('current-bet-lbl').innerText = currentBet;
+}
+function checkBet() {
+if (currentBet < 10) { alert('Минимальная ставка 10 W!'); return false; }
+if (coins < currentBet) { alert('Недостаточно монет для ставки ' + currentBet + ' W!'); return false; }
+return true;
+}
+// --- МИННОЕ ПОЛЕ ---
+let minesActive = false, minesList = [], minesOpened = 0, minesBet = 0, minesPrize = 0;
+const mults = [1, 1.3, 1.8, 2.5, 3.5, 5.0, 8.0];
+function renderGrid(reveal) {
+const grid = document.getElementById('mines-grid');
+grid.innerHTML = '';
+for (let i = 0; i < 9; i++) {
+const cell = document.createElement('div');
+cell.className = 'mine-cell';
+if (reveal && minesList.includes(i)) { cell.innerText = '💣'; cell.classList.add('boom'); }
+else if (reveal) { cell.innerText = '💎'; }
+else { cell.innerText = '❓'; cell.onclick = function() { clickMine(i, cell); }; }
+grid.appendChild(cell);
+}
+}
+renderGrid(false);
+function startMines() {
+if (!checkBet()) return;
+minesBet = currentBet;
+coins -= minesBet;
+updateUI();
+minesActive = true;
+minesOpened = 0;
+minesPrize = minesBet;
+minesList = [];
+while (minesList.length < 3) {
+let r = Math.floor(Math.random() * 9);
+if (!minesList.includes(r)) minesList.push(r);
+}
+renderGrid(false);
+document.getElementById('mines-start').style.display = 'none';
+document.getElementById('mines-cashout').style.display = 'inline-block';
+document.getElementById('mines-cashout').innerText = 'Забрать ' + minesPrize + ' W';
+document.getElementById('mines-status').innerText = 'Ставка: ' + minesBet + ' W. Открывайте!';
+}
+function clickMine(idx, el) {
+if (!minesActive || el.classList.contains('open')) return;
+if (minesList.includes(idx)) {
+minesActive = false;
+renderGrid(true);
+document.getElementById('mines-status').innerText = 'Бум! Вы проиграли ' + minesBet + ' W 💥';
+document.getElementById('mines-cashout').style.display = 'none';
+document.getElementById('mines-start').style.display = 'inline-block';
+} else {
+el.classList.add('open');
+el.innerText = '💎';
+minesOpened++;
+minesPrize = Math.floor(minesBet * mults[minesOpened]);
+document.getElementById('mines-cashout').innerText = 'Забрать ' + minesPrize + ' W';
+if (minesOpened === 6) cashoutMines();
+}
+}
+function cashoutMines() {
+if (!minesActive) return;
+minesActive = false;
+coins += minesPrize;
+updateUI();
+renderGrid(true);
+document.getElementById('mines-status').innerText = 'Вы забрали ' + minesPrize + ' W! 🎉';
+document.getElementById('mines-cashout').style.display = 'none';
+document.getElementById('mines-start').style.display = 'inline-block';
+}
+// --- ОРЕЛ И РЕШКА ---
+function playFlip(choice) {
+if (!checkBet()) return;
+let bet = currentBet;
+coins -= bet;
+const res = Math.random() < 0.5 ? 'Орел' : 'Решка';
+if (choice === res) {
+let win = bet * 2;
+coins += win;
+document.getElementById('flip-status').innerText = 'Выпал: ' + res + '! Выигрыш +' + win + ' W 🎉';
+} else {
+document.getElementById('flip-status').innerText = 'Выпал: ' + res + '. Минус ' + bet + ' W!';
+}
+updateUI();
+}
+// --- БЛЭКДЖЕК ---
+let pScore = 0, dScore = 0, bjBet = 0;
+function drawCard() { return Math.min(10, Math.floor(Math.random() * 13) + 1); }
+function startBJ() {
+if (!checkBet()) return;
+bjBet = currentBet;
+coins -= bjBet;
+updateUI();
+pScore = drawCard() + drawCard();
+dScore = drawCard();
+document.getElementById('bj-start').style.display = 'none';
+document.getElementById('bj-controls').style.display = 'block';
+document.getElementById('bj-status').innerText = 'Ставка: ' + bjBet + ' W. Ваш ход!';
+document.getElementById('bj-scores').innerText = 'Вы: ' + pScore + ' | Дилер: ' + dScore;
+if (pScore === 21) standBJ();
+}
+function hitBJ() {
+pScore += drawCard();
+document.getElementById('bj-scores').innerText = 'Вы: ' + pScore + ' | Дилер: ' + dScore;
+if (pScore > 21) endBJ('Перебор! Проигрыш ' + bjBet + ' W', 0);
+}
+function standBJ() {
+while (dScore < 17) { dScore += drawCard(); }
+document.getElementById('bj-scores').innerText = 'Вы: ' + pScore + ' | Дилер: ' + dScore;
+if (dScore > 21 || pScore > dScore) endBJ('Победа! +' + (bjBet * 2) + ' W 🎉', bjBet * 2);
+else if (pScore === dScore) endBJ('Ничья! Возврат ' + bjBet + ' W', bjBet);
+else endBJ('Дилер выиграл. Минус ' + bjBet + ' W', 0);
+}
+function endBJ(msg, prize) {
+coins += prize;
+updateUI();
+document.getElementById('bj-status').innerText = msg;
+document.getElementById('bj-controls').style.display = 'none';
+document.getElementById('bj-start').style.display = 'inline-block';
+}
+function sellMock() {
+if (coins < 5000) { alert('Нужно минимум 5000 Werccoin!'); return; }
+coins -= 5000;
+const div = document.createElement('div');
+div.className = 'card';
+div.innerHTML = '<b>Лот: 5000 W</b> (1TON)';
+document.getElementById('orders').prepend(div);
+updateUI();
+}
+function switchTab(name, btn) {
+document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+document.getElementById('tab-' + name).classList.add('active');
+btn.classList.add('active');
+}
+updateUI();
 
-  function switchTab(name, btn) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    btn.classList.add('active');
-  }
-  updateUI();
-</script>
+ </script>
 </body>
-  </html>
-  
+</html>
