@@ -207,12 +207,13 @@ setTimeout(function(){var sp=document.getElementById('splash');if(sp)sp.classLis
 var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null,uid=localStorage.getItem('w_uid')||('u_'+Math.floor(Math.random()*999999)),uname='Игрок',rid='';
 if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){rid=String(tg.initDataUnsafe.user.id);uid='tg_'+rid;uname=tg.initDataUnsafe.user.first_name||tg.initDataUnsafe.user.username||'Игрок';}}
 localStorage.setItem('w_uid',uid);document.getElementById('uname').innerText=uname;
-if(ADM&&rid!==String(ADM))document.getElementById('adm').style.display='none';
-var c=Number(localStorage.getItem('w_c'))||0,tl=Number(localStorage.getItem('w_t'))||1;
-var g=JSON.parse(localStorage.getItem('w_g')||'[0,0,0,0,0,0]');
-var itm=JSON.parse(localStorage.getItem('w_itm')||'[false,false,false]');
-var up=JSON.parse(localStorage.getItem('w_p')||'["none"]');
-var gd=[
+if(ADM&&rid!==String(ADM))document.getElementById('adm').style.display='none'; c=Number(localStorage.getItem('w_c'))||0,tl=Number(localStorage.getItem('w_t'))||1;
+var c = Number(localStorage.getItem('w_c')) || 0;
+var tl = Number(localStorage.getItem('w_t')) || 1;
+var g = JSON.parse(localStorage.getItem('w_g') || '[0,0,0,0,0,0]');
+var itm = JSON.parse(localStorage.getItem('w_itm') || '[false,false,false]');
+var up = JSON.parse(localStorage.getItem('w_p') || '[]');
+var gd = [
 {n:'Интегрированная GTX',c:0.00000100,r:0.00000002},
 {n:'Видеокарта Палитра 3060',c:0.00000800,r:0.00000018},
 {n:'Майнинг-риг RTX 4090',c:0.00006000,r:0.00000150},
