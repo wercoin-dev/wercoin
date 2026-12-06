@@ -308,7 +308,7 @@ document.getElementById('cr-x').style.color='#fff';document.getElementById('cr-m
 document.getElementById('cr-s').style.display='none';document.getElementById('cr-c').style.display='block';
 crI=setInterval(function(){
 crX=Number((crX+0.03+crX*0.012).toFixed(2));document.getElementById('cr-x').innerText=crX.toFixed(2)+'x';
-document.getElementById('cr-rkt').style.transform='translateY(-'+Math.min(26,(crX-1)8)+'px)';
+document.getElementById('cr-rkt').style.transform='translateY(-'+Math.min(26,(crX-1)*8)+'px)';
 document.getElementById('cr-c').innerText='ЗАБРАТЬ '+(crB*crX).toFixed(8)+' W';
 if(au>=1.1&&crX>=au){winCr();return;}
 if(crX>=crT){clearInterval(crI);crR=false;document.getElementById('cr-x').style.color='#ef4444';document.getElementById('cr-m').innerText='💥 Взрыв на '+crT.toFixed(2)+'x';document.getElementById('cr-rkt').style.transform='translateY(0)';document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';addCrH(crT);save(true);}
@@ -319,7 +319,7 @@ function addCrH(v){crH.unshift(v);if(crH.length>7)crH.pop();var h='';for(var i=0
 var mA=false,mB=new Array(),mO=0,mBet=0,mCnt=5;
 function startM(){
 var b=Number(document.getElementById('m-b').value);mCnt=Number(document.getElementById('m-cnt').value)||5;if(b<=0||c<b){alert('Мало W!');return;}
-c-=b;mBet=b;mO=0;mA=true;mB=new Array();while(mB.length<mCnt){var r=Math.floor(Math.random()25);if(mB.indexOf(r)<0)mB.push(r);}
+c-=b;mBet=b;mO=0;mA=true;mB=new Array();while(mB.length<mCnt){var r=Math.floor(Math.random()*25);if(mB.indexOf(r)<0)mB.push(r);}
 var h='';for(var i=0;i<25;i++)h+='•';document.getElementById('m-grid').innerHTML=h;
 document.getElementById('m-x').innerText='1.00x';document.getElementById('m-w').innerText=b.toFixed(8)+' W';document.getElementById('m-s').style.display='none';document.getElementById('m-c').style.display='block';ui();
 }
