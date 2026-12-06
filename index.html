@@ -191,10 +191,13 @@ body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;h
 var DB ="https://werccoin-default-rtdb.firebaseio.com";
 var ADM ="8593998523";
 setTimeout(function(){var sp=document.getElementById('splash');if(sp)sp.classList.add('hide');},1500);
-var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null,uid=localStorage.getItem('w_uid')||('u_'+Math.floor(Math.random()*999999)),uname='Игрок',rid='';
-if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){rid=String(tg.initDataUnsafe.user.id);uid='tg_'+rid;uname=tg.initDataUnsafe.user.first_name||tg.initDataUnsafe.user.username||'Игрок';}}
-localStorage.setItem('w_uid',uid);document.getElementById('uname').innerText=uname;
-if(ADM&&rid!==String(ADM))document.getElementById('adm').style.display='none'; c=Number(localStorage.getItem('w_c'))||0,tl=Number(localStorage.getItem('w_t'))||1;
+var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
+var rid=localStorage.getItem('w_uid')||('u'+Math.floor(Math.random()*999999));
+var uname='Игрок';
+if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){var u=tg.initDataUnsafe.user;rid=String(u.id);uname=u.first_name+(u.username?' (@'+u.username+')':'');}}
+localStorage.setItem('w_uid',rid);var uid=rid;
+document.getElementById('uname').innerText=uname;
+if(ADM&&rid!==String(ADM))document.getElementById('adm').style.display='none';
 var c = Number(localStorage.getItem('w_c')) || 0;
 var tl = Number(localStorage.getItem('w_t')) || 1;
 var g = JSON.parse(localStorage.getItem('w_g') || '[0,0,0,0,0,0]');
