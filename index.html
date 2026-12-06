@@ -358,7 +358,7 @@ function rShop() {
   }
   document.getElementById('shop-itm').innerHTML = ih;
                                                                                          }
-function buyG(i){var lv=g[i]||0,cost=Number((gd[i].cMath.pow(1.75,lv)).toFixed(8));if(c>=cost){c-=cost;g[i]=lv+1;ui();rShop();save(true);}else alert('Мало W!');}
+function buyG(i){var lv=g[i]||0,cost=Number((gd[i].c*Math.pow(1.75,lv)).toFixed(8));if(c>=cost){c-=cost;g[i]=lv+1;ui();rShop();save(true);}else alert('Мало W!');}
 function buyItm(j){var cost=idata[j].c;if(c>=cost&&!itm[j]){c-=cost;itm[j]=true;if(j===0)document.getElementById('m-coin').classList.add('plat');ui();rShop();save(true);}else alert('Мало W!');}
 function rTop(){
 save(true);var box=document.getElementById('top-list');
