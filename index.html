@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Werccoin Pro</title>
-<script src="https://telegram.org"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
@@ -141,11 +141,27 @@ body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;h
     <b id="f-m" style="color:#facc15;margin-bottom:8px;font-size:13px">Выберите сторону (x1.96)</b>
     <div class="card col"><input type="number" step="0.00000001" id="f-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800"><div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('f-b',0.5)">/2</button><button class="q-btn" onclick="mBet('f-b',2)">x2</button><button class="q-btn" onclick="sBet('f-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('f-b',c)">MAX</button></div><div style="display:flex;gap:8px;margin-top:10px"><button onclick="playFlip('Корона')" style="flex:1;background:#182032;border:1px solid #38bdf8;color:#38bdf8;padding:12px;border-radius:12px;font-weight:800">👑 КОРОНА</button><button onclick="playFlip('Кристалл')" style="flex:1;background:#261624;border:1px solid #f472b6;color:#f472b6;padding:12px;border-radius:12px;font-weight:800">💎 КРИСТАЛЛ</button></div></div>
   </div>
-
   <div id="s-dice" class="scr">
-    <div class="card col gold" style="text-align:center;padding:20px"><div style="font-size:40px">🎲</div><b id="d-m">Выпадет меньше 50 = x2</b></div>
-    <div class="card col"><input type="number" step="0.00000001" id="d-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800"><div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('d-b',0.5)">/2</button><button class="q-btn" onclick="mBet('d-b',2)">x2</button><button class="q-btn" onclick="sBet('d-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('d-b',c)">MAX</button></div><button class="btn" style="width:100%;margin-top:10px;padding:12px" onclick="playDice()">БРОСИТЬ КУБИК</button></div>
+    <div id="d-hist" style="display:flex;gap:6px;width:100%;overflow-x:auto;margin-bottom:8px;min-height:24px"></div>
+    <div style="width:100%;background:radial-gradient(circle at 50% 35%,#1a1f2e,#090c12 80%);border:1px solid #29334d;border-radius:22px;padding:18px 14px;text-align:center;margin-bottom:10px">
+      <div id="d-m" style="font-size:11px;font-weight:900;letter-spacing:1px;color:#facc15;margin-bottom:14px">ВЫБЕРИТЕ ИСХОД И СДЕЛАЙТЕ СТАВКУ</div>
+      <div style="display:flex;justify-content:center;gap:18px;margin:10px 0">
+        <div id="die1" style="width:74px;height:74px;background:linear-gradient(145deg,#2b3142,#11151f);border:2px solid #475569;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.6);display:grid;grid-template-columns:repeat(3,1fr);padding:10px;gap:4px;transition:transform .35s"></div>
+        <div id="die2" style="width:74px;height:74px;background:linear-gradient(145deg,#2b3142,#11151f);border:2px solid #475569;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.6);display:grid;grid-template-columns:repeat(3,1fr);padding:10px;gap:4px;transition:transform .35s"></div>
+      </div>
+      <div style="margin-top:12px"><small style="color:#94a3b8;font-size:10px;letter-spacing:1px">СУММА</small><br><b id="d-sum" style="font-size:28px;font-weight:900;color:#fff">—</b></div>
+    </div>
+    <div style="display:flex;gap:8px;width:100%;margin-bottom:10px">
+      <button onclick="playDice('lo')" style="flex:1;background:#121622;border:1px solid #38bdf8;border-radius:14px;padding:10px 4px;color:#fff;cursor:pointer"><b style="font-size:14px">&lt; 7</b><br><small style="color:#38bdf8;font-weight:900">x2.28</small></button>
+      <button onclick="playDice('eq')" style="flex:1;background:#121622;border:1px solid #4ade80;border-radius:14px;padding:10px 4px;color:#fff;cursor:pointer"><b style="font-size:14px">= 7</b><br><small style="color:#4ade80;font-weight:900">x5.70</small></button>
+      <button onclick="playDice('hi')" style="flex:1;background:#121622;border:1px solid #38bdf8;border-radius:14px;padding:10px 4px;color:#fff;cursor:pointer"><b style="font-size:14px">&gt; 7</b><br><small style="color:#38bdf8;font-weight:900">x2.28</small></button>
+    </div>
+    <div class="card col">
+      <input type="number" step="0.00000001" id="d-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800">
+      <div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('d-b',0.5)">/2</button><button class="q-btn" onclick="mBet('d-b',2)">x2</button><button class="q-btn" onclick="sBet('d-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('d-b',c)">MAX</button></div>
+    </div>
   </div>
+
    <div id="s-olympus" class="scr">
     <div class="card col" style="background:radial-gradient(circle,#1e3a8a,#090b10);border-color:#3b82f6;text-align:center"><div id="ol-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0;font-size:24px"></div><b id="ol-m" style="color:#60a5fa;font-size:12px">Совпадение 3+ символов = победа!</b></div>
     <div class="card col"><input type="number" step="0.00000001" id="ol-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800"><div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('ol-b',0.5)">/2</button><button class="q-btn" onclick="mBet('ol-b',2)">x2</button><button class="q-btn" onclick="sBet('ol-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('ol-b',c)">MAX</button></div><button class="btn" style="width:100%;margin-top:10px;padding:12px" onclick="spinSlot('ol')">⚡ КРУТИТЬ OLYMPUS</button></div>
@@ -190,11 +206,10 @@ body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;h
 <script>
 var DB ="https://werccoin-default-rtdb.firebaseio.com";
 var ADM ="8593998523";
-setTimeout(function(){var sp=document.getElementById('splash');if(sp)sp.classList.add('hide');},1500);
 var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
 var rid=localStorage.getItem('w_uid')||('u'+Math.floor(Math.random()*999999));
-var uname='Игрок';
-if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){var u=tg.initDataUnsafe.user;rid=String(u.id);uname=u.first_name+(u.username?' (@'+u.username+')':'');}}
+var uname='Игрок',uuser='';
+if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){var u=tg.initDataUnsafe.user;rid=String(u.id);uuser=u.username||'';uname=u.first_name+(uuser?' (@'+uuser+')':'');}}
 localStorage.setItem('w_uid',rid);var uid=rid;
 document.getElementById('uname').innerText=uname;
 if(ADM&&rid!==String(ADM))document.getElementById('adm').style.display='none';
@@ -226,7 +241,7 @@ if(itm[0])document.getElementById('m-coin').classList.add('plat');
 function save(sync){
 localStorage.setItem('w_c',c);localStorage.setItem('w_t',tl);localStorage.setItem('w_g',JSON.stringify(g));
 localStorage.setItem('w_itm',JSON.stringify(itm));localStorage.setItem('w_p',JSON.stringify(up));localStorage.setItem('w_lt',Date.now());
-if(sync&&db())fetch(db()+'/players/'+uid+'.json',{method:'PUT',body:JSON.stringify({n:uname,b:Number(c.toFixed(8)),r:Number(pRate().toFixed(8))})}).catch(function(){});
+  if(sync&&db())fetch(db()+'/players/'+uid+'.json',{method:'PUT',body:JSON.stringify({n:uname,u:uuser,c:c})});
 }
 function ui(){
 var i=Math.floor(c),d=(c-i).toFixed(8).slice(1);
@@ -276,15 +291,23 @@ function rShop() {
                                                                                          }
 function buyG(i){var lv=g[i]||0,cost=Number((gd[i].c*Math.pow(1.75,lv)).toFixed(8));if(c>=cost){c-=cost;g[i]=lv+1;ui();rShop();save(true);}else alert('Мало W!');}
 function buyItm(j){var cost=idata[j].c;if(c>=cost&&!itm[j]){c-=cost;itm[j]=true;if(j===0)document.getElementById('m-coin').classList.add('plat');ui();rShop();save(true);}else alert('Мало W!');}
+function openTg(un){if(!un)return;var url='https://'+'t.me/'+un;if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank');}
 function rTop(){
-save(true);var box=document.getElementById('top-list');
-if(!db()){box.innerHTML='🥇 '+uname+' (Вы)'+c.toFixed(8)+' WПодключите ссылку Firebase в DB, чтобы видеть всех игроков онлайн.';return;}
-box.innerHTML='Загрузка игроков...';
-fetch(db()+'/players.json').then(function(r){return r.json()}).then(function(d){
-var l=new Array();for(var k in d)if(d.hasOwnProperty(k))l.push(d[k]);l.sort(function(a,b){return b.b-a.b});
-var h='';for(var i=0;i<l.length;i++){var rk=i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);h+=''+rk+' '+l[i].n+''+Number(l[i].b).toFixed(8)+' W';}
-box.innerHTML=h||'Пока нет игроков';
-});
+  save(true);var box=document.getElementById('top');
+  if(!db()){box.innerHTML='<div class="card">Подключите Firebase</div>';return;}
+  box.innerHTML='<div class="card">Загрузка игроков...</div>';
+  fetch(db()+'/players.json').then(function(r){return r.json()}).then(function(d){
+    if(!d){box.innerHTML='<div class="card">Пока нет игроков</div>';return;}
+    var arr=[];for(var k in d)if(d.hasOwnProperty(k))arr.push(d[k]);
+    arr.sort(function(a,z){return(z.c||0)-(a.c||0)});
+    var h='';
+    for(var i=0;i<Math.min(arr.length,25);i++){
+      var p=arr[i],rk=i+1,col=rk===1?'#facc15':(rk===2?'#cbd5e1':(rk===3?'#d97706':'#38bdf8')),ini=(p.n||'W').charAt(0).toUpperCase();
+      var lnk=p.u?'<span onclick="openTg(\''+p.u+'\')" style="display:inline-block;margin-top:3px;background:rgba(56,189,248,.15);border:1px solid #38bdf8;color:#38bdf8;padding:1px 7px;border-radius:6px;font-size:10px;cursor:pointer">@'+p.u+' ↗</span>':'';
+      h+='<div class="card" style="border-color:'+(rk<=3?col:'#1e2638')+'"><div style="display:flex;align-items:center;gap:10px"><b style="color:'+col+';font-size:15px;width:18px">'+rk+'</b><div style="width:36px;height:36px;border-radius:50%;background:#1e293b;border:2px solid '+col+';display:flex;align-items:center;justify-content:center;font-weight:900;color:'+col+'">'+ini+'</div><div><b style="font-size:13px">'+(p.n||'Игрок')+'</b><br><b style="color:#facc15;font-size:12px">'+(p.c||0).toFixed(8)+' W</b><br>'+lnk+'</div></div></div>';
+    }
+    box.innerHTML=h;
+  });
 }
 function fGame(t){var b=['all','fast','slot'];for(var i=0;i<b.length;i++)document.getElementById('gt-'+b[i]).classList.toggle('act',b[i]===t);var cards=document.querySelectorAll('.g-card');for(var j=0;j<cards.length;j++)cards[j].style.display=(t==='all'||cards[j].classList.contains('g-'+t))?'flex':'none';}
 function mBet(id,m){var e=document.getElementById(id);var v=Math.max(0.0000001,Number(e.value)*m);e.value=Math.min(c||0.0000001,v).toFixed(8);}
@@ -402,7 +425,50 @@ function guessHL(dir){if(!hlA)return;var nx=drawHL(),ok=(dir==='hi'&&nx.v>=hlV)|
 function cashHL(){if(!hlA)return;hlA=false;var w=hlB*hlX;c+=w;document.getElementById('hl-m').innerText='🎉 Забрали +'+w.toFixed(8)+' W';document.getElementById('hl-act').style.display='none';document.getElementById('hl-s').style.display='block';ui();save(true);}
 var flH=new Array();
 function playFlip(s){var b=Number(document.getElementById('f-b').value);if(b<=0||c<b){alert('Мало W!');return;}c-=b;ui();var el=document.getElementById('flip-coin');el.style.transform='rotateY(720deg)';setTimeout(function(){el.style.transform='rotateY(0deg)';var r=Math.random()<0.5?'Корона':'Кристалл';el.innerText=r==='Корона'?'👑':'💎';flH.unshift(r==='Корона'?'👑':'💎');if(flH.length>8)flH.pop();var hh='';for(var i=0;i<flH.length;i++)hh+=''+flH[i]+'';document.getElementById('flip-hist').innerHTML=hh;if(s===r){var w=b*1.96;c+=w;document.getElementById('f-m').innerText='🎉 '+r+'! +'+w.toFixed(8)+' W';}else document.getElementById('f-m').innerText='Выпал '+r+'. Минус '+b.toFixed(8)+' W';ui();save(true);},350);}
-function playDice(){var b=Number(document.getElementById('d-b').value);if(b<=0||c<b)return;c-=b;var r=Math.floor(Math.random()*100);if(r<50){c+=b2;document.getElementById('d-m').innerText='🎉 Выпало '+r+'! +'+(b2).toFixed(8)}else document.getElementById('d-m').innerText='💥 Выпало '+r+'. Минус';ui();save(true);}
+var dPips={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]},dH=[];
+function drawDie(id,val){
+  var el=document.getElementById(id);if(!el)return;
+  var pts=dPips[val]||[],h='';
+  for(var i=0;i<9;i++){
+    var on=pts.indexOf(i)>=0;
+    h+='<div style="display:flex;align-items:center;justify-content:center">'+(on?'<span style="width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff"></span>':'')+'</div>';
+  }
+  el.innerHTML=h;
+}
+drawDie('die1',5);drawDie('die2',6);
+function playDice(mode){
+  var b=Number(document.getElementById('d-b').value);
+  if(b<=0||c<b){alert('Мало W!');return;}
+  c-=b;ui();
+  var e1=document.getElementById('die1'),e2=document.getElementById('die2');
+  e1.style.transform='rotate(-18deg) scale(1.08)';
+  e2.style.transform='rotate(18deg) scale(1.08)';
+  setTimeout(function(){
+    e1.style.transform='rotate(0deg) scale(1)';
+    e2.style.transform='rotate(0deg) scale(1)';
+    var v1=Math.floor(Math.random()*6)+1,v2=Math.floor(Math.random()*6)+1,sum=v1+v2;
+    drawDie('die1',v1);drawDie('die2',v2);
+    document.getElementById('d-sum').innerText=sum;
+    var win=(mode==='lo'&&sum<7)||(mode==='eq'&&sum===7)||(mode==='hi'&&sum>7);
+    var mult=mode==='eq'?5.7:2.28;
+    dH.unshift({s:sum,w:win});if(dH.length>8)dH.pop();
+    var hh='';
+    for(var i=0;i<dH.length;i++){
+      var col=dH[i].w?'#4ade80':'#ef4444';
+      hh+='<span style="background:#121622;border:1px solid '+col+';color:'+col+';padding:2px 8px;border-radius:8px;font-size:11px;font-weight:900">'+dH[i].s+'</span>';
+    }
+    document.getElementById('d-hist').innerHTML=hh;
+    if(win){
+      var w=b*mult;c+=w;
+      document.getElementById('d-m').innerText='🎉 ВЫПАЛО '+sum+'! +'+w.toFixed(8)+' W';
+      document.getElementById('d-m').style.color='#4ade80';
+    }else{
+      document.getElementById('d-m').innerText='💥 ВЫПАЛО '+sum+'. МИМО';
+      document.getElementById('d-m').style.color='#ef4444';
+    }
+    ui();save(true);
+  },320);
+}
 function spinSlot(t){
 var b=Number(document.getElementById(t+'-b').value);if(b<=0||c<b){alert('Мало W!');return;}
 c-=b;ui();var syms=t==='ol'?['⚡','👑','💍','⏳','🏆']:['🍭','🍇','🍉','💎','🍓'],res=new Array(),cnt={},h='';
