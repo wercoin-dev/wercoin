@@ -346,13 +346,13 @@ function guessHL(dir){if(!hlA)return;var nx=drawHL(),ok=(dir==='hi'&&nx.v>=hlV)|
 function cashHL(){if(!hlA)return;hlA=false;var w=hlB*hlX;c+=w;document.getElementById('hl-m').innerText='🎉 Забрали +'+w.toFixed(8)+' W';document.getElementById('hl-act').style.display='none';document.getElementById('hl-s').style.display='block';ui();save(true);}
 var flH=new Array();
 function playFlip(s){var b=Number(document.getElementById('f-b').value);if(b<=0||c<b){alert('Мало W!');return;}c-=b;ui();var el=document.getElementById('flip-coin');el.style.transform='rotateY(720deg)';setTimeout(function(){el.style.transform='rotateY(0deg)';var r=Math.random()<0.5?'Корона':'Кристалл';el.innerText=r==='Корона'?'👑':'💎';flH.unshift(r==='Корона'?'👑':'💎');if(flH.length>8)flH.pop();var hh='';for(var i=0;i<flH.length;i++)hh+=''+flH[i]+'';document.getElementById('flip-hist').innerHTML=hh;if(s===r){var w=b*1.96;c+=w;document.getElementById('f-m').innerText='🎉 '+r+'! +'+w.toFixed(8)+' W';}else document.getElementById('f-m').innerText='Выпал '+r+'. Минус '+b.toFixed(8)+' W';ui();save(true);},350);}
-function playDice(){var b=Number(document.getElementById('d-b').value);if(b<=0||c<b)return;c-=b;var r=Math.floor(Math.random()100);if(r<50){c+=b2;document.getElementById('d-m').innerText='🎉 Выпало '+r+'! +'+(b2).toFixed(8)}else document.getElementById('d-m').innerText='💥 Выпало '+r+'. Минус';ui();save(true);}
+function playDice(){var b=Number(document.getElementById('d-b').value);if(b<=0||c<b)return;c-=b;var r=Math.floor(Math.random()*100);if(r<50){c+=b2;document.getElementById('d-m').innerText='🎉 Выпало '+r+'! +'+(b2).toFixed(8)}else document.getElementById('d-m').innerText='💥 Выпало '+r+'. Минус';ui();save(true);}
 function spinSlot(t){
 var b=Number(document.getElementById(t+'-b').value);if(b<=0||c<b){alert('Мало W!');return;}
 c-=b;ui();var syms=t==='ol'?['⚡','👑','💍','⏳','🏆']:['🍭','🍇','🍉','💎','🍓'],res=new Array(),cnt={},h='';
-for(var i=0;i<15;i++){var s=syms[Math.floor(Math.random()5)];res.push(s);cnt[s]=(cnt[s]||0)+1;h+=''+s+'';}
+for(var i=0;i<15;i++){var s=syms[Math.floor(Math.random()*5)];res.push(s);cnt[s]=(cnt[s]||0)+1;h+=''+s+'';}
 document.getElementById(t+'-grid').innerHTML=h;var best=0;for(var k in cnt)if(cnt[k]>best)best=cnt[k];
-if(best>=5){var mult=best>=7?10:(best===6?4:2),w=bmult;c+=w;document.getElementById(t+'-m').innerText='🎉 Комбо x'+mult+'! +'+w.toFixed(8)+' W';}
+if(best>=5){var mult=best>=7?10:(best===6?4:2),w=b*mult;c+=w;document.getElementById(t+'-m').innerText='🎉 Комбо x'+mult+'! +'+w.toFixed(8)+' W';}
 else document.getElementById(t+'-m').innerText='Нет совпадений. Крути ещё!';
 ui();save(true);
 }
