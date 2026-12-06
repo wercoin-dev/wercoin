@@ -259,23 +259,31 @@ function sTab(t){
 document.getElementById('st-gpu').classList.toggle('act',t==='gpu');document.getElementById('st-itm').classList.toggle('act',t==='itm');
 document.getElementById('shop-gpu').style.display=t==='gpu'?'block':'none';document.getElementById('shop-itm').style.display=t==='itm'?'block':'none';
 }
-function rShop(){
-var h='';
-for(var i=0;i<gd.length;i++){
-var lv=g[i]||0,cost=(gd[i].cMath.pow(1.75,lv)).toFixed(8);
-h+='🖥 '+gd[i].n+' LVL '+lv+'
-⚡ +'+gd[i].r.toFixed(8)+'/с'+cost+'';
-}
-document.getElementById('shop-gpu').innerHTML=h;
-var ih='🖱 Кибер-мышка (Ур. '+tl+'/30)
-Сила клика: '+cPwr().toFixed(8)+' W'+(tl>=30?'МАКС':tCost().toFixed(8))+'';
-for(var j=0;j<idata.length;j++){
-var it=idata[j],own=itm[j];
-ih+=''+it.ico+' '+it.n+'
-'+it.d+''+(own?'КУПЛЕНО':''+it.c.toFixed(8)+'')+'';
-}
-document.getElementById('shop-itm').innerHTML=ih;
-}
+function rShop() {
+  var h = '';
+  for (var i = 0; i < gd.length; i++) {
+    var lv = g[i] || 0;
+    var cost = (gd[i].c * Math.pow(1.75, lv)).toFixed(8);
+    h += '<div class="card"><div><b>🖥 ' + gd[i].n + ' <span style="color:#facc15">LVL ' + lv + '</span></b><br>';
+    h += '<small style="color:#4ade80">⚡ +' + gd[i].r.toFixed(8) + '/с</small></div>';
+    h += '<button class="btn" onclick="buyG(' + i + ')">' + cost + '</button></div>';
+  }
+  document.getElementById('shop-gpu').innerHTML = h;
+
+  var ih = '<div class="card gold"><div><b>🖱 Кибер-мышка (Ур. ' + tl + '/30)</b><br>';
+  ih += '<small style="color:#4ade80">Клик: ' + cPwr().toFixed(8) + ' W</small></div>';
+  ih += '<button class="btn" onclick="buyTap()">' + (tl >= 30 ? 'МАКС' : tCost().toFixed(8)) + '</button></div>';
+
+  for (var j = 0; j < idata.length; j++) {
+    var it = idata[j];
+    var own = itm[j];
+    ih += '<div class="card ' + (own ? 'gold' : '') + '"><div><b>' + it.ico + ' ' + it.n + '</b><br>';
+    ih += '<small style="color:#94a3b8">' + it.d + '</small></div>';
+    ih += own ? '<b style="color:#4ade80;font-size:12px">КУПЛЕНО</b>' : '<button class="btn" onclick="buyItm(' + j + ')">' + it.c.toFixed(8) + '</button>';
+    ih += '</div>';
+  }
+  document.getElementById('shop-itm').innerHTML = ih;
+                                                                                         }
 function buyG(i){var lv=g[i]||0,cost=Number((gd[i].cMath.pow(1.75,lv)).toFixed(8));if(c>=cost){c-=cost;g[i]=lv+1;ui();rShop();save(true);}else alert('Мало W!');}
 function buyItm(j){var cost=idata[j].c;if(c>=cost&&!itm[j]){c-=cost;itm[j]=true;if(j===0)document.getElementById('m-coin').classList.add('plat');ui();rShop();save(true);}else alert('Мало W!');}
 function rTop(){
