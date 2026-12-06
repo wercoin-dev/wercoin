@@ -200,8 +200,7 @@ function rShop(){
 var h = '';
 for(var i=0;i<gd.length;i++){
 var cost = (gd[i].c * Math.pow(1.6, g[i])).toFixed(8);
-h += '🖥 '+gd[i].n+' (LVL '+g[i]+')
-+'+gd[i].r.toFixed(8)+'/с'+cost+'';
+h += '<div class="card"><div><b>🖥 ' + gd[i].n + ' (LVL ' + g[i] + ')</b><br><small style="color:#4ade80">+' + gd[i].r.toFixed(8) + '/с</small></div><button class="btn" onclick="buyG(' + i + ')">' + cost + '</button></div>';
 }
 document.getElementById('shop-list').innerHTML = h;
 }
