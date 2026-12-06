@@ -333,8 +333,7 @@ var hlR=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],hlS=['♥','♦',
 var bjB=0,pH=new Array(),dH=new Array(),bjH=new Array();
 function getBJC(){var i=Math.floor(Math.random()*13),s=hlS[Math.floor(Math.random()*4)],r=hlR[i],v=r==='A'?11:(i>=8?10:i+2);return{r:r,s:s,v:v,red:s==='♥'||s==='♦'};}
 function calcBJ(h){var s=0,a=0;for(var i=0;i<h.length;i++){s+=h[i].v;if(h[i].r==='A')a++;}while(s>21&&a>0){s-=10;a--;}return s;}
-function renBJ(id,h){var b=document.getElementById(id),x='';for(var i=0;i<h.length;i++)x+=''+h[i].r+'
-'+h[i].s+'';b.innerHTML=x;}
+function renBJ(id,h){var b=document.getElementById(id),x='';for(var i=0;i<h.length;i++)x+=''+h[i].r+''+h[i].s+'';b.innerHTML=x;}
 function startBJ(){var b=Number(document.getElementById('bj-b').value);if(b<=0||c<b){alert('Мало W!');return;}c-=b;bjB=b;pH=[getBJC(),getBJC()];dH=[getBJC()];renBJ('bj-pc',pH);renBJ('bj-dc',dH);document.getElementById('bj-ps').innerText=calcBJ(pH);document.getElementById('bj-ds').innerText=calcBJ(dH);document.getElementById('bj-s').style.display='none';document.getElementById('bj-act').style.display='flex';document.getElementById('bj-m').innerText='Ваш ход';ui();if(calcBJ(pH)===21)standBJ();}
 function hitBJ(){pH.push(getBJC());renBJ('bj-pc',pH);var s=calcBJ(pH);document.getElementById('bj-ps').innerText=s;if(s>21)endBJ('Перебор!',0,'L');}
 function standBJ(){while(calcBJ(dH)<17)dH.push(getBJC());renBJ('bj-dc',dH);var p=calcBJ(pH),d=calcBJ(dH);document.getElementById('bj-ds').innerText=d;if(d>21||p>d){var bj=p===21&&pH.length===2,w=bjB(bj?2.5:2);endBJ('🎉 Победа +'+w.toFixed(8)+' W',w,bj?'B':'W');}else if(p===d)endBJ('Ничья',bjB,'D');else endBJ('Дилер выиграл',0,'L');}
