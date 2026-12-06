@@ -91,63 +91,53 @@ body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;h
 /2x2MINMAX
 ▶ ПОСТАВИТЬ
 ЗАБРАТЬ
-
-Множ: 1.00xВыигрыш: 0.00000000 W
-
-
-💣 3 мины💣 5 мин💣 10 мин💣 15 мин
-/2x2MINMAX
-СДЕЛАТЬ СТАВКУ
-ЗАБРАТЬ
-
-0
-
-W
-
-0
-Сделайте ставку
-
-
-
-/2x2MINMAX
-РАЗДАТЬ КАРТЫ
-ЕЩЁ КАРТУХВАТИТ
-
-Коэфф: 1.00xВыплата: 0.00000000 W
-
-ТЕКУЩАЯ7
-♥
-СЛЕДУЮЩАЯ ?W
-
-Сделайте ставку
-
-
-/2x2MINMAX
-НАЧАТЬ ИГРУ
-
-↑ Больше (53%)↓ Меньше (53%)
-ЗАБРАТЬ ВЫИГРЫШ
-
-
-W
-Выберите сторону (x1.96)
-
-
-/2x2MINMAX
-👑 КОРОНА💎 КРИСТАЛЛ
-
-🎲Выпадет меньше 50 = x2
-
-
-/2x2MINMAX
-БРОСИТЬ КУБИК
-
-Совпадение 3+ символов = победа!
-/2x2MINMAX⚡ КРУТИТЬ OLYMPUS
-Лови 💎 и 🍭 множители!
-/2x2MINMAX🍭 КРУТИТЬ BONANZA
+  <div id="s-mines" class="scr">
+    <div class="card"><div><small style="color:#64748b">ТЕКУЩИЙ</small><br><b id="m-x">1.00x</b></div><div><small style="color:#64748b">ВЫИГРЫШ</small><br><b id="m-w" style="color:#4ade80">0.00000000 W</b></div><div><small style="color:#64748b">СЛЕДУЮЩИЙ</small><br><b id="m-nx" style="color:#facc15">1.35x</b></div></div>
+    <div id="m-grid" class="m-grid" style="max-width:320px;gap:8px"></div>
+    <div class="card col">
+      <div style="display:flex;gap:8px"><input type="number" step="0.00000001" id="m-b" class="inp" value="0.00000050" style="flex:1;text-align:center;font-weight:800"><select id="m-cnt" class="inp" style="width:100px"><option value="3">💣 3</option><option value="5" selected>💣 5</option><option value="10">💣 10</option><option value="15">💣 15</option></select></div>
+      <div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('m-b',0.5)">/2</button><button class="q-btn" onclick="mBet('m-b',2)">x2</button><button class="q-btn" onclick="sBet('m-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('m-b',c)">MAX</button></div>
+      <button class="btn" id="m-s" style="width:100%;margin-top:10px;padding:12px" onclick="startM()">СДЕЛАТЬ СТАВКУ</button>
+      <button class="btn-g" id="m-c" style="width:100%;margin-top:10px;padding:12px;display:none" onclick="winM()">ЗАБРАТЬ</button>
+    </div>
   </div>
 
+  <div id="s-bj" class="scr">
+    <div id="bj-hist" style="display:flex;gap:6px;width:100%;background:#0f131d;border:1px solid #1e2638;border-radius:12px;padding:6px 10px;margin-bottom:8px;min-height:36px;align-items:center;overflow-x:auto"></div>
+    <div style="width:100%;background:radial-gradient(circle at 50% 35%,#102a2e,#090d16 80%);border:2px solid #14b8a6;border-radius:120px 120px 22px 22px;padding:14px 10px;text-align:center;margin-bottom:8px">
+      <div style="display:inline-block;background:rgba(239,68,68,.2);border:1px solid #ef4444;color:#fca5a5;padding:2px 12px;border-radius:10px;font-size:12px;font-weight:900" id="bj-ds">0</div>
+      <div id="bj-dc" style="display:flex;justify-content:center;min-height:72px;margin:8px 0"></div>
+      <div id="bj-chip" style="display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:48px;padding:0 6px;border-radius:50%;background:radial-gradient(circle,#fef08a,#eab308);border:3px dashed #713f12;color:#422006;font-weight:900;font-size:10px">W</div>
+      <div id="bj-pc" style="display:flex;justify-content:center;min-height:72px;margin:8px 0"></div>
+      <div style="display:inline-block;background:rgba(56,189,248,.2);border:1px solid #38bdf8;color:#7dd3fc;padding:2px 12px;border-radius:10px;font-size:12px;font-weight:900" id="bj-ps">0</div>
+    </div>
+    <div class="card" style="padding:8px 12px"><b id="bj-m" style="font-size:12px;color:#94a3b8">СДЕЛАЙТЕ СТАВКУ</b><b id="bj-win" style="font-size:12px;color:#facc15"></b></div>
+    <div class="card col">
+      <input type="number" step="0.00000001" id="bj-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800">
+      <div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('bj-b',0.5)">/2</button><button class="q-btn" onclick="mBet('bj-b',2)">x2</button><button class="q-btn" onclick="sBet('bj-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('bj-b',c)">MAX</button></div>
+      <button class="btn" id="bj-s" style="width:100%;margin-top:10px;padding:12px" onclick="startBJ()">СДЕЛАТЬ СТАВКУ</button>
+      <div id="bj-act" style="display:none;gap:8px;margin-top:10px"><button class="btn" style="flex:1;padding:12px" onclick="hitBJ()">ЕЩЁ КАРТУ</button><button class="btn-g" style="flex:1;padding:12px" onclick="standBJ()">ХВАТИТ</button></div>
+    </div>
+  </div>
+  <div id="s-hilo" class="scr">
+    <div id="hl-hist" style="display:flex;gap:6px;width:100%;overflow-x:auto;margin-bottom:8px;min-height:22px"></div>
+    <div class="card"><span>Коэфф: <b id="hl-x" style="color:#facc15">1.00x</b></span><span>Выплата: <b id="hl-w" style="color:#4ade80">0.00000000 W</b></span></div>
+    <div style="display:flex;gap:14px;justify-content:center;margin:10px 0;width:100%"><div id="hl-cur" style="width:96px;height:132px;background:#fff;color:#0f172a;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:32px;font-weight:900">7<br>♥</div><div style="width:96px;height:132px;background:#1e3a8a;border:2px solid #3b82f6;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:#60a5fa">W</div></div>
+    <b id="hl-m" style="color:#facc15;font-size:12px;margin-bottom:8px">Сделайте ставку</b>
+    <div class="card col"><input type="number" step="0.00000001" id="hl-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800"><div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('hl-b',0.5)">/2</button><button class="q-btn" onclick="mBet('hl-b',2)">x2</button><button class="q-btn" onclick="sBet('hl-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('hl-b',c)">MAX</button></div><button class="btn" id="hl-s" style="width:100%;margin-top:10px;padding:12px" onclick="startHL()">НАЧАТЬ ИГРУ</button><div id="hl-act" style="display:none;flex-direction:column;gap:8px;margin-top:10px"><div style="display:flex;gap:8px"><button onclick="guessHL('hi')" style="flex:1;background:#132a2e;border:1px solid #2dd4bf;color:#2dd4bf;padding:10px;border-radius:10px;font-weight:800">↑ Больше (<span id="hl-hi-p">53%</span>)</button><button onclick="guessHL('lo')" style="flex:1;background:#2e1622;border:1px solid #f43f5e;color:#fb7185;padding:10px;border-radius:10px;font-weight:800">↓ Меньше (<span id="hl-lo-p">53%</span>)</button></div><button class="btn-g" style="width:100%;padding:12px" onclick="cashHL()">ЗАБРАТЬ</button></div></div>
+  </div>
+
+  <div id="s-flip" class="scr">
+    <div id="flip-hist" style="display:flex;gap:6px;margin-bottom:10px;font-size:14px;min-height:24px"></div>
+    <div id="flip-coin" style="width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fef08a,#eab308);border:5px solid #facc15;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;color:#422006;margin:8px 0;transition:transform .45s">W</div>
+    <b id="f-m" style="color:#facc15;margin-bottom:8px;font-size:13px">Выберите сторону (x1.96)</b>
+    <div class="card col"><input type="number" step="0.00000001" id="f-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800"><div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('f-b',0.5)">/2</button><button class="q-btn" onclick="mBet('f-b',2)">x2</button><button class="q-btn" onclick="sBet('f-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('f-b',c)">MAX</button></div><div style="display:flex;gap:8px;margin-top:10px"><button onclick="playFlip('Корона')" style="flex:1;background:#182032;border:1px solid #38bdf8;color:#38bdf8;padding:12px;border-radius:12px;font-weight:800">👑 КОРОНА</button><button onclick="playFlip('Кристалл')" style="flex:1;background:#261624;border:1px solid #f472b6;color:#f472b6;padding:12px;border-radius:12px;font-weight:800">💎 КРИСТАЛЛ</button></div></div>
+  </div>
+
+  <div id="s-dice" class="scr">
+    <div class="card col gold" style="text-align:center;padding:20px"><div style="font-size:40px">🎲</div><b id="d-m">Выпадет меньше 50 = x2</b></div>
+    <div class="card col"><input type="number" step="0.00000001" id="d-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800"><div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('d-b',0.5)">/2</button><button class="q-btn" onclick="mBet('d-b',2)">x2</button><button class="q-btn" onclick="sBet('d-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('d-b',c)">MAX</button></div><button class="btn" style="width:100%;margin-top:10px;padding:12px" onclick="playDice()">БРОСИТЬ КУБИК</button></div>
+  </div>
   <div id="s-crash" class="scr">
     <div id="cr-hist" style="display:flex;gap:6px;width:100%;overflow-x:auto;margin-bottom:8px;min-height:24px"></div>
     <div style="width:100%;height:165px;background:radial-gradient(circle at 65% 35%,#1e3a8a,#090d16 75%);border:1px solid #38bdf8;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:10px">
@@ -391,27 +381,61 @@ if(crX>=crT){clearInterval(crI);crR=false;document.getElementById('cr-x').style.
 function winCr(){if(!crR)return;clearInterval(crI);crR=false;var w=crB*crX;c+=w;document.getElementById('cr-x').style.color='#4ade80';document.getElementById('cr-m').innerText='🎉 Забрали +'+w.toFixed(8)+' W';document.getElementById('cr-rkt').style.transform='translateY(0)';document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';addCrH(crX);ui();save(true);}
 function addCrH(v){crH.unshift(v);if(crH.length>7)crH.pop();var h='';for(var i=0;i<crH.length;i++){var col=crH[i]>=2?'#4ade80':'#38bdf8';h+=''+crH[i].toFixed(2)+'x';}document.getElementById('cr-hist').innerHTML=h;}
 var mA=false,mB=new Array(),mO=0,mBet=0,mCnt=5;
+var mA=false,mB=new Array(),mO=0,mBet=0,mCnt=5;
+function mMult(k){var step=0.15+mCnt/25;var res=1+k*step;return Number(res.toFixed(2));}
 function startM(){
-var b=Number(document.getElementById('m-b').value);mCnt=Number(document.getElementById('m-cnt').value)||5;if(b<=0||c<b){alert('Мало W!');return;}
-c-=b;mBet=b;mO=0;mA=true;mB=new Array();while(mB.length<mCnt){var r=Math.floor(Math.random()*25);if(mB.indexOf(r)<0)mB.push(r);}
-var h='';for(var i=0;i<25;i++)h+='•';document.getElementById('m-grid').innerHTML=h;
-document.getElementById('m-x').innerText='1.00x';document.getElementById('m-w').innerText=b.toFixed(8)+' W';document.getElementById('m-s').style.display='none';document.getElementById('m-c').style.display='block';ui();
+  var b=Number(document.getElementById('m-b').value);mCnt=Number(document.getElementById('m-cnt').value)||5;
+  if(b<=0||c<b){alert('Мало W!');return;}
+  c-=b;mBet=b;mO=0;mA=true;mB=new Array();
+  while(mB.length<mCnt){var r=Math.floor(Math.random()*25);if(mB.indexOf(r)<0)mB.push(r);}
+  var h='';for(var i=0;i<25;i++)h+='<div id="mc-'+i+'" onclick="clkM('+i+')" style="aspect-ratio:1;background:#161b26;border:1px solid #263042;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#475569;cursor:pointer">•</div>';
+  document.getElementById('m-grid').innerHTML=h;
+  document.getElementById('m-x').innerText='1.00x';document.getElementById('m-nx').innerText=mMult(1)+'x';document.getElementById('m-w').innerText=b.toFixed(8)+' W';
+  document.getElementById('m-s').style.display='none';document.getElementById('m-c').style.display='block';document.getElementById('m-c').innerText='ЗАБРАТЬ '+b.toFixed(8)+' W';ui();
 }
-function clkM(i,el){
-if(!mA||el.innerText!=='•')return;
-if(mB.indexOf(i)>=0){mA=false;el.innerText='💣';el.style.background='#450a0a';document.getElementById('m-c').style.display='none';document.getElementById('m-s').style.display='block';save(true);}
-else{el.innerText='💎';el.style.background='#064e3b';mO++;var mult=Number((1+mO(0.15+mCnt/25)).toFixed(2)),w=mBetmult;document.getElementById('m-x').innerText=mult+'x';document.getElementById('m-w').innerText=w.toFixed(8)+' W';document.getElementById('m-c').innerText='ЗАБРАТЬ '+w.toFixed(8)+' W';}
+function clkM(i){
+  var el=document.getElementById('mc-'+i);if(!mA||!el||el.innerText!=='•')return;
+  if(mB.indexOf(i)>=0){
+    mA=false;
+    for(var j=0;j<25;j++){var cell=document.getElementById('mc-'+j);if(mB.indexOf(j)>=0){cell.innerText='💣';cell.style.background='#450a0a';cell.style.borderColor='#ef4444';}else if(cell.innerText==='•'){cell.innerText='💎';cell.style.opacity='0.35';}}
+    document.getElementById('m-c').style.display='none';document.getElementById('m-s').style.display='block';save(true);
+  }else{
+    el.innerText='💎';el.style.background='#064e3b';el.style.borderColor='#10b981';mO++;
+    var mult=mMult(mO);var w=mBet*mult;
+    document.getElementById('m-x').innerText=mult+'x';document.getElementById('m-nx').innerText=mMult(mO+1)+'x';document.getElementById('m-w').innerText=w.toFixed(8)+' W';document.getElementById('m-c').innerText='ЗАБРАТЬ '+w.toFixed(8)+' W';
+  }
 }
-function winM(){if(!mA)return;mA=false;var mult=Number((1+mO(0.15+mCnt/25)).toFixed(2));c+=mBet*mult;document.getElementById('m-c').style.display='none';document.getElementById('m-s').style.display='block';ui();save(true);}
+function winM(){
+  if(!mA)return;mA=false;var mult=mMult(mO);c+=mBet*mult;
+  for(var j=0;j<25;j++){var cell=document.getElementById('mc-'+j);if(mB.indexOf(j)>=0&&cell.innerText==='•'){cell.innerText='💣';cell.style.opacity='0.45';}}
+  document.getElementById('m-c').style.display='none';document.getElementById('m-s').style.display='block';ui();save(true);
+}
+
 var hlR=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],hlS=['♥','♦','♠','♣'];
 var bjB=0,pH=new Array(),dH=new Array(),bjH=new Array();
-function getBJC(){var i=Math.floor(Math.random()*13),s=hlS[Math.floor(Math.random()*4)],r=hlR[i],v=r==='A'?11:(i>=8?10:i+2);return{r:r,s:s,v:v,red:s==='♥'||s==='♦'};}
+function getBJC(){var i=Math.floor(Math.random()*13);var s=hlS[Math.floor(Math.random()*4)];var r=hlR[i];var v=r==='A'?11:(i>=8?10:i+2);return{r:r,s:s,v:v,red:s==='♥'||s==='♦'};}
 function calcBJ(h){var s=0,a=0;for(var i=0;i<h.length;i++){s+=h[i].v;if(h[i].r==='A')a++;}while(s>21&&a>0){s-=10;a--;}return s;}
-function renBJ(id,h){var b=document.getElementById(id),x='';for(var i=0;i<h.length;i++)x+=''+h[i].r+''+h[i].s+'';b.innerHTML=x;}
-function startBJ(){var b=Number(document.getElementById('bj-b').value);if(b<=0||c<b){alert('Мало W!');return;}c-=b;bjB=b;pH=[getBJC(),getBJC()];dH=[getBJC()];renBJ('bj-pc',pH);renBJ('bj-dc',dH);document.getElementById('bj-ps').innerText=calcBJ(pH);document.getElementById('bj-ds').innerText=calcBJ(dH);document.getElementById('bj-s').style.display='none';document.getElementById('bj-act').style.display='flex';document.getElementById('bj-m').innerText='Ваш ход';ui();if(calcBJ(pH)===21)standBJ();}
-function hitBJ(){pH.push(getBJC());renBJ('bj-pc',pH);var s=calcBJ(pH);document.getElementById('bj-ps').innerText=s;if(s>21)endBJ('Перебор!',0,'L');}
-function standBJ(){while(calcBJ(dH)<17)dH.push(getBJC());renBJ('bj-dc',dH);var p=calcBJ(pH),d=calcBJ(dH);document.getElementById('bj-ds').innerText=d;if(d>21||p>d){var bj=p===21&&pH.length===2,w=bjB*(bj?2.5:2);endBJ('🎉 Победа +'+w.toFixed(8)+' W',w,bj?'B':'W');}else if(p===d)endBJ('Ничья',bjB,'D');else endBJ('Дилер выиграл',0,'L');}
-function endBJ(m,p,res){c+=p;document.getElementById('bj-m').innerText=m;document.getElementById('bj-act').style.display='none';document.getElementById('bj-s').style.display='block';bjH.unshift(res);if(bjH.length>10)bjH.pop();var hh='';for(var i=0;i<bjH.length;i++){var col=bjH[i]==='L'?'#ef4444':(bjH[i]==='B'?'#facc15':'#14b8a6');hh+=''+bjH[i]+'';}document.getElementById('bj-hist').innerHTML=hh;ui();save(true);}
+function renBJ(id,h,hide){
+  var b=document.getElementById(id),x='';
+  for(var i=0;i<h.length;i++){var ml=i>0?'margin-left:-10px;':'';var col=h[i].red?'#dc2626':'#0f172a';x+='<div style="'+ml+'width:50px;height:70px;background:#fff;color:'+col+';border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.5);padding:4px 6px;display:flex;flex-direction:column;justify-content:space-between;font-weight:900"><div style="text-align:left;font-size:12px;line-height:1">'+h[i].r+'<br>'+h[i].s+'</div><div style="font-size:18px;line-height:1">'+h[i].s+'</div></div>';}
+  if(hide)x+='<div style="margin-left:-10px;width:50px;height:70px;background:#1e3a8a;border:2px solid #3b82f6;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#60a5fa;font-weight:900;font-size:18px">W</div>';
+  b.innerHTML=x;
+}
+function startBJ(){
+  var b=Number(document.getElementById('bj-b').value);if(b<=0||c<b){alert('Мало W!');return;}
+  c-=b;bjB=b;pH=[getBJC(),getBJC()];dH=[getBJC()];renBJ('bj-pc',pH,false);renBJ('bj-dc',dH,true);
+  document.getElementById('bj-ps').innerText=calcBJ(pH);document.getElementById('bj-ds').innerText=calcBJ(dH);document.getElementById('bj-chip').innerText=b.toFixed(6);
+  document.getElementById('bj-s').style.display='none';document.getElementById('bj-act').style.display='flex';document.getElementById('bj-m').innerText='ВАШ ХОД';document.getElementById('bj-m').style.color='#38bdf8';document.getElementById('bj-win').innerText='';ui();if(calcBJ(pH)===21)standBJ();
+}
+function hitBJ(){pH.push(getBJC());renBJ('bj-pc',pH,false);var s=calcBJ(pH);document.getElementById('bj-ps').innerText=s;if(s>21)endBJ('ПЕРЕБОР',0,'D');}
+function standBJ(){while(calcBJ(dH)<17)dH.push(getBJC());renBJ('bj-dc',dH,false);var p=calcBJ(pH),d=calcBJ(dH);document.getElementById('bj-ds').innerText=d;if(d>21||p>d){var isBj=p===21&&pH.length===2;var mult=isBj?2.5:2;var w=bjB*mult;endBJ('ИГРОК ПОБЕДИЛ',w,isBj?'B':'P');}else if(p===d)endBJ('НИЧЬЯ',bjB,'T');else endBJ('ДИЛЕР ПОБЕДИЛ',0,'D');}
+function endBJ(m,p,res){
+  c+=p;document.getElementById('bj-m').innerText=m;document.getElementById('bj-m').style.color=p>bjB?'#4ade80':(p===bjB?'#facc15':'#ef4444');document.getElementById('bj-win').innerText=p>0?'+'+p.toFixed(8)+' W':'';
+  document.getElementById('bj-act').style.display='none';document.getElementById('bj-s').style.display='block';
+  bjH.unshift(res);if(bjH.length>9)bjH.pop();var hh='';
+  for(var i=0;i<bjH.length;i++){var col=bjH[i]==='D'?'#ef4444':(bjH[i]==='T'||bjH[i]==='B'?'#facc15':'#38bdf8');hh+='<span style="min-width:22px;height:22px;border-radius:50%;border:2px solid '+col+';color:'+col+';font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center">'+bjH[i]+'</span>';}
+  document.getElementById('bj-hist').innerHTML=hh;ui();save(true);
+}
 var hlA=false,hlB=0,hlV=7,hlX=1,hlH=new Array();
 function drawHL(){var i=Math.floor(Math.random()*13),s=hlS[Math.floor(Math.random()*4)];return{v:i+2,t:hlR[i]+''+s,lbl:hlR[i]+s,red:s==='♥'||s==='♦'};}
 function startHL(){var b=Number(document.getElementById('hl-b').value);if(b<=0||c<b){alert('Мало W!');return;}c-=b;hlB=b;hlX=1;hlA=true;var cd=drawHL();hlV=cd.v;updHLCard(cd);document.getElementById('hl-s').style.display='none';document.getElementById('hl-act').style.display='flex';document.getElementById('hl-m').innerText='Угадайте следующую карту';ui();}
