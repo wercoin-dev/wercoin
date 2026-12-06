@@ -146,88 +146,6 @@ body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;h
     <div class="card col gold" style="text-align:center;padding:20px"><div style="font-size:40px">🎲</div><b id="d-m">Выпадет меньше 50 = x2</b></div>
     <div class="card col"><input type="number" step="0.00000001" id="d-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800"><div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('d-b',0.5)">/2</button><button class="q-btn" onclick="mBet('d-b',2)">x2</button><button class="q-btn" onclick="sBet('d-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('d-b',c)">MAX</button></div><button class="btn" style="width:100%;margin-top:10px;padding:12px" onclick="playDice()">БРОСИТЬ КУБИК</button></div>
   </div>
-  <div id="s-crash" class="scr">
-    <div id="cr-hist" style="display:flex;gap:6px;width:100%;overflow-x:auto;margin-bottom:8px;min-height:24px"></div>
-    <div style="width:100%;height:165px;background:radial-gradient(circle at 65% 35%,#1e3a8a,#090d16 75%);border:1px solid #38bdf8;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:10px">
-      <b id="cr-x" style="font-size:42px;font-weight:900">1.00x</b>
-      <small id="cr-m" style="color:#93c5fd">Сделайте ставку</small>
-      <div id="cr-rkt" style="font-size:36px;margin-top:4px;transition:transform .15s">🚀</div>
-    </div>
-    <div class="card col">
-      <div style="display:flex;gap:8px"><div style="flex:1"><small style="color:#94a3b8;font-size:10px">СТАВКА</small><input type="number" step="0.00000001" id="cr-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800"></div><div style="width:105px"><small style="color:#94a3b8;font-size:10px">АВТО (X)</small><input type="number" step="0.1" id="cr-au" class="inp" placeholder="2.0" style="text-align:center;font-weight:800"></div></div>
-      <div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('cr-b',0.5)">/2</button><button class="q-btn" onclick="mBet('cr-b',2)">x2</button><button class="q-btn" onclick="sBet('cr-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('cr-b',c)">MAX</button></div>
-      <button class="btn" id="cr-s" style="width:100%;margin-top:10px;padding:12px;background:#38bdf8" onclick="startCr()">▶ ПОСТАВИТЬ</button>
-      <button class="btn-g" id="cr-c" style="width:100%;margin-top:10px;padding:12px;display:none" onclick="winCr()">ЗАБРАТЬ</button>
-    </div>
-  </div>
-
-  <div id="s-mines" class="scr">
-    <div class="card"><span>Множ: <b id="m-x" style="color:#4ade80">1.00x</b></span><span>Выигрыш: <b style="color:#facc15" id="m-w">0.00000000 W</b></span></div>
-    <div class="m-grid" id="m-grid"></div>
-    <div class="card col">
-      <div style="display:flex;gap:8px"><input type="number" step="0.00000001" id="m-b" class="inp" value="0.00000050" style="flex:1;text-align:center;font-weight:800"><select id="m-cnt" class="inp" style="width:105px"><option value="3">💣 3 мины</option><option value="5" selected>💣 5 мин</option><option value="10">💣 10 мин</option><option value="15">💣 15 мин</option></select></div>
-      <div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('m-b',0.5)">/2</button><button class="q-btn" onclick="mBet('m-b',2)">x2</button><button class="q-btn" onclick="sBet('m-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('m-b',c)">MAX</button></div>
-      <button class="btn" id="m-s" style="width:100%;margin-top:10px;padding:12px" onclick="startM()">СДЕЛАТЬ СТАВКУ</button>
-      <button class="btn-g" id="m-c" style="width:100%;margin-top:10px;padding:12px;display:none" onclick="winM()">ЗАБРАТЬ</button>
-    </div>
-  </div>
-
-  <div id="s-bj" class="scr">
-    <div id="bj-hist" style="display:flex;gap:5px;width:100%;overflow-x:auto;margin-bottom:8px;min-height:24px"></div>
-    <div style="width:100%;background:radial-gradient(circle at 50% 25%,#0f3d2e,#071c15 80%);border:2px solid #14b8a6;border-radius:24px;padding:14px;text-align:center;margin-bottom:10px">
-      <div style="display:inline-block;background:rgba(239,68,68,.2);border:1px solid #ef4444;color:#fca5a5;padding:2px 12px;border-radius:10px;font-size:12px;font-weight:800" id="bj-ds">0</div>
-      <div id="bj-dc" style="display:flex;justify-content:center;gap:6px;min-height:66px;margin:8px 0"></div>
-      <div style="width:40px;height:40px;border-radius:50%;background:#facc15;color:#422006;font-weight:900;font-size:12px;display:inline-flex;align-items:center;justify-content:center">W</div>
-      <div id="bj-pc" style="display:flex;justify-content:center;gap:6px;min-height:66px;margin:8px 0"></div>
-      <div style="display:inline-block;background:rgba(20,184,166,.2);border:1px solid #14b8a6;color:#5eead4;padding:2px 12px;border-radius:10px;font-size:12px;font-weight:800" id="bj-ps">0</div>
-      <div id="bj-m" style="font-size:12px;font-weight:800;color:#facc15;margin-top:6px">Сделайте ставку</div>
-    </div>
-    <div class="card col">
-      <input type="number" step="0.00000001" id="bj-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800">
-      <div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('bj-b',0.5)">/2</button><button class="q-btn" onclick="mBet('bj-b',2)">x2</button><button class="q-btn" onclick="sBet('bj-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('bj-b',c)">MAX</button></div>
-      <button class="btn" id="bj-s" style="width:100%;margin-top:10px;padding:12px" onclick="startBJ()">РАЗДАТЬ КАРТЫ</button>
-      <div id="bj-act" style="display:none;gap:8px;margin-top:10px"><button class="btn" style="flex:1;padding:12px" onclick="hitBJ()">ЕЩЁ КАРТУ</button><button class="btn-g" style="flex:1;padding:12px" onclick="standBJ()">ХВАТИТ</button></div>
-    </div>
-  </div>
-
-  <div id="s-hilo" class="scr">
-    <div id="hl-hist" style="display:flex;gap:6px;width:100%;overflow-x:auto;margin-bottom:8px;min-height:22px"></div>
-    <div class="card"><span>Коэфф: <b id="hl-x" style="color:#facc15">1.00x</b></span><span>Выплата: <b id="hl-w" style="color:#4ade80">0.00000000 W</b></span></div>
-    <div style="display:flex;gap:14px;justify-content:center;margin:10px 0;width:100%">
-      <div style="text-align:center"><small style="color:#94a3b8;font-size:10px">ТЕКУЩАЯ</small><div id="hl-cur" style="width:98px;height:136px;background:#fff;color:#0f172a;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:900;margin-top:6px">7<br>♥</div></div>
-      <div style="text-align:center"><small style="color:#94a3b8;font-size:10px">СЛЕДУЮЩАЯ ?</small><div style="width:98px;height:136px;background:#1e3a8a;border:2px solid #3b82f6;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#60a5fa;margin-top:6px">W</div></div>
-    </div>
-    <b id="hl-m" style="color:#facc15;font-size:12px;margin-bottom:8px">Сделайте ставку</b>
-    <div class="card col">
-      <input type="number" step="0.00000001" id="hl-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800">
-      <div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('hl-b',0.5)">/2</button><button class="q-btn" onclick="mBet('hl-b',2)">x2</button><button class="q-btn" onclick="sBet('hl-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('hl-b',c)">MAX</button></div>
-      <button class="btn" id="hl-s" style="width:100%;margin-top:10px;padding:12px" onclick="startHL()">НАЧАТЬ ИГРУ</button>
-      <div id="hl-act" style="display:none;flex-direction:column;gap:8px;margin-top:10px">
-        <div style="display:flex;gap:8px"><button onclick="guessHL('hi')" style="flex:1;background:#132a2e;border:1px solid #2dd4bf;color:#2dd4bf;padding:11px;border-radius:10px;font-weight:800;cursor:pointer">↑ Больше (<span id="hl-hi-p">53%</span>)</button><button onclick="guessHL('lo')" style="flex:1;background:#2e1622;border:1px solid #f43f5e;color:#fb7185;padding:11px;border-radius:10px;font-weight:800;cursor:pointer">↓ Меньше (<span id="hl-lo-p">53%</span>)</button></div>
-        <button class="btn-g" style="width:100%;padding:12px" onclick="cashHL()">ЗАБРАТЬ ВЫИГРЫШ</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="s-flip" class="scr">
-    <div id="flip-hist" style="display:flex;gap:6px;margin-bottom:10px;font-size:14px;min-height:24px"></div>
-    <div style="width:136px;height:136px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fef08a,#eab308);border:5px solid #facc15;box-shadow:0 0 40px rgba(250,204,21,.45);display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:900;color:#422006;margin:10px 0;transition:transform .45s" id="flip-coin">W</div>
-    <b id="f-m" style="color:#facc15;margin-bottom:10px;font-size:13px">Выберите сторону (x1.96)</b>
-    <div class="card col">
-      <input type="number" step="0.00000001" id="f-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800">
-      <div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('f-b',0.5)">/2</button><button class="q-btn" onclick="mBet('f-b',2)">x2</button><button class="q-btn" onclick="sBet('f-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('f-b',c)">MAX</button></div>
-      <div style="display:flex;gap:8px;margin-top:10px"><button onclick="playFlip('Корона')" style="flex:1;background:#182032;border:1px solid #38bdf8;color:#38bdf8;padding:13px;border-radius:12px;font-weight:800;cursor:pointer">👑 КОРОНА</button><button onclick="playFlip('Кристалл')" style="flex:1;background:#261624;border:1px solid #f472b6;color:#f472b6;padding:13px;border-radius:12px;font-weight:800;cursor:pointer">💎 КРИСТАЛЛ</button></div>
-    </div>
-  </div>
-
-  <div id="s-dice" class="scr">
-    <div class="card col gold" style="text-align:center;padding:20px"><div style="font-size:40px">🎲</div><b id="d-m">Выпадет меньше 50 = x2</b></div>
-    <div class="card col">
-      <input type="number" step="0.00000001" id="d-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800">
-      <div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('d-b',0.5)">/2</button><button class="q-btn" onclick="mBet('d-b',2)">x2</button><button class="q-btn" onclick="sBet('d-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('d-b',c)">MAX</button></div>
-      <button class="btn" style="width:100%;margin-top:10px;padding:12px" onclick="playDice()">БРОСИТЬ КУБИК</button>
-    </div>
-  </div>
    <div id="s-olympus" class="scr">
     <div class="card col" style="background:radial-gradient(circle,#1e3a8a,#090b10);border-color:#3b82f6;text-align:center"><div id="ol-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0;font-size:24px"></div><b id="ol-m" style="color:#60a5fa;font-size:12px">Совпадение 3+ символов = победа!</b></div>
     <div class="card col"><input type="number" step="0.00000001" id="ol-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800"><div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('ol-b',0.5)">/2</button><button class="q-btn" onclick="mBet('ol-b',2)">x2</button><button class="q-btn" onclick="sBet('ol-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('ol-b',c)">MAX</button></div><button class="btn" style="width:100%;margin-top:10px;padding:12px" onclick="spinSlot('ol')">⚡ КРУТИТЬ OLYMPUS</button></div>
@@ -372,23 +290,55 @@ function fGame(t){var b=['all','fast','slot'];for(var i=0;i<b.length;i++)documen
 function mBet(id,m){var e=document.getElementById(id),v=Math.max(0.0000001,Number(e.value)*m);e.value=Math.min(c||0.0000001,v).toFixed(8);}
 function sBet(id,v){document.getElementById(id).value=Math.max(0.0000001,Number(v)).toFixed(8);}
 var crR=false,crI=null,crX=1,crT=1,crB=0,crH=new Array();
-function startCr(){
-var b=Number(document.getElementById('cr-b').value);if(crR||b<=0||c<b){alert('Мало W!');return;}
-c-=b;crB=b;crX=1;crR=true;ui();var au=Number(document.getElementById('cr-au').value)||0;
-crT=Math.random()<0.07?1:Number((0.95/(1-Math.random())).toFixed(2));
-document.getElementById('cr-x').style.color='#fff';document.getElementById('cr-m').innerText='Ракета в полёте...';
-document.getElementById('cr-s').style.display='none';document.getElementById('cr-c').style.display='block';
-crI=setInterval(function(){
-crX=Number((crX+0.03+crX*0.012).toFixed(2));document.getElementById('cr-x').innerText=crX.toFixed(2)+'x';
-document.getElementById('cr-rkt').style.transform='translateY(-'+Math.min(26,(crX-1)*8)+'px)';
-document.getElementById('cr-c').innerText='ЗАБРАТЬ '+(crB*crX).toFixed(8)+' W';
-if(au>=1.1&&crX>=au){winCr();return;}
-if(crX>=crT){clearInterval(crI);crR=false;document.getElementById('cr-x').style.color='#ef4444';document.getElementById('cr-m').innerText='💥 Взрыв на '+crT.toFixed(2)+'x';document.getElementById('cr-rkt').style.transform='translateY(0)';document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';addCrH(crT);save(true);}
-},100);
+function drawCr(x,boom){
+  var cv=document.getElementById('cr-cv');if(!cv)return;
+  var ctx=cv.getContext('2d'),w=cv.width,h=cv.height;
+  ctx.clearRect(0,0,w,h);
+  var p=Math.min(1,(x-1)/4);
+  var ex=35+p*(w-90),ey=h-30-Math.pow(p,0.85)*(h-80);
+  ctx.beginPath();ctx.moveTo(25,h-25);ctx.quadraticCurveTo(ex*0.55,h-25,ex,ey);
+  ctx.strokeStyle=boom?'#ef4444':'#38bdf8';ctx.lineWidth=4;ctx.stroke();
+  ctx.lineTo(ex,h-25);ctx.lineTo(25,h-25);ctx.closePath();
+  ctx.fillStyle=boom?'rgba(239,68,68,.15)':'rgba(56,189,248,.18)';ctx.fill();
+  ctx.font='30px sans-serif';ctx.textAlign='center';
+  ctx.fillText(boom?'💥':'🚀',ex,ey+8);
 }
-function winCr(){if(!crR)return;clearInterval(crI);crR=false;var w=crB*crX;c+=w;document.getElementById('cr-x').style.color='#4ade80';document.getElementById('cr-m').innerText='🎉 Забрали +'+w.toFixed(8)+' W';document.getElementById('cr-rkt').style.transform='translateY(0)';document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';addCrH(crX);ui();save(true);}
-function addCrH(v){crH.unshift(v);if(crH.length>7)crH.pop();var h='';for(var i=0;i<crH.length;i++){var col=crH[i]>=2?'#4ade80':'#38bdf8';h+=''+crH[i].toFixed(2)+'x';}document.getElementById('cr-hist').innerHTML=h;}
-var mA=false,mB=new Array(),mO=0,mBet=0,mCnt=5;
+function startCr(){
+  var b=Number(document.getElementById('cr-b').value);if(crR||b<=0||c<b){alert('Мало W!');return;}
+  c-=b;crB=b;crX=1;crR=true;ui();var au=Number(document.getElementById('cr-au').value)||0;
+  crT=Math.random()<0.07?1:Number((0.95/(1-Math.random())).toFixed(2));
+  document.getElementById('cr-x').style.color='#fff';document.getElementById('cr-m').innerText='Ракета в полёте...';
+  document.getElementById('cr-s').style.display='none';document.getElementById('cr-c').style.display='block';
+  drawCr(1,false);
+  crI=setInterval(function(){
+    var step=0.02+crX*0.012;
+    crX=Number((crX+step).toFixed(2));
+    document.getElementById('cr-x').innerText=crX.toFixed(2)+'x';
+    document.getElementById('cr-c').innerText='ЗАБРАТЬ '+(crB*crX).toFixed(8)+' W';
+    drawCr(crX,false);
+    if(au>=1.1&&crX>=au){winCr();return;}
+    if(crX>=crT){
+      clearInterval(crI);crR=false;drawCr(crT,true);
+      document.getElementById('cr-x').style.color='#ef4444';
+      document.getElementById('cr-m').innerText='💥 Взрыв на '+crT.toFixed(2)+'x';
+      document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';
+      addCrH(crT);save(true);
+    }
+  },80);
+}
+function winCr(){
+  if(!crR)return;clearInterval(crI);crR=false;var w=crB*crX;c+=w;
+  document.getElementById('cr-x').style.color='#4ade80';
+  document.getElementById('cr-m').innerText='🎉 Забрали +'+w.toFixed(8)+' W';
+  document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';
+  addCrH(crX);ui();save(true);
+}
+function addCrH(v){
+  crH.unshift(v);if(crH.length>7)crH.pop();var h='';
+  for(var i=0;i<crH.length;i++){var col=crH[i]>=2?'#4ade80':'#38bdf8';h+='<span style="background:#121622;border:1px solid '+col+';color:'+col+';padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800">'+crH[i].toFixed(2)+'x</span>';}
+  document.getElementById('cr-hist').innerHTML=h;
+}
+
 var mA=false,mB=new Array(),mO=0,mBet=0,mCnt=5;
 function mMult(k){var step=0.15+mCnt/25;var res=1+k*step;return Number(res.toFixed(2));}
 function startM(){
@@ -418,7 +368,6 @@ function winM(){
   for(var j=0;j<25;j++){var cell=document.getElementById('mc-'+j);if(mB.indexOf(j)>=0&&cell.innerText==='•'){cell.innerText='💣';cell.style.opacity='0.45';}}
   document.getElementById('m-c').style.display='none';document.getElementById('m-s').style.display='block';ui();save(true);
 }
-
 var hlR=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],hlS=['♥','♦','♠','♣'];
 var bjB=0,pH=new Array(),dH=new Array(),bjH=new Array();
 function getBJC(){var i=Math.floor(Math.random()*13);var s=hlS[Math.floor(Math.random()*4)];var r=hlR[i];var v=r==='A'?11:(i>=8?10:i+2);return{r:r,s:s,v:v,red:s==='♥'||s==='♦'};}
