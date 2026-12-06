@@ -488,6 +488,7 @@ function updO(id,pt,add){fetch(db()+'/p2p/'+id+'.json',{method:'PATCH',body:JSON
 function rP2P(){if(!db()){document.getElementById('p1').innerHTML='Подключите Firebase в DB для работы биржи.';return;}fetch(db()+'/p2p.json').then(function(r){return r.json()}).then(function(d){var h1='',h3='';for(var k in d){var o=d[k];if(o.st==='open'&&o.s!==uid)h1+=''+o.sn+' • '+o.a.toFixed(8)+' WЦена: '+o.p+'Купить';if((o.s===uid||o.b===uid)&&o.st!=='end'){var ac='';if(o.st==='open'&&o.s===uid)ac='Снять';if(o.st==='req')ac=o.s===uid?'Подтвердить ('+o.bn+')':'Ждем продавца...';if(o.st==='ok')ac=o.b===uid?'Реквизиты: '+o.r+'Я оплатил':'Ждем оплату...';if(o.st==='paid')ac=o.s===uid?'Отдать монеты':'Проверка оплаты...';if(o.st==='done'&&o.b===uid)ac='Забрать '+o.a.toFixed(8)+' W';h3+=''+o.a.toFixed(8)+' W ('+o.p+')'+ac+'';}}document.getElementById('p1').innerHTML=h1||'Нет объявлений';document.getElementById('p3').innerHTML=h3||'Нет сделок';});}
 ui();
 save(true);
+  var lds=document.querySelectorAll('[id*="ld"],[id*="load"],[class*="load"],[class*="splash"]');for(var i=0;i<lds.length;i++)lds[i].style.display='none';
 </script>
 </body>
 </html>
