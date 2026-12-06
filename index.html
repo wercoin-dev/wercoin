@@ -128,7 +128,7 @@ body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;h
 <script>
 var DB = "";
 var ADM = "";
-
+window.onerror = function(m, u, l) { alert("Строка " + l + ": " + m); };
 setTimeout(function(){
 var sp = document.getElementById('splash');
 if(sp) sp.classList.add('hide');
