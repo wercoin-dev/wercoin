@@ -226,8 +226,8 @@ var idata=[
 {n:'Корона основателя',d:'+0.00000500 W за каждый клик',c:0.00150000,ico:'👑'}
 ];
 function pRate(){var t=0;for(var i=0;i<g.length;i++)t+=(g[i]||0)gd[i].r;if(itm[0])t=1.25;return t;}
-function cPwr(){var p=0.00000001Math.pow(1.4,tl-1);if(itm[1])p+=0.0000005;if(itm[2])p+=0.000005;return Number(p.toFixed(8));}
-function tCost(){return Number((0.00000025Math.pow(2.3,tl-1)).toFixed(8));}
+function cPwr(){var p=0.00000001*Math.pow(1.4,tl-1);if(itm[1])p+=0.0000005;if(itm[2])p+=0.000005;return Number(p.toFixed(8));}
+function tCost(){return Number((0.00000025*Math.pow(2.3,tl-1)).toFixed(8));}
 function db(){return DB;}
 var lt=Number(localStorage.getItem('w_lt'))||0;
 if(lt>0){var sec=Math.min(Math.floor((Date.now()-lt)/1000),86400);if(sec>3&&pRate()>0)c+=pRate()*sec;}
