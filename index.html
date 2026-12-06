@@ -173,6 +173,34 @@ W
 
 
 Игрок0.00000000 W
+          <button class="btn" style="margin-top:8px" onclick="makePromo()">Создать код (100 активаций)</button>
+      <small style="margin-top:8px">Комиссия 5%: <b id="a-fee" style="color:#4ade80">0.00000000 W</b></small>
+      <button class="btn-g" style="margin-top:6px" onclick="takeFee()">Забрать комиссию</button>
+    </div>
+  </div>
+
+  <div id="s-p2p" class="scr">
+    <div class="card col gold" style="background:linear-gradient(135deg,#0f2922,#121622);border-color:#10b981">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:15px">💱 P2P Биржа Werccoin</b><br><small style="color:#94a3b8">Торговля между игроками (5%)</small></div><div style="font-size:26px">📈</div></div>
+      <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)"><small style="color:#64748b;font-size:10px">КУРС WERCCOIN</small><br><b style="color:#4ade80;font-size:13px">≈ 0.00000150 RUB (+15%)</b></div>
+    </div>
+    <div class="tabs"><div class="tab act" id="t1" onclick="pTab(1)">Купить</div><div class="tab" id="t2" onclick="pTab(2)">Продать</div><div class="tab" id="t3" onclick="pTab(3)">Сделки</div></div>
+    <div id="p1" style="width:100%"></div>
+    <div id="p2" class="card col gold" style="display:none">
+      <b>Создать ордер (комиссия 5%)</b>
+      <input type="number" step="0.00000001" id="o-a" class="inp" placeholder="Сумма W (мин 0.0001)">
+      <input type="text" id="o-p" class="inp" placeholder="Цена (напр. 50 RUB)">
+      <input type="text" id="o-r" class="inp" placeholder="Реквизиты (СБП / Карта / TON)">
+      <button class="btn" style="margin-top:8px" onclick="addOrd()">ВЫСТАВИТЬ ЛОТ</button>
+    </div>
+    <div id="p3" style="width:100%;display:none"></div>
+  </div>
+</div>
+<div class="bot"><span id="uname">Игрок</span><span id="bbal" style="color:#facc15">0.00000000 W</span></div>
+
+<script>window.onerror = function(m, u, l) { alert("Ошибка на строке: " + l + "\n" + m); };</script>
+<script>
+
 var DB = "";
 var ADM = "";
 setTimeout(function(){var sp=document.getElementById('splash');if(sp)sp.classList.add('hide');},1500);
