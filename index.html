@@ -204,7 +204,6 @@ body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;h
 </div>
 <div class="bot" style="bottom:22px;left:12px;right:12px;border-radius:14px;border:1px solid #29334d;background:#121622;box-shadow:0 4px 20px rgba(0,0,0,.6)"><span id="uname" style="color:#fff;font-weight:800">Игрок</span><span id="bbal" style="color:#facc15;font-weight:900">0.00000000 W</span></div>
 <script>
-  window.onerror = function(m, u, l) { alert('Строка ' + l + ': ' + m); };
 var DB ="https://werccoin-default-rtdb.firebaseio.com";
 var ADM ="8593998523";
 var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
@@ -292,19 +291,19 @@ function rShop() {
                                                                                          }
 function buyG(i){var lv=g[i]||0,cost=Number((gd[i].c*Math.pow(1.75,lv)).toFixed(8));if(c>=cost){c-=cost;g[i]=lv+1;ui();rShop();save(true);}else alert('Мало W!');}
 function buyItm(j){var cost=idata[j].c;if(c>=cost&&!itm[j]){c-=cost;itm[j]=true;if(j===0)document.getElementById('m-coin').classList.add('plat');ui();rShop();save(true);}else alert('Мало W!');}
-function openTg(un){if(!un)return;var url='https://'+'t.me/'+un;if(tg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank');}
+function openTg(un){if(!un)return;var u='https://'+'t.me/'+un;if(tg&&tg.openTelegramLink)tg.openTelegramLink(u);else window.open(u,'_blank');}
 function rTop(){
   save(true);var box=document.getElementById('top');
   if(!db()){box.innerHTML='<div class="card">Подключите Firebase</div>';return;}
-  box.innerHTML='<div class="card">Загрузка игроков...</div>';
+  box.innerHTML='<div class="card">Загрузка...</div>';
   fetch(db()+'/players.json').then(function(r){return r.json()}).then(function(d){
-    if(!d){box.innerHTML='<div class="card">Пока нет игроков</div>';return;}
+    if(!d){box.innerHTML='<div class="card">Пусто</div>';return;}
     var arr=[];for(var k in d)if(d.hasOwnProperty(k))arr.push(d[k]);
     arr.sort(function(a,z){return(z.c||0)-(a.c||0)});
     var h='';
     for(var i=0;i<Math.min(arr.length,25);i++){
       var p=arr[i],rk=i+1,col=rk===1?'#facc15':(rk===2?'#cbd5e1':(rk===3?'#d97706':'#38bdf8')),ini=(p.n||'W').charAt(0).toUpperCase();
-      var lnk=p.u?'<span onclick="openTg(\''+p.u+'\')" style="display:inline-block;margin-top:3px;background:rgba(56,189,248,.15);border:1px solid #38bdf8;color:#38bdf8;padding:1px 7px;border-radius:6px;font-size:10px;cursor:pointer">@'+p.u+' ↗</span>':'';
+      var lnk=p.u?'<button data-u="'+p.u+'" onclick="openTg(this.getAttribute(\'data-u\'))" style="margin-top:4px;background:rgba(56,189,248,.15);border:1px solid #38bdf8;color:#38bdf8;padding:2px 8px;border-radius:6px;font-size:10px">@'+p.u+' ↗</button>':'';
       h+='<div class="card" style="border-color:'+(rk<=3?col:'#1e2638')+'"><div style="display:flex;align-items:center;gap:10px"><b style="color:'+col+';font-size:15px;width:18px">'+rk+'</b><div style="width:36px;height:36px;border-radius:50%;background:#1e293b;border:2px solid '+col+';display:flex;align-items:center;justify-content:center;font-weight:900;color:'+col+'">'+ini+'</div><div><b style="font-size:13px">'+(p.n||'Игрок')+'</b><br><b style="color:#facc15;font-size:12px">'+(p.c||0).toFixed(8)+' W</b><br>'+lnk+'</div></div></div>';
     }
     box.innerHTML=h;
