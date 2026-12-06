@@ -164,21 +164,21 @@ W
 
 
 Создать ордер (комиссия 5%)
-
-
-
-ВЫСТАВИТЬ ЛОТ
-
-
-
-
-Игрок0.00000000 W
-          <button class="btn" style="margin-top:8px" onclick="makePromo()">Создать код (100 активаций)</button>
+  <div id="s-promo" class="scr">
+    <div class="card col gold">
+      <b>🎁 Ввести промокод</b>
+      <input type="text" id="p-in" class="inp" placeholder="КОД">
+      <button class="btn" style="margin-top:8px" onclick="usePromo()">АКТИВИРОВАТЬ</button>
+    </div>
+    <div id="adm" class="card col" style="border-color:#a855f7">
+      <b style="color:#c084fc">👑 Админка</b>
+      <input type="text" id="a-c" class="inp" placeholder="Новый код">
+      <input type="number" step="0.00000001" id="a-r" class="inp" value="0.00010000">
+      <button class="btn" style="margin-top:8px" onclick="makePromo()">Создать код (100 активаций)</button>
       <small style="margin-top:8px">Комиссия 5%: <b id="a-fee" style="color:#4ade80">0.00000000 W</b></small>
       <button class="btn-g" style="margin-top:6px" onclick="takeFee()">Забрать комиссию</button>
     </div>
   </div>
-
   <div id="s-p2p" class="scr">
     <div class="card col gold" style="background:linear-gradient(135deg,#0f2922,#121622);border-color:#10b981">
       <div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:15px">💱 P2P Биржа Werccoin</b><br><small style="color:#94a3b8">Торговля между игроками (5%)</small></div><div style="font-size:26px">📈</div></div>
