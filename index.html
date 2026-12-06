@@ -254,7 +254,7 @@ function startM(){
 var b = Number(document.getElementById('m-b').value);
 if(b<=0||c<b){alert('Мало W!');return;}
 c-=b;mBet=b;mO=0;mA=true;mB=new Array();
-while(mB.length<5){var r=Math.floor(Math.random()25);if(mB.indexOf(r)<0)mB.push(r);}
+while(mB.length<5){var r=Math.floor(Math.random()*25);if(mB.indexOf(r)<0)mB.push(r);}
 var h='';for(var i=0;i<25;i++)h+='•';
 document.getElementById('m-grid').innerHTML=h;
 document.getElementById('m-s').style.display='none';
@@ -263,7 +263,7 @@ document.getElementById('m-c').style.display='block';ui();
 function clkM(i,el){
 if(!mA||el.innerText!=='•')return;
 if(mB.indexOf(i)>=0){mA=false;el.innerText='💣';document.getElementById('m-c').style.display='none';document.getElementById('m-s').style.display='block';save(true);}
-else{el.innerText='💎';mO++;var w=mBet(1+mO0.3);document.getElementById('m-x').innerText=(1+mO0.3).toFixed(2)+'x';document.getElementById('m-w').innerText=w.toFixed(8)+' W';}
+else{el.innerText='💎';mO++;var w=mBet*(1+mO*0.3);document.getElementById('m-x').innerText=(1+mO*0.3).toFixed(2)+'x';document.getElementById('m-w').innerText=w.toFixed(8)+' W';}
 }
 function winM(){if(!mA)return;mA=false;c+=mBet*(1+mO*0.3);document.getElementById('m-c').style.display='none';document.getElementById('m-s').style.display='block';ui();save(true);}
 function playDice(){var b=Number(document.getElementById('d-b').value);if(b<=0||c<b)return;c-=b;var r=Math.floor(Math.random()100);if(r<50){c+=b2;document.getElementById('d-m').innerText='🎉 Выпало '+r+'! +'+(b2).toFixed(8)}else document.getElementById('d-m').innerText='💥 Выпало '+r+'. Минус';ui();save(true);}
