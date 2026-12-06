@@ -307,14 +307,14 @@ crT=Math.random()<0.07?1:Number((0.95/(1-Math.random())).toFixed(2));
 document.getElementById('cr-x').style.color='#fff';document.getElementById('cr-m').innerText='Ракета в полёте...';
 document.getElementById('cr-s').style.display='none';document.getElementById('cr-c').style.display='block';
 crI=setInterval(function(){
-crX=Number((crX+0.03+crX0.012).toFixed(2));document.getElementById('cr-x').innerText=crX.toFixed(2)+'x';
+crX=Number((crX+0.03+crX*0.012).toFixed(2));document.getElementById('cr-x').innerText=crX.toFixed(2)+'x';
 document.getElementById('cr-rkt').style.transform='translateY(-'+Math.min(26,(crX-1)8)+'px)';
-document.getElementById('cr-c').innerText='ЗАБРАТЬ '+(crBcrX).toFixed(8)+' W';
+document.getElementById('cr-c').innerText='ЗАБРАТЬ '+(crB*crX).toFixed(8)+' W';
 if(au>=1.1&&crX>=au){winCr();return;}
 if(crX>=crT){clearInterval(crI);crR=false;document.getElementById('cr-x').style.color='#ef4444';document.getElementById('cr-m').innerText='💥 Взрыв на '+crT.toFixed(2)+'x';document.getElementById('cr-rkt').style.transform='translateY(0)';document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';addCrH(crT);save(true);}
 },100);
 }
-function winCr(){if(!crR)return;clearInterval(crI);crR=false;var w=crBcrX;c+=w;document.getElementById('cr-x').style.color='#4ade80';document.getElementById('cr-m').innerText='🎉 Забрали +'+w.toFixed(8)+' W';document.getElementById('cr-rkt').style.transform='translateY(0)';document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';addCrH(crX);ui();save(true);}
+function winCr(){if(!crR)return;clearInterval(crI);crR=false;var w=crB*crX;c+=w;document.getElementById('cr-x').style.color='#4ade80';document.getElementById('cr-m').innerText='🎉 Забрали +'+w.toFixed(8)+' W';document.getElementById('cr-rkt').style.transform='translateY(0)';document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';addCrH(crX);ui();save(true);}
 function addCrH(v){crH.unshift(v);if(crH.length>7)crH.pop();var h='';for(var i=0;i<crH.length;i++){var col=crH[i]>=2?'#4ade80':'#38bdf8';h+=''+crH[i].toFixed(2)+'x';}document.getElementById('cr-hist').innerHTML=h;}
 var mA=false,mB=new Array(),mO=0,mBet=0,mCnt=5;
 function startM(){
