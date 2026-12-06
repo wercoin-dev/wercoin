@@ -490,5 +490,11 @@ ui();
 save(true);
   var lds=document.querySelectorAll('[id*="ld"],[id*="load"],[class*="load"],[class*="splash"]');for(var i=0;i<lds.length;i++)lds[i].style.display='none';
 </script>
+  <script>
+setTimeout(function(){
+  var d=document.querySelectorAll('div');
+  for(var i=0;i<d.length;i++)if(d[i].innerText&&d[i].innerText.indexOf('LOADING...')>=0&&d[i].offsetHeight>300)d[i].style.display='none';
+},500);
+</script>
 </body>
 </html>
