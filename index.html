@@ -128,7 +128,6 @@ setTimeout(function(){document.getElementById('splash').classList.add('hide')},1
 var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null,uid='u_'+Math.floor(Math.random()*999999),uname='Игрок',rid='';
 if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){rid=String(tg.initDataUnsafe.user.id);uid='tg_'+rid;uname=tg.initDataUnsafe.user.first_name||'Игрок'}}
 document.getElementById('uname').innerText=uname;
-Используйте код с осторожностью.
 if(!ADM||rid===String(ADM))document.getElementById('adm').style.display='flex';
 var c=Number(localStorage.getItem('w_c'))||0,tl=Number(localStorage.getItem('w_t'))||1,g=JSON.parse(localStorage.getItem('w_g')||'[0,0,0]'),up=JSON.parse(localStorage.getItem('w_p')||'[]');
 var gd=[{n:'GTX 1660',c:.0000005,r:.00000002},{n:'RTX 4090',c:.000005,r:.00000025},{n:'Дата-центр',c:.0001,r:.000006}];
