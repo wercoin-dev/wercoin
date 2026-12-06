@@ -238,15 +238,15 @@ crT = Math.random()<0.08 ? 1 : Number((0.95/(1-Math.random())).toFixed(2));
 document.getElementById('cr-s').style.display='none';
 document.getElementById('cr-c').style.display='block';
 crI = setInterval(function(){
-crX = Number((crX+0.03+crX0.01).toFixed(2));
+crX = Number((crX+0.03+crX*0.01).toFixed(2));
 document.getElementById('cr-x').innerText = crX.toFixed(2)+'x';
-document.getElementById('cr-c').innerText = 'ЗАБРАТЬ '+(crBcrX).toFixed(8);
+document.getElementById('cr-c').innerText = 'ЗАБРАТЬ '+(crB*crX).toFixed(8);
 if(crX>=crT){clearInterval(crI);crR=false;document.getElementById('cr-m').innerText='💥 Взрыв на '+crT+'x';document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';save(true);}
 },100);
 }
 function winCr(){
-if(!crR)return;clearInterval(crI);crR=false;c+=crBcrX;
-document.getElementById('cr-m').innerText='🎉 Забрали +'+(crBcrX).toFixed(8);
+if(!crR)return;clearInterval(crI);crR=false;c+=crB*crX;
+document.getElementById('cr-m').innerText='🎉 Забрали +'+(crB*crX).toFixed(8);
 document.getElementById('cr-c').style.display='none';document.getElementById('cr-s').style.display='block';ui();save(true);
 }
 var mA=false,mB=new Array(),mO=0,mBet=0;
