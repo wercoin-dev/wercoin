@@ -468,18 +468,9 @@ function playDice(mode){
     }
     ui();save(true);
   },320);
-}
-function spinSlot(t){
-var b=Number(document.getElementById(t+'-b').value);if(b<=0||c<b){alert('Мало W!');return;}
-c-=b;ui();var syms=t==='ol'?['⚡','👑','💍','⏳','🏆']:['🍭','🍇','🍉','💎','🍓'],res=new Array(),cnt={},h='';
-for(var i=0;i<15;i++){var s=syms[Math.floor(Math.random()*5)];res.push(s);cnt[s]=(cnt[s]||0)+1;h+=''+s+'';}
-document.getElementById(t+'-grid').innerHTML=h;var best=0;for(var k in cnt)if(cnt[k]>best)best=cnt[k];
-if(best>=5){var mult=best>=7?10:(best===6?4:2),w=b*mult;c+=w;document.getElementById(t+'-m').innerText='🎉 Комбо x'+mult+'! +'+w.toFixed(8)+' W';}
-else document.getElementById(t+'-m').innerText='Нет совпадений. Крути ещё!';
-ui();save(true);
-}
-function makePromo(){if(!db()){alert('Подключите Firebase в DB');return;}var k=document.getElementById('a-c').value.trim().toUpperCase(),r=Number(document.getElementById('a-r').value);if(k&&r>0)fetch(db()+'/promos/'+k+'.json',{method:'PUT',body:JSON.stringify({r:r,u:100})}).then(function(){alert('Код создан!')});}
-function usePromo(){var k=document.getElementById('p-in').value.trim().toUpperCase();if(!db()||!k||up.indexOf(k)>=0){alert('Код не найден или уже использован');return;}fetch(db()+'/promos/'+k+'.json').then(function(r){return r.json()}).then(function(d){if(d&&d.u>0){c+=Number(d.r);up.push(k);fetch(db()+'/promos/'+k+'.json',{method:'PATCH',body:JSON.stringify({u:d.u-1})});ui();save(true);alert('+'+Number(d.r).toFixed(8)+' W!')}else alert('Неверный код')});}
+        }
+function makePromo(){if(!db()){alert('Нет базы');return;}var k=document.getElementById('p-k').value.trim().toUpperCase(),a=Number(document.getElementById('p-a').value),m=Number(document.getElementById('p-m').value)||100;if(!k||a<=0)return;fetch(db()+'/promos/'+k+'.json',{method:'PUT',body:JSON.stringify({a:a,m:m,u:{}})}).then(function(){alert('Код '+k+' создан!');});}
+function usePromo(){var k=document.getElementById('p-in').value.trim().toUpperCase();if(!k||!db())return;fetch(db()+'/promos/'+k+'.json').then(function(r){return r.json()}).then(function(d){if(!d||Object.keys(d.u||{}).length>=d.m){alert('Неверный код');return;}if(d.u&&d.u[uid]){alert('Уже активирован');return;}c+=d.a;ui();save(true);fetch(db()+'/promos/'+k+'/u/'+uid+'.json',{method:'PUT',body:'true'});alert('+'+d.a.toFixed(8)+' W!');});}
 var fee=0;function rFee(){if(!db())return;fetch(db()+'/fee.json').then(function(r){return r.json()}).then(function(v){fee=Number(v)||0;document.getElementById('a-fee').innerText=fee.toFixed(8)+' W'})}
 function takeFee(){if(fee<=0)return;fetch(db()+'/fee.json',{method:'PUT',body:'0'}).then(function(){c+=fee;fee=0;rFee();ui();save(true);alert('Забрали!')})}
 function pTab(n){for(var i=1;i<=3;i++){document.getElementById('p'+i).style.display=i===n?'block':'none';document.getElementById('t'+i).classList.toggle('act',i===n);}if(n!==2)rP2P();}
