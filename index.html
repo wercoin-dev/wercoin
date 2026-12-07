@@ -6,7 +6,7 @@
 <title>Werccoin Pro</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}input,textarea{user-select:auto;-webkit-user-select:auto}
 body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
 #splash{position:fixed;inset:0;background:radial-gradient(circle,#1e1b10,#07080c 75%);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s ease}
 #splash.hide{opacity:0;pointer-events:none}
@@ -190,22 +190,39 @@ body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;h
       <div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:15px">💱 P2P Биржа Werccoin</b><br><small style="color:#94a3b8">Торговля между игроками (5%)</small></div><div style="font-size:26px">📈</div></div>
       <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)"><small style="color:#64748b;font-size:10px">КУРС WERCCOIN</small><br><b style="color:#4ade80;font-size:13px">≈ 0.00000150 RUB (+15%)</b></div>
     </div>
-    <div class="tabs"><div class="tab act" id="t1" onclick="pTab(1)">Купить</div><div class="tab" id="t2" onclick="pTab(2)">Продать</div><div class="tab" id="t3" onclick="pTab(3)">Сделки</div></div>
-    <div id="p1" style="width:100%"></div>
-    <div id="p2" class="card col gold" style="display:none">
-      <b>Создать ордер (комиссия 5%)</b>
-      <input type="number" step="0.00000001" id="o-a" class="inp" placeholder="Сумма W (мин 0.0001)">
-      <input type="text" id="o-p" class="inp" placeholder="Цена (напр. 50 RUB)">
-      <input type="text" id="o-r" class="inp" placeholder="Реквизиты (СБП / Карта / TON)">
-      <button class="btn" style="margin-top:8px" onclick="addOrd()">ВЫСТАВИТЬ ЛОТ</button>
+        <div style="display:flex;gap:8px;width:100%;margin-bottom:10px">
+      <button id="pt1" class="tab act" onclick="pTab(1)" style="flex:1;border-color:#22c55e;color:#4ade80">КУПИТЬ</button>
+      <button id="pt2" class="tab" onclick="pTab(2)" style="flex:1">ПРОДАТЬ</button>
+      <button id="pt3" class="tab" onclick="pTab(3)" style="flex:1">+ ОРДЕР</button>
     </div>
-    <div id="p3" style="width:100%;display:none"></div>
-  </div>
+    <div id="p2p-form" class="card col" style="display:none;background:#11161d;border:1px solid #1f2937;border-radius:20px;padding:14px">
+      <div style="display:flex;gap:6px;margin-bottom:10px">
+        <button id="p-side-sell" onclick="setPSide('sell')" style="flex:1;padding:9px;border-radius:10px;border:1px solid #22c55e;background:rgba(34,197,94,.15);color:#4ade80;font-weight:800;font-size:11px">ХОЧУ ПРОДАТЬ</button>
+        <button id="p-side-buy" onclick="setPSide('buy')" style="flex:1;padding:9px;border-radius:10px;border:1px solid #29334d;background:#0b0e14;color:#94a3b8;font-weight:800;font-size:11px">ХОЧУ КУПИТЬ</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <div style="flex:1"><small style="color:#94a3b8;font-size:10px">ЦЕНА (₽ за 1 W)</small><input type="number" step="any" id="o-prc" class="inp" placeholder="0.85"></div>
+        <div style="flex:1"><small style="color:#94a3b8;font-size:10px">ОБЪЁМ (W)</small><input type="number" step="any" id="o-amt" class="inp" placeholder="0.00010000"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <div style="flex:1"><small style="color:#94a3b8;font-size:10px">ЛИМИТ ОТ (₽)</small><input type="number" id="o-min" class="inp" placeholder="100"></div>
+        <div style="flex:1"><small style="color:#94a3b8;font-size:10px">ЛИМИТ ДО (₽)</small><input type="number" id="o-max" class="inp" placeholder="5000"></div>
+      </div>
+      <small style="color:#94a3b8;font-size:10px;margin-bottom:6px;display:block">СПОСОБ ОПЛАТЫ</small>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px" id="p-banks">
+        <button type="button" onclick="setBank('⚡ СБП',this)" class="q-btn" style="border-color:#38bdf8;color:#38bdf8">⚡ СБП</button>
+        <button type="button" onclick="setBank('🟡 Т-БАНК',this)" class="q-btn">🟡 Т-БАНК</button>
+        <button type="button" onclick="setBank('🟢 СБЕР',this)" class="q-btn">🟢 СБЕР</button>
+        <button type="button" onclick="setBank('🟠 КРИПТА',this)" class="q-btn">🟠 КРИПТА</button>
+      </div>
+      <button class="btn" style="width:100%;background:#22d3ee;color:#051014;font-weight:900;padding:12px;border-radius:14px" onclick="addOrd()">ОПУБЛИКОВАТЬ</button>
+    </div>
+    <div id="p2p-l" style="width:100%"></div>
 </div>
 <div class="bot" style="bottom:22px;left:12px;right:12px;border-radius:14px;border:1px solid #29334d;background:#121622;box-shadow:0 4px 20px rgba(0,0,0,.6)"><span id="uname" style="color:#fff;font-weight:800">Игрок</span><span id="bbal" style="color:#facc15;font-weight:900">0.00000000 W</span></div>
 <script>
-var DB ="https://werccoin-default-rtdb.firebaseio.com";
-var ADM ="8593998523";
+var DB = "https://werccoin-default-rtdb.firebaseio.com";
+var ADM = "8593998523";
 var tg=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
 var rid=localStorage.getItem('w_uid')||('u'+Math.floor(Math.random()*999999));
 var uname='Игрок',uuser='';
