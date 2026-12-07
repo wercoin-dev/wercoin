@@ -488,15 +488,31 @@ function playDice(mode){
   },320);
         }
 function makePromo(){
-  if(!db()){alert('Нет ссылки на базу DB!');return;}
-  var k=document.getElementById('p-k').value.trim().toUpperCase();
-  var a=Number(document.getElementById('p-a').value);
-  var m=Number(document.getElementById('p-m').value)||100;
-  if(!k||a<=0){alert('Введи название кода и сумму больше 0!');return;}
+  if(!db()){alert('Нет базы DB!');return;}
+  var k=String(document.getElementById('p-k').value).replace(/\s+/g,'').toUpperCase();
+  var raw=String(document.getElementById('p-a').value).replace(/\s+/g,'').replace(/,/g,'.');
+  var a=parseFloat(raw);
+  var m=parseInt(document.getElementById('p-m').value,10)||100;
+  if(!k){alert('Введи название промокода!');return;}
+  if(isNaN(a)||a<=0){alert('Введи сумму больше 0!');return;}
   fetch(db()+'/promos/'+k+'.json',{method:'PUT',body:JSON.stringify({a:a,m:m,u:{}})})
-    .then(function(r){if(!r.ok)throw new Error('Ошибка базы: '+r.status);alert('✅ Код '+k+' создан!');})
+    .then(function(r){if(!r.ok)throw new Error('Ошибка базы: '+r.status);alert('✅ Промокод '+k+' на '+a.toFixed(8)+' W создан!');})
     .catch(function(e){alert('❌ '+e.message);});
-}  
+}
+function usePromo(){
+  if(!db()){alert('Нет базы DB!');return;}
+  var k=String(document.getElementById('p-in').value).replace(/\s+/g,'').toUpperCase();
+  if(!k){alert('Введи промокод!');return;}
+  fetch(db()+'/promos/'+k+'.json').then(function(r){return r.json()}).then(function(d){
+    if(!d||typeof d.a!=='number'){alert('❌ Промокод не найден!');return;}
+    var used=d.u?Object.keys(d.u):[];
+    if(used.indexOf(String(uid))>=0){alert('⚠️ Ты уже активировал этот код!');return;}
+    if(used.length>=(d.m||100)){alert('❌ Активации закончились!');return;}
+    c+=Number(d.a);ui();save(true);
+    fetch(db()+'/promos/'+k+'/u/'+uid+'.json',{method:'PUT',body:'true'});
+    alert('🎉 Начислено +'+Number(d.a).toFixed(8)+' W!');
+  });
+}
 function usePromo(){var k=document.getElementById('p-in').value.trim().toUpperCase();if(!k||!db())return;fetch(db()+'/promos/'+k+'.json').then(function(r){return r.json()}).then(function(d){if(!d||Object.keys(d.u||{}).length>=d.m){alert('Неверный код');return;}if(d.u&&d.u[uid]){alert('Уже активирован');return;}c+=d.a;ui();save(true);fetch(db()+'/promos/'+k+'/u/'+uid+'.json',{method:'PUT',body:'true'});alert('+'+d.a.toFixed(8)+' W!');});}
 var pSide='sell',pBank='⚡ СБП',pCurTab=1;
 function setPSide(s){pSide=s;document.getElementById('p-side-sell').style.borderColor=s==='sell'?'#22c55e':'#29334d';document.getElementById('p-side-sell').style.color=s==='sell'?'#4ade80':'#94a3b8';document.getElementById('p-side-buy').style.borderColor=s==='buy'?'#22c55e':'#29334d';document.getElementById('p-side-buy').style.color=s==='buy'?'#4ade80':'#94a3b8';}
