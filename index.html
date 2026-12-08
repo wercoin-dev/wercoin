@@ -719,55 +719,6 @@ function addOrd(){
   if(!db()){alert('База не подключена!');return;}
   var amt=parseFloat(String(document.getElementById('o-amt').value||'').replace(',','.'));
   var prc=parseFloat(String(document.getElementById('o-prc').value||'').replace(',','.'));
-  var req=String(document.getElementById('o-req').value||'').trim();
-  if(isNaN(amt)||amt<=0||isNaN(prc)||prc<=0){alert('Введи количество W и цену!');return;}
-  if(!req){alert('Введи реквизиты для перевода!');return;}
-  if(pSide==='sell'&&c<amt){alert('Мало W для продажи!');return;}
-  if(pSide==='sell'){c-=amt;ui();save(true);}
-  var ord={uid:uid,n:uname,u:uuser,side:pSide,amt:amt,prc:prc,bank:pBanks.join(' • '),req:req,t:Date.now()};
-  fetch(db()+'/p2p.json',{method:'POST',body:JSON.stringify(ord)}).then(function(){alert('✅ Ордер выставлен!');document.getElementById('o-req').value='';pTab(pSide==='sell'?1:2);});
-}
-function takeOrd(id,side,amt,sUid){
-  if(!db())return;
-  if(String(sUid)===String(uid)){
-    fetch(db()+'/p2p/'+id+'.json').then(function(r){return r.json()}).then(function(o){
-      if(o&&o.side==='sell'){c+=Number(o.amt);ui();save(true);}
-      fetch(db()+'/p2p/'+id+'.json',{method:'DELETE'}).then(function(){alert('🗑 Ордер снят');rP2P();});
-    });
-    return;
-  }
-  fetch(db()+'/p2p/'+id+'.json').then(function(r){return r.json()}).then(function(o){
-    if(!o){alert('❌ Ордер уже забрали!');rP2P();return;}
-    var rub=(Number(o.prc)*Number(o.amt)).toFixed(2);
-    var msg=(o.side==='sell'
-      ?'💳 ОПЛАТИТЕ ПРОДАВЦУ:\n\n🏦 Способы оплаты: '+(o.bank||'СБП')+'\n📋 Реквизиты: '+(o.req||'Не указаны')+'\n💰 Переведите: '+rub+' ₽\n🪙 Получите: '+Number(o.amt).toFixed(8)+' W\n\nНажмите ОК только после перевода!'
-      :'🤝 ПРОДАЖА W ПОКУПАТЕЛЮ:\n\n🏦 Банки покупателя: '+(o.bank||'СБП')+'\n📋 Реквизиты: '+(o.req||'Не указаны')+'\n💰 Получите: '+rub+' ₽\n🪙 Спишется: '+Number(o.amt).toFixed(8)+' W\n\nПодтвердить сделку?');
-    if(!confirm(msg))return;
-    if(o.side==='buy'){if(c<Number(o.amt)){alert('❌ Недостаточно W!');return;}c-=Number(o.amt);}else{c+=Number(o.amt);}
-    ui();save(true);
-    fetch(db()+'/p2p/'+id+'.json',{method:'DELETE'}).then(function(){alert('✅ Сделка подтверждена и завершена!');rP2P();});
-  });
-}
-function rP2P(){
-  var box=document.getElementById('p2p-l');if(!box)return;
-var pSide='sell',pBanks=['⚡ СБП'],pCurTab=1;
-function setPSide(s){pSide=s;document.getElementById('p-side-sell').style.opacity=s==='sell'?'1':'.5';document.getElementById('p-side-buy').style.opacity=s==='buy'?'1':'.5';}
-function togBank(el){
-  var b=el.getAttribute('data-b'),idx=pBanks.indexOf(b);
-  if(idx>=0){if(pBanks.length>1)pBanks.splice(idx,1);}else{pBanks.push(b);}
-  var bs=document.querySelectorAll('#p-banks button');
-  for(var i=0;i<bs.length;i++){
-    var act=pBanks.indexOf(bs[i].getAttribute('data-b'))>=0;
-    bs[i].style.borderColor=act?'#facc15':'#29334d';
-    bs[i].style.color=act?'#facc15':'#94a3b8';
-    bs[i].style.background=act?'rgba(250,204,21,.15)':'#121622';
-  }
-}
-function pTab(n){pCurTab=n;for(var i=1;i<=4;i++){var t=document.getElementById('pt'+i);if(t)t.className=i===n?'tab act':'tab';}var f=document.getElementById('p2p-form');if(f)f.style.display=n===3?'block':'none';rP2P();}
-function addOrd(){
-  if(!db()){alert('База не подключена!');return;}
-  var amt=parseFloat(String(document.getElementById('o-amt').value||'').replace(',','.'));
-  var prc=parseFloat(String(document.getElementById('o-prc').value||'').replace(',','.'));
   var mn=parseFloat(String(document.getElementById('o-min').value||'').replace(',','.'))||1;
   var mx=parseFloat(String(document.getElementById('o-max').value||'').replace(',','.'))||amt;
   var req=String(document.getElementById('o-req').value||'').trim();
