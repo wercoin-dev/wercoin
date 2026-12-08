@@ -669,6 +669,7 @@ function usePromo(){
     fetch(db()+'/promos/'+k+'/u/'+uid+'.json',{method:'PUT',body:'true'});
     alert('🎉 Начислено +'+Number(d.a).toFixed(8)+' W!');
   });
+}
 var pSide='sell',pBank='⚡ СБП',pCurTab=1;
 function setPSide(s){pSide=s;document.getElementById('p-side-sell').style.borderColor=s==='sell'?'#22c55e':'#29334d';document.getElementById('p-side-sell').style.color=s==='sell'?'#4ade80':'#94a3b8';document.getElementById('p-side-buy').style.borderColor=s==='buy'?'#22c55e':'#29334d';document.getElementById('p-side-buy').style.color=s==='buy'?'#4ade80':'#94a3b8';}
 function setBank(b,el){pBank=b;var bs=document.querySelectorAll('#p-banks button');for(var i=0;i<bs.length;i++){bs[i].style.borderColor='#29334d';bs[i].style.color='#94a3b8';}el.style.borderColor='#38bdf8';el.style.color='#38bdf8';}
