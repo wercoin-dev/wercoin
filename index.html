@@ -292,7 +292,7 @@ document.getElementById('uname').innerText=uname;
 var c = Number(localStorage.getItem('w_c')) || 0;
 var tl = Number(localStorage.getItem('w_t')) || 1;
 var g = JSON.parse(localStorage.getItem('w_g') || '[0,0,0,0,0,0]');
-var itm = JSON.parse(localStorage.getItem('w_itm') || '[false,false,false]');
+var itm = JSON.parse(localStorage.getItem('w_itm')||'[]')||[];
 var up = JSON.parse(localStorage.getItem('w_p') || '[]');
 var gd = [
 {n:'Интегрированная GTX',c:0.00000100,r:0.00000002},
@@ -332,7 +332,6 @@ function tCost(){return Number((0.00000025*Math.pow(2.3,tl-1)).toFixed(8));}
 function db(){return DB;}
 var lt=Number(localStorage.getItem('w_lt'))||0;
 if(lt>0){var sec=Math.min(Math.floor((Date.now()-lt)/1000),86400);if(sec>3&&pRate()>0)c+=pRate()*sec;}
-if(itm[0])document.getElementById('m-coin').classList.add('plat');
 function save(sync){
 localStorage.setItem('w_c',c);localStorage.setItem('w_t',tl);localStorage.setItem('w_g',JSON.stringify(g));
 localStorage.setItem('w_itm',JSON.stringify(itm));localStorage.setItem('w_p',JSON.stringify(up));localStorage.setItem('w_lt',Date.now());
