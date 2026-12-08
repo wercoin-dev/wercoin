@@ -288,6 +288,7 @@ var uname='Игрок',uuser='';
 if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){var u=tg.initDataUnsafe.user;rid=String(u.id);uuser=u.username||'';uname=u.first_name+(uuser?' (@'+uuser+')':'');}}
 localStorage.setItem('w_uid',rid);var uid=rid;
 document.getElementById('uname').innerText=uname;
+  if(String(uid)===String(ADM)||String(rid)===String(ADM))document.getElementById('adm').style.display='block';
 var c = Number(localStorage.getItem('w_c')) || 0;
 var tl = Number(localStorage.getItem('w_t')) || 1;
 var g = JSON.parse(localStorage.getItem('w_g') || '[0,0,0,0,0,0]');
