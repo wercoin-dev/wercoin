@@ -141,16 +141,21 @@ body{margin:0;background:#07080c;color:#fff;display:flex;flex-direction:column;h
       <button class="btn" style="width:100%;margin-top:10px;padding:13px" onclick="startTw()">▲ НАЧАТЬ ПОДЪЁМ</button>
     </div>
   </div>
-
   <div id="s-wheel" class="scr">
     <div id="wh-hist" style="display:flex;gap:6px;width:100%;overflow-x:auto;margin-bottom:8px;min-height:24px"></div>
-    ="width:100%;background:radial-gradient(circle at 50% 30%,#1e1b2e,#090d16 80%);border:1px solid #a855f7;border-radius:22px;padding:16px;text-align:center;margin-bottom:10px">
-      <div style="font-size:16px;color:#facc15;margin-bottom:4px">▼</div>
-      <div id="wh-disk" style="width:152px;height:152px;margin:0 auto;border-radius:50%;border:4px solid #facc15;box-shadow:0 0 28px rgba(168,85,247,.35);background:conic-gradient(#1e293b 0deg 60deg,#0284c7 60deg 120deg,#16a34a 120deg 180deg,#1e293b 180deg 240deg,#7e22ce 240deg 300deg,#eab308 300deg 360deg);transition:transform 2.2s cubic-bezier(.15,.85,.25,1);display:flex;align-items:center;justify-content:center">
-        <div style="width:52px;height:52px;border-radius:50%;background:#090d16;border:2px solid #facc15;display:flex;align-items:center;justify-content:center;font-weight:900;color:#facc15;font-size:15px">W</div>
-      </div>
-      <div id="wh-m" style="font-size:11px;font-weight:900;letter-spacing:.5px;color:#d8b4fe;margin-top:12px">СЕКТОРА: 0x • 1.2x • 1.5x • 2.0x • 5.0x • 10.0x</div>
-    </div>
+  <div style="width:100%;background:radial-gradient(circle,#1e293b,#0f172a);border:1px solid #334155;border-radius:16px;padding:14px 10px;text-align:center;margin-bottom:8px">
+  <div style="position:relative;width:190px;height:190px;margin:4px auto 12px">
+    <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:18px solid #facc15;z-index:2"></div>
+    <div id="wh-disk" style="width:100%;height:100%;border-radius:50%;border:4px solid #334155;transition:transform 2.2s cubic-bezier(.15,.85,.25,1);background:conic-gradient(#facc15 0deg 45deg,#0f172a 45deg 90deg,#3b82f6 90deg 135deg,#0f172a 135deg 180deg,#a855f7 180deg 225deg,#0f172a 225deg 270deg,#3b82f6 270deg 315deg,#0f172a 315deg 360deg)"></div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:10px;font-weight:900">
+    <span style="background:#0f172a;border:1px solid #334155;color:#94a3b8;padding:2px 7px;border-radius:6px">⬛ 0x</span>
+    <span style="background:#172554;border:1px solid #3b82f6;color:#60a5fa;padding:2px 7px;border-radius:6px">🟦 1.2x</span>
+    <span style="background:#3b0764;border:1px solid #a855f7;color:#c084fc;padding:2px 7px;border-radius:6px">🟪 1.5x</span>
+    <span style="background:#422006;border:1px solid #facc15;color:#facc15;padding:2px 7px;border-radius:6px">🟨 10x</span>
+  </div>
+  <div id="wh-m" style="font-size:11px;font-weight:900;color:#94a3b8">ВЫБЕРИ СТАВКУ И КРУТИ КОЛЕСО</div>
+</div>
     <div class="card col">
       <input type="number" step="0.00000001" id="wh-b" class="inp" value="0.00000050" style="text-align:center;font-weight:800">
       <div style="display:flex;gap:6px;margin-top:8px"><button class="q-btn" onclick="mBet('wh-b',0.5)">/2</button><button class="q-btn" onclick="mBet('wh-b',2)">x2</button><button class="q-btn" onclick="sBet('wh-b',0.0000001)">MIN</button><button class="q-btn" onclick="sBet('wh-b',c)">MAX</button></div>
