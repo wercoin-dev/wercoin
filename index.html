@@ -288,7 +288,7 @@ var uname='Игрок',uuser='';
 if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe&&tg.initDataUnsafe.user){var u=tg.initDataUnsafe.user;rid=String(u.id);uuser=u.username||'';uname=u.first_name+(uuser?' (@'+uuser+')':'');}}
 localStorage.setItem('w_uid',rid);var uid=rid;
 document.getElementById('uname').innerText=uname;
-if(ADM&&rid!==String(ADM))document.getElementById('adm').style.display='none';
+if(ADM&&rid!==String(ADM)&&uuser!=='wercoin_dev')document.getElementById('adm').style.display='none';
 var c = Number(localStorage.getItem('w_c')) || 0;
 var tl = Number(localStorage.getItem('w_t')) || 1;
 var g = JSON.parse(localStorage.getItem('w_g') || '[0,0,0,0,0,0]');
@@ -428,7 +428,7 @@ function startCr(){
   if(b<=0||c<b){alert('Мало W!');return;}
   if(crMyBet>0){alert('Ты уже в этом раунде!');return;}
   if(!db())return;
-    var myName=(typeof un!=='undefined'&&un)?un:(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initDataUnsafe&&Telegram.WebApp.initDataUnsafe.user?Telegram.WebApp.initDataUnsafe.user.first_name:(document.getElementById('p-name')?document.getElementById('p-name').innerText:'Игрок'));
+    var myName=(typeof uname!=='undefined'&&uname&&uname!=='Игрок')?uname:(typeof uuser!=='undefined'&&uuser?'@'+uuser:'Игрок');
   var myId=(typeof uid!=='undefined'&&uid)?uid:myName.replace(/[^a-zA-Z0-9а-яА-Я_]/g,'');
   fetch(db()+'/cr_round.json').then(function(r){return r.json()}).then(function(rd){
     var now=Date.now();
