@@ -979,13 +979,13 @@ const b = takeBet('cf-bet'); if(!b) return;
 const res = Math.random() < 0.49 ? cfSide : (1 - cfSide);
 cfSpin += 1800 + (res * 180);
 const c = document.getElementById('cf-coin');
-c.style.transform = rotateY(${cfSpin}deg);
+  c.style.transform = 'rotateY(' + cfSpin + 'deg)';
 setTimeout(()=>{
 c.innerText = res === 0 ? 'W' : '★';
 if(res === cfSide){
 const win = Number((b * 1.95).toFixed(8));
 S.bal = Number((S.bal + win).toFixed(8));
-toast(🪙 Угадали! +${fmt(win)} W);
+    toast('🪙 Угадали! +' + fmt(win) + ' W');
 pushLive('3D Монета', b, 1.95, win);
 } else {
 toast('🪙 Не угадали сторону');
