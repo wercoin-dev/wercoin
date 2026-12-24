@@ -406,11 +406,6 @@ function renderUI(){
   document.getElementById('bal-txt').innerText = fmt(S.bal);
   document.getElementById('stat-tap').innerText = '+' + fmt(getTapPower());
   document.getElementById('stat-pas').innerText = '+' + fmt(getPassiveHour());
-  const mx = getMaxEn();
-  if(S.en > mx) S.en = mx;
-  document.getElementById('en-txt').innerText = Math.floor(S.en) + ' / ' + mx;
-  document.getElementById('en-bar').style.width = Math.min(100, (S.en/mx)*100) + '%';
-
   const cTap = Number((0.00000150 * Math.pow(1.85, S.tapLvl - 1)).toFixed(8));
   const cEn = Number((0.00000200 * Math.pow(1.75, S.enLvl - 1)).toFixed(8));
   const cReg = Number((0.00000300 * Math.pow(1.9, S.regLvl - 1)).toFixed(8));
