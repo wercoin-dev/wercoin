@@ -1187,7 +1187,6 @@ function startHilo(){
   hlState = {bet:b, cur, mult:1, active:true};
   document.getElementById('hl-card').innerText = HL_NAMES[cur] + '♠';
   document.getElementById('hl-mult').innerText = '1.00x';
-Используйте код с осторожностью.
 document.getElementById('hl-ctrls').style.display = 'grid';
 document.getElementById('hl-go').innerText = 'Забрать ставку';
 }
@@ -1200,12 +1199,12 @@ if(ok){
 hlState.cur = nxt;
 hlState.mult = Number((hlState.mult * 1.38).toFixed(2));
 document.getElementById('hl-mult').innerText = hlState.mult + 'x';
-document.getElementById('hl-go').innerText = Забрать ${fmt(hlState.bet * hlState.mult)} W;
+    document.getElementById('hl-go').innerText = 'Забрать ' + fmt(hlState.bet * hlState.mult) + ' W';
 } else {
 hlState.active = false;
 document.getElementById('hl-ctrls').style.display = 'none';
 document.getElementById('hl-go').innerText = 'Сделать ставку';
-toast(🃏 Не угадали (${HL_NAMES[nxt]})!);
+    toast('🃏 Не угадали (' + HL_NAMES[nxt] + ')!');
 pushLive('ХиЛо', hlState.bet, 0, 0);
 }
 }
