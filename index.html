@@ -1219,53 +1219,53 @@ while(s > 21 && aces > 0){ s -= 10; aces--; }
 return s;
 }
 function renderBJ(){
-const badge = v => <div style="width:36px;height:46px;background:#fff;color:#0f172a;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900">${v===11?'A':v}</div>;
-document.getElementById('bj-d-cards').innerHTML = bjState.d.map(badge).join('');
-document.getElementById('bj-p-cards').innerHTML = bjState.p.map(badge).join('');
-document.getElementById('bj-d-sc').innerText = calcHand(bjState.d);
-document.getElementById('bj-p-sc').innerText = calcHand(bjState.p);
+  const badge = v => '<div style="width:36px;height:46px;background:#fff;color:#0f172a;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900">'+(v===11?'A':v)+'</div>';
+  document.getElementById('bj-d-cards').innerHTML = bjState.d.map(badge).join('');
+  document.getElementById('bj-p-cards').innerHTML = bjState.p.map(badge).join('');
+  document.getElementById('bj-d-sc').innerText = calcHand(bjState.d);
+  document.getElementById('bj-p-sc').innerText = calcHand(bjState.p);
 }
 function startBJ(){
-const b = takeBet('bj-bet'); if(!b) return;
-bjState = {bet:b, p:[drawCard(), drawCard()], d:[drawCard()], active:true};
-document.getElementById('bj-acts').style.display = 'grid';
-document.getElementById('bj-go').disabled = true;
-renderBJ();
-if(calcHand(bjState.p) === 21) bjStand();
+  const b = takeBet('bj-bet'); if(!b) return;
+  bjState = {bet:b, p:[drawCard(), drawCard()], d:[drawCard()], active:true};
+  document.getElementById('bj-acts').style.display = 'grid';
+  document.getElementById('bj-go').disabled = true;
+  renderBJ();
+  if(calcHand(bjState.p) === 21) bjStand();
 }
 function bjHit(){
-if(!bjState || !bjState.active) return;
-bjState.p.push(drawCard());
-renderBJ();
-if(calcHand(bjState.p) > 21){
-bjState.active = false;
-document.getElementById('bj-acts').style.display = 'none';
-document.getElementById('bj-go').disabled = false;
-toast('♠️ Перебор! Больше 21');
-pushLive('Блэкджек', bjState.bet, 0, 0);
-}
+  if(!bjState || !bjState.active) return;
+  bjState.p.push(drawCard());
+  renderBJ();
+  if(calcHand(bjState.p) > 21){
+    bjState.active = false;
+    document.getElementById('bj-acts').style.display = 'none';
+    document.getElementById('bj-go').disabled = false;
+    toast('♠️ Перебор! Больше 21');
+    pushLive('Блэкджек', bjState.bet, 0, 0);
+  }
 }
 function bjStand(){
-if(!bjState || !bjState.active) return;
-bjState.active = false;
-while(calcHand(bjState.d) < 17) bjState.d.push(drawCard());
-renderBJ();
-document.getElementById('bj-acts').style.display = 'none';
-document.getElementById('bj-go').disabled = false;
-const ps = calcHand(bjState.p), ds = calcHand(bjState.d);
-if(ds > 21 || ps > ds){
-const win = Number((bjState.bet * 2).toFixed(8));
-S.bal = Number((S.bal + win).toFixed(8));
-toast(♠️ Победа (${ps} vs ${ds})! +${fmt(win)} W);
-pushLive('Блэкджек', bjState.bet, 2, win);
-} else if(ps === ds){
-S.bal = Number((S.bal + bjState.bet).toFixed(8));
-toast(♠️ Ничья (${ps}:${ds}) — возврат ставки);
-} else {
-toast(♠️ Дилер победил (${ds} vs ${ps}));
-pushLive('Блэкджек', bjState.bet, 0, 0);
-}
-renderUI(); saveUser();
+  if(!bjState || !bjState.active) return;
+  bjState.active = false;
+  while(calcHand(bjState.d) < 17) bjState.d.push(drawCard());
+  renderBJ();
+  document.getElementById('bj-acts').style.display = 'none';
+  document.getElementById('bj-go').disabled = false;
+  const ps = calcHand(bjState.p), ds = calcHand(bjState.d);
+  if(ds > 21 || ps > ds){
+    const win = Number((bjState.bet * 2).toFixed(8));
+    S.bal = Number((S.bal + win).toFixed(8));
+    toast('♠️ Победа (' + ps + ' vs ' + ds + ')! +' + fmt(win) + ' W');
+    pushLive('Блэкджек', bjState.bet, 2, win);
+  } else if(ps === ds){
+    S.bal = Number((S.bal + bjState.bet).toFixed(8));
+    toast('♠️ Ничья (' + ps + ':' + ds + ') — возврат ставки');
+  } else {
+    toast('♠️ Дилер победил (' + ds + ' vs ' + ps + ')');
+    pushLive('Блэкджек', bjState.bet, 0, 0);
+  }
+  renderUI(); saveUser();
 }
 let p2pView = 'market';
 let p2pSelBanks = ['СБП'];
