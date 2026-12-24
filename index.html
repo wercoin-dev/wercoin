@@ -565,77 +565,100 @@ async function saveUser(){
 S.lastSeen = Date.now();
 localStorage.setItem('wp_save_' + UID, JSON.stringify(S));
 try{
-await fetch(${DB}/wp_users/${UID}.json, {
-method:'PATCH',
-body: JSON.stringify({
-name: UNAME, bal: S.bal, tapLvl: S.tapLvl, enLvl: S.enLvl, regLvl: S.regLvl,
-gpus: S.gpus, col: S.col, ownCols: S.ownCols, skin: S.skin, ownSkins: S.ownSkins, lastSeen: S.lastSeen
-})
-});
-}catch(e){}
+    await fetch(DB + '/wp_users/' + UID + '.json', {
+      method:'PATCH',
+      body: JSON.stringify({
+        name: UNAME, bal: S.bal, tapLvl: S.tapLvl, enLvl: S.enLvl, regLvl: S.regLvl,
+        gpus: S.gpus, col: S.col, ownCols: S.ownCols, skin: S.skin, ownSkins: S.ownSkins, lastSeen: S.lastSeen
+      })
+    });
+  }catch(e){}
 }
 setInterval(saveUser, 12000);
+
 async function initApp(){
-if(UID === ADM) document.getElementById('adm-panel').style.display = 'block';
-const botUser = 'wercoin_pro_bot';
-document.getElementById('ref-link').value = https://t.me{botUser}?start=ref_${UID};
-const loc = localStorage.getItem('wp_save_' + UID);
-if(loc) Object.assign(S, JSON.parse(loc));
-try{
-const r = await fetch(${DB}/wp_users/${UID}.json);
-const d = await r.json();
-if(d && typeof d.bal === 'number'){
-Object.assign(S, d);
-const offlineSec = Math.min(28800, Math.max(0, (Date.now() - (d.lastSeen||Date.now()))/1000));
-const offEarn = (getPassiveHour()/3600) * offlineSec;
-if(offEarn > 0.00000001){
-S.bal = Number((S.bal + offEarn).toFixed(8));
-toast(💤 Офлайн-доход: +${fmt(offEarn)} W);
+  if(UID === ADM) document.getElementById('adm-panel').style.display = 'block';
+  const botUser = 'wercoin_pro_bot';
+  document.getElementById('ref-link').value = 'https://t.me/' + botUser + '?start=ref_' + UID;
+
+  const loc = localStorage.getItem('wp_save_' + UID);
+  if(loc) Object.assign(S, JSON.parse(loc));
+
+  try{
+    const r = await fetch(DB + '/wp_users/' + UID + '.json');
+    const d = await r.json();
+    if(d && typeof d.bal === 'number'){
+      Object.assign(S, d);
+      const offlineSec = Math.min(28800, Math.max(0, (Date.now() - (d.lastSeen||Date.now()))/1000));
+      const offEarn = (getPassiveHour()/3600) * offlineSec;
+      if(offEarn > 0.00000001){
+        S.bal = Number((S.bal + offEarn).toFixed(8));
+        toast('💤 Офлайн-доход: +' + fmt(offEarn) + ' W');
+      }
+    } else {
+      const startParam = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : '';
+      if(startParam && startParam.startsWith('ref_')){
+        const refId = startParam.replace('ref_','');
+        if(refId && refId !== UID){
+          S.refBy = refId;
+          S.bal = 0.00000250;
+          const rr = await fetch(DB + '/wp_users/' + refId + '/bal.json');
+          const rb = await rr.json();
+          if(typeof rb === 'number'){
+            await fetch(DB + '/wp_users/' + refId + '/bal.json', {method:'PUT', body: JSON.stringify(Number((rb+0.00000500).toFixed(8)))});
+          }
+        }
+      }
+    }
+  }catch(e){}
+  applyVisuals(); renderUI(); saveUser();
 }
-} else {
-const startParam = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : '';
-if(startParam && startParam.startsWith('ref_')){
-const refId = startParam.replace('ref_','');
-if(refId && refId !== UID){
-S.refBy = refId;
-S.bal = 0.00000250;
-const rr = await fetch(${DB}/wp_users/${refId}/bal.json);
-const rb = await rr.json();
-if(typeof rb === 'number'){
-await fetch(${DB}/wp_users/${refId}/bal.json, {method:'PUT', body: JSON.stringify(Number((rb+0.00000500).toFixed(8)))});
-}
-}
-}
-}
-}catch(e){}
-applyVisuals(); renderUI(); saveUser();
-}
+
 async function loadTop(){
-const box = document.getElementById('top-list');
-box.innerHTML = 'Загрузка...';
-try{
-const r = await fetch(${DB}/wp_users.json);
-const all = await r.json() || {};
-const arr = Object.entries(all).map(([id,u])=>({id, ...u})).sort((a,b)=>(b.bal||0)-(a.bal||0)).slice(0,15);
-box.innerHTML = arr.map((u,idx)=>{
-const cObj = COLORS.find(x=>x.id===u.col) || COLORS[0];
-const sObj = SKINS.find(x=>x.id===u.skin) || SKINS[0];
-return <div class="row-item" style="padding:8px 10px"> <div style="display:flex;align-items:center;gap:8px"> <b style="width:18px;color:var(--muted)">#${idx+1}</b> <span class="mini-coin" style="width:22px;height:22px;font-size:11px;margin:0;background:${sObj.bg}">W</span> <span style="font-weight:800;font-size:13px;color:${cObj.hex}">${u.name||'Игрок'}</span> </div> <b style="font-size:12px;color:var(--green)">${fmt(u.bal)} W</b> </div>;
-}).join('') || 'Пока пусто';
-}catch(e){ box.innerHTML = 'Ошибка сети'; }
+  const box = document.getElementById('top-list');
+  box.innerHTML = '<div style="font-size:12px;color:var(--muted)">Загрузка...</div>';
+  try{
+    const r = await fetch(DB + '/wp_users.json');
+    const all = await r.json() || {};
+    const arr = Object.entries(all).map(([id,u])=>({id, ...u})).sort((a,b)=>(b.bal||0)-(a.bal||0)).slice(0,15);
+    box.innerHTML = arr.map((u,idx)=>{
+      const cObj = COLORS.find(x=>x.id===u.col) || COLORS[0];
+      const sObj = SKINS.find(x=>x.id===u.skin) || SKINS[0];
+      return '<div class="row-item" style="padding:8px 10px"><div style="display:flex;align-items:center;gap:8px"><b style="width:18px;color:var(--muted)">#'+(idx+1)+'</b><span class="mini-coin" style="width:22px;height:22px;font-size:11px;margin:0;background:'+sObj.bg+'">W</span><span style="font-weight:800;font-size:13px;color:'+cObj.hex+'">'+(u.name||'Игрок')+'</span></div><b style="font-size:12px;color:var(--green)">'+fmt(u.bal)+' W</b></div>';
+    }).join('') || 'Пока пусто';
+  }catch(e){ box.innerHTML = 'Ошибка сети'; }
 }
+
 async function createPromo(){
-if(UID !== ADM) return;
-const code = document.getElementById('adm-code').value.trim().toUpperCase();
-const sum = Number(document.getElementById('adm-sum').value);
-const uses = parseInt(document.getElementById('adm-uses').value);
-if(!code || sum<=0 || uses<=0) return toast('❌ Заполните все поля');
-await fetch(${DB}/wp_promos/${code}.json, {
-method:'PUT',
-body: JSON.stringify({sum: Number(sum.toFixed(8)), uses, usedBy:{}})
-});
-document.getElementById('adm-code').value = '';
-toast(👑 Промокод ${code} создан без комиссии!);
+  if(UID !== ADM) return;
+  const code = document.getElementById('adm-code').value.trim().toUpperCase();
+  const sum = Number(document.getElementById('adm-sum').value);
+  const uses = parseInt(document.getElementById('adm-uses').value);
+  if(!code || sum<=0 || uses<=0) return toast('❌ Заполните все поля');
+  await fetch(DB + '/wp_promos/' + code + '.json', {
+    method:'PUT',
+    body: JSON.stringify({sum: Number(sum.toFixed(8)), uses, usedBy:{}})
+  });
+  document.getElementById('adm-code').value = '';
+  toast('👑 Промокод ' + code + ' создан без комиссии!');
+}
+
+async function usePromo(){
+  const code = document.getElementById('promo-in').value.trim().toUpperCase();
+  if(!code) return;
+  const r = await fetch(DB + '/wp_promos/' + code + '.json');
+  const p = await r.json();
+  if(!p || p.uses <= 0) return toast('❌ Код не найден или закончился');
+  if(p.usedBy && p.usedBy[UID]) return toast('⚠️ Вы уже активировали этот код');
+  p.uses -= 1;
+  if(!p.usedBy) p.usedBy = {};
+  p.usedBy[UID] = true;
+  await fetch(DB + '/wp_promos/' + code + '.json', {method:'PUT', body: JSON.stringify(p)});
+  S.bal = Number((S.bal + p.sum).toFixed(8));
+  document.getElementById('promo-in').value = '';
+  toast('🎁 +' + fmt(p.sum) + ' W зачислено!');
+  renderUI(); saveUser();
+}
 }
 async function usePromo(){
 const code = document.getElementById('promo-in').value.trim().toUpperCase();
