@@ -309,14 +309,20 @@ body{
 </nav>
 <script>
 window.addEventListener('DOMContentLoaded', () => {
-  try {
-    const code = document.getElementById('main-js').textContent;
-    new Function(code);
-  } catch (e) {
-    const d = document.createElement('div');
-    d.style = 'position:fixed;top:10px;left:10px;right:10px;background:#dc2626;color:#fff;font-size:12px;padding:12px;border-radius:12px;z-index:99999;word-break:break-word';
-    d.innerText = 'НАЙДЕНА ОШИБКА: ' + e.message;
-    document.body.appendChild(d);
+  const lines = document.getElementById('main-js').textContent.split('\n');
+  let acc = '';
+  for(let i = 0; i < lines.length; i++){
+    acc += lines[i] + '\n';
+    try { new Function(acc); }
+    catch(e) {
+      if(!e.message.includes('Unexpected end of input')){
+        const d = document.createElement('div');
+        d.style = 'position:fixed;top:10px;left:10px;right:10px;background:#dc2626;color:#fff;font-size:12px;padding:12px;border-radius:12px;z-index:99999;word-break:break-word';
+        d.innerText = 'СТРОКА +' + (i+1) + ': ' + lines[i].trim() + ' -> ' + e.message;
+        document.body.appendChild(d);
+        break;
+      }
+    }
   }
 });
 </script>
