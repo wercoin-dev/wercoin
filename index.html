@@ -1486,6 +1486,29 @@ await fetch(${DB}/wp_p2p_deals/${dealId}/status.json, {method:'PUT', body: JSON.
 toast(🎉 Сделка завершена! ${fmt(d.amount)} W отправлены покупателю);
 renderP2P();
 }
+  // Страховка клика по монете для iPhone и iPad
+(function(){
+  const sn = document.getElementById('snow');
+  if(sn) sn.style.pointerEvents = 'none';
+  const cb = document.getElementById('coin-btn');
+  if(cb){
+    cb.style.position = 'relative';
+    cb.style.zIndex = '15';
+    cb.style.touchAction = 'manipulation';
+    cb.onclick = function(e){
+      const add = getTapPower();
+      S.bal = Number((S.bal + add).toFixed(8));
+      const fl = document.createElement('div');
+      fl.className = 'float-plus';
+      fl.innerText = '+' + fmt(add);
+      fl.style.left = (e.clientX || window.innerWidth/2) + 'px';
+      fl.style.top = (e.clientY || 280) + 'px';
+      document.body.appendChild(fl);
+      setTimeout(()=>fl.remove(), 850);
+      renderUI();
+    };
+  }
+})();
 </script>
 </body>
 </html>
