@@ -881,17 +881,6 @@ if(document.getElementById('rk-st').innerText.includes('ПОЛЁТЕ')){
 rkCashed = true;
 const win = Number((rkBet * cur).toFixed(8));
 S.bal = Number((S.bal + win).toFixed(8));
-toast(🎉 Забрали ${fmt(win)} W (x${cur})!);
-pushLive('Rocket X', rkBet, cur, win);
-renderUI(); saveUser();
-}
-}
-}
-let whlDeg = 0;
-function playWheel(){
-const b = takeBet('whl-bet'); if(!b) return;
-const mults = [0, 1.5, 0, 2, 0, 5, 0, 1.5, 3, 10];
-      toast('🎉 Забрали ' + fmt(win) + ' W (x' + cur + ')!');
       pushLive('Rocket X', rkBet, cur, win);
       renderUI(); saveUser();
     }
