@@ -830,10 +830,8 @@ function startRocketLoop(){
     const pos = now % cycle;
     const rId = Math.floor(now / cycle);
     if(rId !== rkRoundId){ rkRoundId = rId; rkBet = 0; rkCashed = false; }
-
     const hash = Math.abs(Math.sin(rId * 999.13) * 10000);
     const crashAt = Math.max(1.05, Math.min(100, Number((1 + (hash % 1) * (hash % 1) * 25).toFixed(2))));
-Используйте код с осторожностью.
 const st = document.getElementById('rk-st');
 const ml = document.getElementById('rk-mult');
 const sh = document.getElementById('rk-ship');
@@ -841,10 +839,10 @@ const btn = document.getElementById('rk-btn');
 if(!st) return;
 if(pos < 4000){
 const left = ((4000 - pos)/1000).toFixed(1);
-st.innerText = Старт через ${left}с;
+      st.innerText = 'Старт через ' + left + 'с';
 ml.innerText = '1.00x'; ml.style.color = '#fff';
 sh.style.transform = 'translateY(0)';
-btn.innerText = rkBet>0 ? Ставка принята (${fmt(rkBet)}) : 'Поставить на раунд';
+      btn.innerText = rkBet>0 ? 'Ставка принята (' + fmt(rkBet) + ')' : 'Поставить на раунд';
 btn.className = 'btn btn-green';
 } else {
 const flightSec = (pos - 4000) / 1000;
@@ -859,9 +857,9 @@ btn.className = 'btn btn-dark';
 } else {
 st.innerText = '🔥 В ПОЛЁТЕ';
 ml.innerText = cur.toFixed(2) + 'x'; ml.style.color = 'var(--green)';
-sh.style.transform = translateY(-${Math.min(35, flightSec*4)}px) rotate(-12deg);
+        sh.style.transform = 'translateY(-' + Math.min(35, flightSec*4) + 'px) rotate(-12deg)';
 if(rkBet > 0 && !rkCashed){
-btn.innerText = Забрать ${fmt(rkBet * cur)} W;
+          btn.innerText = 'Забрать ' + fmt(rkBet * cur) + ' W';
 btn.className = 'btn';
 } else {
 btn.innerText = rkCashed ? 'Выигрыш забран!' : 'Раунд уже идёт';
