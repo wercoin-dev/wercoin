@@ -226,14 +226,6 @@ body{
         </div>
           </div>
     </div>
-
-    <div class="energy-box">
-      <div class="energy-top">
-        <span>⚡ Энергия</span>
-        <span id="en-txt">500 / 500</span>
-      </div>
-      <div class="bar-bg"><div class="bar-fill" id="en-bar"></div></div>
-    </div>
     <div class="card">
       <div class="card-title"><span>⚙️ Улучшения майнера</span><span style="font-size:11px;color:var(--muted)">Хардкор режим</span></div>
       <div id="upg-list" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -316,6 +308,7 @@ body{
   <button class="nav-btn" onclick="goTab('prof',this)"><span class="ico">👤</span>Профиль</button>
 </nav>
 <script>
+ window.onerror = function(m, u, l){ const d = document.createElement('div'); d.style = 'position:fixed;top:0;left:0;right:0;background:#dc2626;color:#fff;font-size:11px;padding:6px;z-index:9999'; d.innerText = 'Ошибка стр.' + l + ': ' + m; document.body.appendChild(d); };
 const DB = "https://werccoin-default-rtdb.firebaseio.com";
 const ADM = "8593998523";
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -519,20 +512,16 @@ coinBtn.addEventListener('pointerdown', (e)=>{
   fl.style.top = e.clientY + 'px';
   document.body.appendChild(fl);
   setTimeout(()=>fl.remove(), 850);
-
   if(tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
   renderUI();
 });
-
 setInterval(()=>{
-  const mx = getMaxEn();
-  if(S.en < mx) S.en = Math.min(mx, S.en + S.regLvl);
-  const perSec = getPassiveHour() / 3600;
-Используйте код с осторожностью.
-if(perSec > 0) S.bal = Number((S.bal + perSec).toFixed(8));
-document.getElementById('bal-txt').innerText = fmt(S.bal);
-document.getElementById('en-txt').innerText = Math.floor(S.en) + ' / ' + mx;
-document.getElementById('en-bar').style.width = Math.min(100, (S.en/mx)*100) + '%';
+  const autoPerSec = getTapPower() * ((S.enLvl||1) - 1);
+  const perSec = (getPassiveHour() / 3600) + autoPerSec;
+  if(perSec > 0){
+    S.bal = Number((S.bal + perSec).toFixed(8));
+    document.getElementById('bal-txt').innerText = fmt(S.bal);
+  }
 }, 1000);
 function goTab(id, el){
 document.querySelectorAll('.sec').forEach(s=>s.classList.remove('act'));
@@ -1300,7 +1289,6 @@ async function renderP2P(){
     <div id="p2p-body"><div class="card" style="text-align:center;color:var(--muted);font-size:12px">Загрузка P2P...</div></div>
   `;
   const body = document.getElementById('p2p-body');
-
   if(p2pView === 'create'){
     body.innerHTML = `<div class="card">
       <div class="card-title"><span>📢 Новое объявление (Продажа W)</span></div>
