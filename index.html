@@ -928,7 +928,7 @@ while(placed < bombs){ const r = Math.floor(Math.random()*25); if(!arr[r]){ arr[
 mnState = {bet:b, bombs, arr, open:Array(25).fill(false), mult:1, active:true};
 document.getElementById('mn-mult').innerText = '1.00x';
 document.getElementById('mn-go').innerText = 'Забрать 0.00000000 W';
-document.getElementById('mn-grid').innerHTML = Array.from({length:25},(_,i)=><button id="mc-${i}" onclick="hitMine(${i})" style="aspect-ratio:1;background:#1e293b;border:1px solid var(--accent);border-radius:10px;font-size:18px;color:#fff;cursor:pointer">?</button>).join('');
+  document.getElementById('mn-grid').innerHTML = Array.from({length:25},(_,i)=>'<button id="mc-'+i+'" onclick="hitMine('+i+')" style="aspect-ratio:1;background:#1e293b;border:1px solid var(--accent);border-radius:10px;font-size:18px;color:#fff;cursor:pointer">?</button>').join('');
 }
 function hitMine(i){
 if(!mnState || !mnState.active || mnState.open[i]) return;
@@ -945,7 +945,7 @@ cell.innerText = '💎'; cell.style.background = '#065f46';
 const openedCnt = mnState.open.filter(Boolean).length;
 mnState.mult = Number((mnState.mult * (25 / (25 - mnState.bombs - openedCnt + 1)) * 0.96).toFixed(2));
 document.getElementById('mn-mult').innerText = mnState.mult + 'x';
-document.getElementById('mn-go').innerText = Забрать ${fmt(mnState.bet * mnState.mult)} W;
+    document.getElementById('mn-go').innerText = 'Забрать ' + fmt(mnState.bet * mnState.mult) + ' W';
 }
 }
 function updDice(){
@@ -964,11 +964,11 @@ if(roll <= ch){
 el.style.color = 'var(--green)';
 const win = Number((b * mult).toFixed(8));
 S.bal = Number((S.bal + win).toFixed(8));
-toast(🎲 Победа! Выпало ${roll} (+${fmt(win)} W));
+    toast('🎲 Победа! Выпало ' + roll + ' (+' + fmt(win) + ' W)');
 pushLive('Кости', b, mult, win);
 } else {
 el.style.color = 'var(--red)';
-toast(🎲 Выпало ${roll} — мимо);
+    toast('🎲 Выпало ' + roll + ' — мимо');
 pushLive('Кости', b, 0, 0);
 }
 renderUI(); saveUser();
