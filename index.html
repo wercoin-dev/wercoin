@@ -1457,31 +1457,34 @@ async function startDeal(orderId){
     banks: o.banks, req: o.req, status: 'wait_pay', t: Date.now()
   };
   await fetch(`${DB}/wp_p2p_deals.json`, {method:'POST', body: JSON.stringify(deal)});
-  toast('🤝 Сделка открыта! Оплатите и нажмите «Я оплатил»');
-Используйте код с осторожностью.
-p2pView = 'deals';
-renderP2P();
+    toast('🤝 Сделка открыта! Оплатите и нажмите «Я оплатил»');
+  p2pView = 'deals';
+  renderP2P();
 }
+
 async function markPaid(dealId){
-await fetch(${DB}/wp_p2p_deals/${dealId}/status.json, {method:'PUT', body: JSON.stringify('paid')});
-toast('✅ Статус обновлён! Ждём подтверждения продавца');
-renderP2P();
+  await fetch(DB + '/wp_p2p_deals/' + dealId + '/status.json', {method:'PUT', body: JSON.stringify('paid')});
+  toast('✅ Статус обновлён! Ждём подтверждения продавца');
+  renderP2P();
 }
+
 async function confirmRelease(dealId){
-const r = await fetch(${DB}/wp_p2p_deals/${dealId}.json);
-const d = await r.json();
-if(!d || d.status !== 'paid' || d.sellerId !== UID) return;
-if(S.bal < d.amount) return toast('❌ Недостаточно W на балансе для завершения сделки');
-S.bal = Number((S.bal - d.amount).toFixed(8));
-renderUI(); saveUser();
-const br = await fetch(${DB}/wp_users/${d.buyerId}/bal.json);
-const bBal = Number(await br.json()) || 0;
-await fetch(${DB}/wp_users/${d.buyerId}/bal.json, {
-method:'PUT', body: JSON.stringify(Number((bBal + d.amount).toFixed(8)))
-});
-await fetch(${DB}/wp_p2p_deals/${dealId}/status.json, {method:'PUT', body: JSON.stringify('done')});
-toast(🎉 Сделка завершена! ${fmt(d.amount)} W отправлены покупателю);
-renderP2P();
+  const r = await fetch(DB + '/wp_p2p_deals/' + dealId + '.json');
+  const d = await r.json();
+  if(!d || d.status !== 'paid' || d.sellerId !== UID) return;
+  if(S.bal < d.amount) return toast('❌ Недостаточно W на балансе для завершения сделки');
+
+  S.bal = Number((S.bal - d.amount).toFixed(8));
+  renderUI(); saveUser();
+
+  const br = await fetch(DB + '/wp_users/' + d.buyerId + '/bal.json');
+  const bBal = Number(await br.json()) || 0;
+  await fetch(DB + '/wp_users/' + d.buyerId + '/bal.json', {
+    method:'PUT', body: JSON.stringify(Number((bBal + d.amount).toFixed(8)))
+  });
+  await fetch(DB + '/wp_p2p_deals/' + dealId + '/status.json', {method:'PUT', body: JSON.stringify('done')});
+  toast('🎉 Сделка завершена! ' + fmt(d.amount) + ' W отправлены покупателю');
+  renderP2P();
 }
   // Страховка клика по монете для iPhone и iPad
 (function(){
