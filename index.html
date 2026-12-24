@@ -891,31 +891,42 @@ let whlDeg = 0;
 function playWheel(){
 const b = takeBet('whl-bet'); if(!b) return;
 const mults = [0, 1.5, 0, 2, 0, 5, 0, 1.5, 3, 10];
-const idx = Math.floor(Math.random()10);
-whlDeg += 1440 + (360 - idx36 - 18);
-document.getElementById('whl-disc').style.transform = rotate(${whlDeg}deg);
-document.getElementById('whl-go').disabled = true;
-setTimeout(()=>{
-document.getElementById('whl-go').disabled = false;
-const m = mults[idx];
-const win = Number((b * m).toFixed(8));
-if(win > 0){ S.bal = Number((S.bal + win).toFixed(8)); toast(🎡 Выпало x${m}! +${fmt(win)} W); }
-else toast('💨 Сектор 0x — не повезло');
-pushLive('Колесо', b, m, win);
-renderUI(); saveUser();
-}, 3250);
+      toast('🎉 Забрали ' + fmt(win) + ' W (x' + cur + ')!');
+      pushLive('Rocket X', rkBet, cur, win);
+      renderUI(); saveUser();
+    }
+  }
+}
+
+let whlDeg = 0;
+function playWheel(){
+  const b = takeBet('whl-bet'); if(!b) return;
+  const mults = [0, 1.5, 0, 2, 0, 5, 0, 1.5, 3, 10];
+  const idx = Math.floor(Math.random() * 10);
+  whlDeg += 1440 + (360 - idx * 36 - 18);
+  document.getElementById('whl-disc').style.transform = 'rotate(' + whlDeg + 'deg)';
+  document.getElementById('whl-go').disabled = true;
+  setTimeout(()=>{
+    document.getElementById('whl-go').disabled = false;
+    const m = mults[idx];
+    const win = Number((b * m).toFixed(8));
+    if(win > 0){ S.bal = Number((S.bal + win).toFixed(8)); toast('🎡 Выпало x' + m + '! +' + fmt(win) + ' W'); }
+    else toast('💨 Сектор 0x — не повезло');
+    pushLive('Колесо', b, m, win);
+    renderUI(); saveUser();
+  }, 3250);
 }
 let mnState = null;
 function renderMinesEmpty(){
-document.getElementById('mn-grid').innerHTML = Array.from({length:25},()=><div style="aspect-ratio:1;background:rgba(30,41,59,0.8);border-radius:10px;border:1px solid var(--card-border)"></div>).join('');
+  document.getElementById('mn-grid').innerHTML = Array.from({length:25},()=>'<div style="aspect-ratio:1;background:rgba(30,41,59,0.8);border-radius:10px;border:1px solid var(--card-border)"></div>').join('');
 }
 function startMines(){
-if(mnState && mnState.active){
-const win = Number((mnState.bet * mnState.mult).toFixed(8));
-S.bal = Number((S.bal + win).toFixed(8));
-mnState.active = false;
-document.getElementById('mn-go').innerText = 'Сделать ставку';
-toast(💎 Забрали ${fmt(win)} W!);
+  if(mnState && mnState.active){
+    const win = Number((mnState.bet * mnState.mult).toFixed(8));
+    S.bal = Number((S.bal + win).toFixed(8));
+    mnState.active = false;
+    document.getElementById('mn-go').innerText = 'Сделать ставку';
+    toast('💎 Забрали ' + fmt(win) + ' W!');
 pushLive('Мины', mnState.bet, mnState.mult, win);
 renderUI(); saveUser();
 return;
