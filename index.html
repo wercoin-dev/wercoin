@@ -198,6 +198,7 @@ body{
       <span id="top-coin-badge" class="mini-coin" style="width:24px;height:24px;font-size:12px;margin:0">W</span>
       <span>Werccoin</span>
       <span class="brand-badge">PRO</span>
+         <span style="display:inline-flex;align-items:center;gap:4px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);padding:2px 7px;border-radius:99px;font-size:10px;color:#34d399"><span style="width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981"></span><b id="onl-cnt">1</b></span>
     </div>
     <div class="user-pill">
       <span id="hdr-name">Игрок</span>
@@ -223,7 +224,29 @@ body{
           <div class="coin-shine" id="coin-shine"></div>
           <div class="coin-letter">W</div>
         </div>
+          </div>
+    </div>
+
+    <div class="energy-box">
+      <div class="energy-top">
+        <span>⚡ Энергия</span>
+        <span id="en-txt">500 / 500</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="en-bar"></div></div>
+    </div>
     <div class="card">
+      <div class="card-title"><span>⚙️ Улучшения майнера</span><span style="font-size:11px;color:var(--muted)">Хардкор режим</span></div>
+      <div id="upg-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </div>
+
+  <!-- 2. ФЕРМА И ТОП -->
+  <div id="tab-farm" class="sec">
+    <div class="card">
+      <div class="card-title"><span>🖥️ GPU Ферма (Пассив)</span><span style="font-size:11px;color:var(--green)">Доход 24/7</span></div>
+      <div id="gpu-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+        <div class="card">
       <div class="card-title"><span>🏆 Топ майнеров Werccoin</span><button class="btn btn-sm btn-dark" onclick="loadTop()">Обновить</button></div>
       <div id="top-list" style="display:flex;flex-direction:column;gap:6px"></div>
     </div>
@@ -337,7 +360,7 @@ let S = {
   enLvl: 1,
   regLvl: 1,
   en: 500,
-  gpus:,
+  gpus:[],
   col: 'c0',
   ownCols: ['c0'],
   skin: 's0',
