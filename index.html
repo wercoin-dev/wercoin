@@ -308,20 +308,12 @@ body{
   <button class="nav-btn" onclick="goTab('prof',this)"><span class="ico">👤</span>Профиль</button>
 </nav>
 <script>
-<script>
-window.addEventListener('DOMContentLoaded', () => {
-  const code = document.getElementById('main-js').textContent;
-  try {
-    new Function(code);
-  } catch (e) {
-    const d = document.createElement('div');
-    d.style = 'position:fixed;top:10px;left:10px;right:10px;background:#dc2626;color:#fff;font-size:12px;padding:12px;border-radius:12px;z-index:99999;word-break:break-word';
-    d.innerText = e.name + ': ' + e.message + ' | ' + (e.stack||'').slice(0,180);
-    document.body.appendChild(d);
-  }
-});
-</script>
-<script id="main-js">
+window.addEventListener('error', function(e){
+  const d = document.createElement('div');
+  d.style = 'position:fixed;top:10px;left:10px;right:10px;background:#dc2626;color:#fff;font-size:12px;padding:12px;border-radius:12px;z-index:99999';
+  d.innerText = 'ОШИБКА: ' + e.message + ' (стр. ' + e.lineno + ')';
+  document.body.appendChild(d);
+}, true);
 const DB = "https://werccoin-default-rtdb.firebaseio.com";
 const ADM = "8593998523";
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
