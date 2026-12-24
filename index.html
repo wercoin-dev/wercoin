@@ -200,7 +200,7 @@ body{
       <span class="brand-badge">PRO</span>
          <span style="display:inline-flex;align-items:center;gap:4px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);padding:2px 7px;border-radius:99px;font-size:10px;color:#34d399"><span style="width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981"></span><b id="onl-cnt">1</b></span>
     </div>
-    <div class="user-pill">
+    <div class="user-pill" onclick="openMyProfile()" style="cursor:pointer">
       <span id="hdr-name">Игрок</span>
       <div class="avatar" id="hdr-ava">W</div>
     </div>
@@ -255,8 +255,7 @@ body{
   </div>
 
   <!-- 4. P2P БИРЖА -->
-  <div id="tab-p2p" class="sec"></div>
-
+  <div id="tab-p2p" class="sec"><div id="p2p-root"></div></div>
   <!-- 5. ПРОФИЛЬ И КАСТОМИЗАЦИЯ -->
   <div id="tab-prof" class="sec">
     <div class="card">
@@ -291,7 +290,7 @@ body{
 
     <div class="card">
       <div class="card-title"><span>👥 Реферальная программа</span></div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Приглашай друзей и получай <b style="color:var(--green)">+0.00000500 W</b> за каждого нового игрока!</p>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Приглашай друзей и получай <b style="color:var(--green)">+777.00000500 W</b> за каждого нового игрока!</p>
       <div style="display:flex;gap:8px">
         <input id="ref-link" class="inp" readonly>
         <button class="btn btn-dark" onclick="copyRef()">Копия</button>
@@ -401,29 +400,16 @@ function applyVisuals(){
   document.documentElement.style.setProperty('--coin-txt', sObj.txt);
   document.getElementById('top-coin-badge').style.background = sObj.bg;
 }
-
 function renderUI(){
   document.getElementById('bal-txt').innerText = fmt(S.bal);
   document.getElementById('stat-tap').innerText = '+' + fmt(getTapPower());
   document.getElementById('stat-pas').innerText = '+' + fmt(getPassiveHour());
-  const cTap = Number((0.00000150 * Math.pow(1.85, S.tapLvl - 1)).toFixed(8));
-  const cEn = Number((0.00000200 * Math.pow(1.75, S.enLvl - 1)).toFixed(8));
-  const cReg = Number((0.00000300 * Math.pow(1.9, S.regLvl - 1)).toFixed(8));
-  document.getElementById('upg-list').innerHTML = `
-    <div class="row-item">
-      <div><div style="font-weight:800;font-size:13px">👆 Сила клика (Ур. ${S.tapLvl})</div><div style="font-size:11px;color:var(--muted)">Увеличивает добычу за тап ×1.45</div></div>
-      <button class="btn btn-sm" ${S.bal<cTap?'disabled':''} onclick="buyUpg('tap',${cTap})">${fmt(cTap)} W</button>
-    </div>
-    <div class="row-item">
-      <div><div style="font-weight:800;font-size:13px">🔋 Запас энергии (Ур. ${S.enLvl})</div><div style="font-size:11px;color:var(--muted)">+250 к максимуму энергии</div></div>
-      <button class="btn btn-sm" ${S.bal<cEn?'disabled':''} onclick="buyUpg('en',${cEn})">${fmt(cEn)} W</button>
-    </div>
-    <div class="row-item">
-      <div><div style="font-weight:800;font-size:13px">⚡ Регенерация (Ур. ${S.regLvl})</div><div style="font-size:11px;color:var(--muted)">+${S.regLvl} ед. энергии в секунду</div></div>
-      <button class="btn btn-sm" ${S.bal<cReg?'disabled':''} onclick="buyUpg('reg',${cReg})">${fmt(cReg)} W</button>
-    </div>
-  `;
-
+    const cTap = Number((0.00000150 * Math.pow(1.85, S.tapLvl - 1)).toFixed(8));
+  const cAuto = Number((0.00000500 * Math.pow(1.95, (S.enLvl||1) - 1)).toFixed(8));
+  document.getElementById('upg-list').innerHTML =
+    '<div class="row-item"><div><div style="font-weight:800;font-size:13px">👆 Сила клика (Ур. ' + S.tapLvl + ')</div><div style="font-size:11px;color:var(--muted)">Добыча за каждый тап ×1.45</div></div><button class="btn btn-sm" ' + (S.bal<cTap?'disabled':'') + ' onclick="buyUpg(\'tap\',' + cTap + ')">' + fmt(cTap) + ' W</button></div>' +
+    '<div class="row-item"><div><div style="font-weight:800;font-size:13px">🤖 Авто-майнер (Ур. ' + ((S.enLvl||1)-1) + ')</div><div style="font-size:11px;color:var(--muted)">Авто-добыча ' + ((S.enLvl||1)-1) + ' тап/сек</div></div><button class="btn btn-sm" ' + (S.bal<cAuto?'disabled':'') + ' onclick="buyUpg(\'en\',' + cAuto + ')">' + fmt(cAuto) + ' W</button></div>';
+  
   document.getElementById('gpu-list').innerHTML = GPUS.map((g,i)=>{
     const cnt = S.gpus[i]||0;
     const cost = Number((g.base * Math.pow(1.45, cnt)).toFixed(8));
