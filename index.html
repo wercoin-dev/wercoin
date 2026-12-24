@@ -559,7 +559,7 @@ setInterval(saveUser, 12000);
 
 async function initApp(){
   if(UID === ADM) document.getElementById('adm-panel').style.display = 'block';
-  const botUser = 'wercoin_pro_bot';
+  const botUser = 'werccoin_tap_bot'
   document.getElementById('ref-link').value = 'https://t.me/' + botUser + '?start=ref_' + UID;
 
   const loc = localStorage.getItem('wp_save_' + UID);
@@ -586,7 +586,7 @@ async function initApp(){
           const rr = await fetch(DB + '/wp_users/' + refId + '/bal.json');
           const rb = await rr.json();
           if(typeof rb === 'number'){
-            await fetch(DB + '/wp_users/' + refId + '/bal.json', {method:'PUT', body: JSON.stringify(Number((rb+0.00000500).toFixed(8)))});
+            await fetch(DB + '/wp_users/' + refId + '/bal.json', {method:'PUT', body: JSON.stringify(Number((rb+777.00000500).toFixed(8)))});
           }
         }
       }
@@ -1490,6 +1490,68 @@ async function confirmRelease(dealId){
     };
   }
 })();
+  // --- ПРОФИЛЬ В ШАПКЕ (ДАТА ВХОДА) И ПРОФИЛЬ В ТОПЕ (ПЕРЕХОД В ТГ) ---
+const U_TAG = uData && uData.username ? uData.username : '';
+if(!localStorage.getItem('wp_joined_' + UID)) localStorage.setItem('wp_joined_' + UID, String(Date.now()));
+const JOINED_TS = Number(localStorage.getItem('wp_joined_' + UID));
+
+function showModal(html){
+  let m = document.getElementById('wp-modal');
+  if(!m){
+    m = document.createElement('div');
+    m.id = 'wp-modal';
+    m.style = 'position:fixed;inset:0;background:rgba(2,6,23,0.84);backdrop-filter:blur(8px);z-index:95;display:flex;align-items:center;justify-content:center;padding:16px';
+    m.onclick = (e)=>{ if(e.target===m) closeModal(); };
+    m.innerHTML = '<div id="wp-modal-box" class="card" style="width:100%;max-width:360px;border-color:var(--accent);text-align:center"></div>';
+    document.body.appendChild(m);
+  }
+  document.getElementById('wp-modal-box').innerHTML = html;
+  m.style.display = 'flex';
+}
+function closeModal(){
+  const m = document.getElementById('wp-modal');
+  if(m) m.style.display = 'none';
+}
+
+function openMyProfile(){
+  const cObj = COLORS.find(x=>x.id===S.col) || COLORS[0];
+  const sObj = SKINS.find(x=>x.id===S.skin) || SKINS[0];
+  const dt = new Date(JOINED_TS).toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  let gpuCnt = 0;
+  GPUS.forEach((g,i)=> gpuCnt += (S.gpus[i]||0));
+  showModal(
+    '<div class="mini-coin" style="width:72px;height:72px;font-size:34px;background:' + sObj.bg + ';margin-bottom:10px">W</div>' +
+    '<div style="font-size:19px;font-weight:900;color:' + cObj.hex + ';text-shadow:0 0 12px ' + cObj.hex + '66">' + UNAME + '</div>' +
+    '<div style="font-size:11px;color:var(--accent);margin:4px 0 12px">📅 В игре с ' + dt + '</div>' +
+    '<div class="grid-2" style="text-align:left;margin-bottom:12px">' +
+      '<div style="background:rgba(9,13,26,0.85);padding:8px 10px;border-radius:12px"><div style="font-size:10px;color:var(--muted)">Баланс</div><b style="font-size:12px;color:var(--green)">' + fmt(S.bal) + ' W</b></div>' +
+      '<div style="background:rgba(9,13,26,0.85);padding:8px 10px;border-radius:12px"><div style="font-size:10px;color:var(--muted)">Ферма (' + gpuCnt + ' GPU)</div><b style="font-size:12px;color:var(--accent)">+' + fmt(getPassiveHour()) + '/ч</b></div>' +
+    '</div>' +
+    '<button class="btn btn-dark" style="width:100%" onclick="closeModal()">Закрыть</button>'
+  );
+}
+
+function openTopUser(id){
+  const u = (window._topUsers && window._topUsers[id]) || null;
+  if(!u) return;
+  const cObj = COLORS.find(x=>x.id===u.col) || COLORS[0];
+  const sObj = SKINS.find(x=>x.id===u.skin) || SKINS[0];
+  const dt = u.joined ? new Date(u.joined).toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',year:'numeric'}) : 'давно';
+  let gpuCnt = 0, pasH = 0;
+  GPUS.forEach((g,i)=>{ const c = (u.gpus&&u.gpus[i])||0; gpuCnt += c; pasH += c * g.rate; });
+  const tgUrl = u.tag ? ('https://t.me/' + u.tag) : ('tg://user?id=' + id);
+  showModal(
+    '<div class="mini-coin" style="width:72px;height:72px;font-size:34px;background:' + sObj.bg + ';margin-bottom:10px">W</div>' +
+    '<div style="font-size:19px;font-weight:900;color:' + cObj.hex + ';text-shadow:0 0 12px ' + cObj.hex + '66">' + (u.name||'Игрок') + '</div>' +
+    '<div style="font-size:11px;color:var(--muted);margin:4px 0 12px">📅 В игре с ' + dt + ' • Скин: ' + sObj.name + '</div>' +
+    '<div class="grid-2" style="text-align:left;margin-bottom:12px">' +
+      '<div style="background:rgba(9,13,26,0.85);padding:8px 10px;border-radius:12px"><div style="font-size:10px;color:var(--muted)">Баланс</div><b style="font-size:12px;color:var(--green)">' + fmt(u.bal) + ' W</b></div>' +
+      '<div style="background:rgba(9,13,26,0.85);padding:8px 10px;border-radius:12px"><div style="font-size:10px;color:var(--muted)">Ферма (' + gpuCnt + ' GPU)</div><b style="font-size:12px;color:var(--accent)">+' + fmt(pasH) + '/ч</b></div>' +
+    '</div>' +
+    '<a href="' + tgUrl + '" target="_blank" class="btn" style="display:block;text-decoration:none;margin-bottom:8px">✈️ Открыть профиль в Telegram</a>' +
+    '<button class="btn btn-dark" style="width:100%" onclick="closeModal()">Закрыть</button>'
+  );
+}
 </script>
 </body>
 </html>
