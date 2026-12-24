@@ -659,23 +659,6 @@ async function usePromo(){
   toast('🎁 +' + fmt(p.sum) + ' W зачислено!');
   renderUI(); saveUser();
 }
-}
-async function usePromo(){
-const code = document.getElementById('promo-in').value.trim().toUpperCase();
-if(!code) return;
-const r = await fetch(${DB}/wp_promos/${code}.json);
-const p = await r.json();
-if(!p || p.uses <= 0) return toast('❌ Код не найден или закончился');
-if(p.usedBy && p.usedBy[UID]) return toast('⚠️ Вы уже активировали этот код');
-p.uses -= 1;
-if(!p.usedBy) p.usedBy = {};
-p.usedBy[UID] = true;
-await fetch(${DB}/wp_promos/${code}.json, {method:'PUT', body: JSON.stringify(p)});
-S.bal = Number((S.bal + p.sum).toFixed(8));
-document.getElementById('promo-in').value = '';
-toast(🎁 +${fmt(p.sum)} W зачислено!);
-renderUI(); saveUser();
-}
 function copyRef(){
 const el = document.getElementById('ref-link');
 el.select(); navigator.clipboard.writeText(el.value);
