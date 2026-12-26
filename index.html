@@ -318,7 +318,7 @@ window.addEventListener('error', function(e){
 const DB = "https://werccoin-default-rtdb.firebaseio.com";
 const ADM = "8593998523";
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-if(tg){ tg.ready(); tg.expand(); }
+  if(tg){ tg.ready(); tg.expand(); if(tg.disableVerticalSwipes) tg.disableVerticalSwipes(); if(tg.enableClosingConfirmation) tg.enableClosingConfirmation(); }
 
 const uData = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
 const UID = uData ? String(uData.id) : (localStorage.getItem('wp_uid') || ('u' + Math.floor(Math.random()*900000+100000)));
@@ -698,16 +698,26 @@ toast('📋 Ссылка скопирована!');
 }
 initApp();
 const GAMES_LIST = [
-  {id:'rocket', name:'Rocket X', desc:'Полёт до 100x', icon:'🚀', glow:'rgba(56,189,248,0.45)', grad:'linear-gradient(145deg,#0f172a,#1e3a8a)'},
-  {id:'wheel', name:'Колесо 10X', desc:'3D-барабан удачи', icon:'🎡', glow:'rgba(16,185,129,0.45)', grad:'linear-gradient(145deg,#0f172a,#065f46)'},
-  {id:'mines', name:'Мины 3D', desc:'Кристаллы и бомбы', icon:'💎', glow:'rgba(244,63,94,0.45)', grad:'linear-gradient(145deg,#0f172a,#881337)'},
-  {id:'dice', name:'Кости 3D', desc:'Настрой свой шанс', icon:'🎲', glow:'rgba(139,92,246,0.45)', grad:'linear-gradient(145deg,#0f172a,#4c1d95)'},
-  {id:'coinflip', name:'Алмаз / Корона', desc:'3D Монета ×1.95', icon:'👑', glow:'rgba(245,158,11,0.5)', grad:'linear-gradient(145deg,#0f172a,#78350f)'},
-  {id:'plinko', name:'Плинко 3D', desc:'Пирамида шаров', icon:'🔮', glow:'rgba(236,72,153,0.45)', grad:'linear-gradient(145deg,#0f172a,#831843)'},
-  {id:'towers', name:'Башня 3D', desc:'Подъём на вершину', icon:'🏰', glow:'rgba(20,184,166,0.45)', grad:'linear-gradient(145deg,#0f172a,#115e59)'},
-  {id:'cases', name:'Крипто-Кейсы', desc:'3D-рулетка призов', icon:'🧰', glow:'rgba(251,113,133,0.45)', grad:'linear-gradient(145deg,#0f172a,#9f1239)'},
-  {id:'hilo', name:'ХиЛо 3D', desc:'Выше или ниже', icon:'🃏', glow:'rgba(6,182,212,0.45)', grad:'linear-gradient(145deg,#0f172a,#155e75)'},
-  {id:'bj', name:'Блэкджек 3D', desc:'21 против дилера', icon:'♠️', glow:'rgba(148,163,184,0.45)', grad:'linear-gradient(145deg,#0f172a,#1e293b)'}
+  {id:'rocket', title:'CRASH', sub:'WERCCOIN', badge:'x100', bCol:'#38bdf8', grad:'linear-gradient(160deg,#0c1938 0%,#1d4ed8 55%,#060913 100%)',
+   art:'<svg viewBox="0 0 160 150" style="width:100%;height:135px;display:block"><defs><linearGradient id="gRk" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="55%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs><circle cx="118" cy="36" r="22" fill="rgba(56,189,248,0.18)"/><path d="M22 126 Q72 108 118 46" stroke="#38bdf8" stroke-width="4" fill="none" stroke-dasharray="6 4"/><g transform="translate(106,34) rotate(38)"><path d="M0-28 C14-12 16 12 10 24 L-10 24 C-16 12 -14-12 0-28Z" fill="url(#gRk)"/><circle cx="0" cy="-4" r="6" fill="#0f172a" stroke="#7dd3fc" stroke-width="2"/><path d="M-10 14 L-20 26 L-8 24Z M10 14 L20 26 L8 24Z" fill="#f43f5e"/><path d="M-6 24 L0 42 L6 24Z" fill="#fbbf24"/></g></svg>'},
+  {id:'mines', title:'MINES', sub:'CRYSTALS', badge:'x1000', bCol:'#10b981', grad:'linear-gradient(160deg,#052e16 0%,#059669 55%,#04120c 100%)',
+   art:'<svg viewBox="0 0 160 150" style="width:100%;height:135px;display:block"><polygon points="80,18 122,48 106,108 54,108 38,48" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/><polygon points="80,18 102,48 80,108 58,48" fill="#34d399" opacity="0.8"/><polygon points="80,18 122,48 102,48" fill="#ecfdf5" opacity="0.65"/><circle cx="114" cy="96" r="18" fill="#1e293b" stroke="#475569" stroke-width="3"/><circle cx="114" cy="96" r="6" fill="#ef4444"/></svg>'},
+  {id:'coinflip', title:'COINFLIP', sub:'STREAK 3D', badge:'NEW', bCol:'#f59e0b', grad:'linear-gradient(160deg,#271504 0%,#b45309 55%,#0c0702 100%)',
+   art:'<svg viewBox="0 0 160 150" style="width:100%;height:135px;display:block"><defs><radialGradient id="gCn" cx="35%" cy="30%"><stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/></radialGradient></defs><circle cx="80" cy="68" r="46" fill="url(#gCn)" stroke="#fde047" stroke-width="4"/><circle cx="80" cy="68" r="36" fill="none" stroke="#92400e" stroke-width="2" stroke-dasharray="4 3"/><text x="80" y="83" text-anchor="middle" font-size="44" font-weight="900" fill="#451a03">W</text></svg>'},
+  {id:'bj', title:'BLACKJACK', sub:'VIP TABLE', badge:'NEW', bCol:'#38bdf8', grad:'linear-gradient(160deg,#081c24 0%,#0e7490 55%,#040b10 100%)',
+   art:'<svg viewBox="0 0 160 150" style="width:100%;height:135px;display:block"><g transform="translate(46,24) rotate(-12)"><rect width="46" height="66" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><text x="10" y="20" font-size="14" font-weight="900" fill="#ef4444">A</text><text x="23" y="45" text-anchor="middle" font-size="24" fill="#ef4444">♥</text></g><g transform="translate(74,20) rotate(10)"><rect width="46" height="66" rx="7" fill="#f8fafc" stroke="#38bdf8" stroke-width="2"/><text x="10" y="20" font-size="14" font-weight="900" fill="#0f172a">K</text><text x="23" y="45" text-anchor="middle" font-size="24" fill="#0f172a">♠</text></g><circle cx="80" cy="96" r="16" fill="#f59e0b" stroke="#fff" stroke-width="2"/></svg>'},
+  {id:'wheel', title:'WHEEL 10X', sub:'FORTUNE', badge:'x10', bCol:'#a855f7', grad:'linear-gradient(160deg,#1e0b36 0%,#6d28d9 55%,#090414 100%)',
+   art:'<svg viewBox="0 0 160 150" style="width:100%;height:135px;display:block"><circle cx="80" cy="70" r="44" fill="#1e1b4b" stroke="#c084fc" stroke-width="5"/><path d="M80 70 L80 26 A44 44 0 0 1 118 48 Z" fill="#10b981"/><path d="M80 70 L118 48 A44 44 0 0 1 118 92 Z" fill="#f59e0b"/><path d="M80 70 L80 114 A44 44 0 0 1 42 92 Z" fill="#ef4444"/><path d="M80 70 L42 48 A44 44 0 0 1 80 26 Z" fill="#38bdf8"/><circle cx="80" cy="70" r="13" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/><polygon points="80,16 73,28 87,28" fill="#fbbf24"/></svg>'},
+  {id:'dice', title:'DICE 3D', sub:'ROLL WIN', badge:'95%', bCol:'#6366f1', grad:'linear-gradient(160deg,#111438 0%,#4338ca 55%,#060818 100%)',
+   art:'<svg viewBox="0 0 160 150" style="width:100%;height:135px;display:block"><g transform="translate(46,28) rotate(-8)"><rect width="68" height="68" rx="14" fill="#6366f1" stroke="#c7d2fe" stroke-width="3"/><circle cx="20" cy="20" r="6" fill="#fff"/><circle cx="48" cy="20" r="6" fill="#fff"/><circle cx="34" cy="34" r="6" fill="#fbbf24"/><circle cx="20" cy="48" r="6" fill="#fff"/><circle cx="48" cy="48" r="6" fill="#fff"/></g></svg>'},
+  {id:'plinko', title:'PLINKO', sub:'PYRAMID', badge:'x50', bCol:'#ec4899', grad:'linear-gradient(160deg,#2d0a1e 0%,#be185d 55%,#10040b 100%)',
+   art:'<svg viewBox="0 0 160 150" style="width:100%;height:135px;display:block"><circle cx="80" cy="26" r="4" fill="#fff"/><circle cx="66" cy="46" r="4" fill="#fff"/><circle cx="94" cy="46" r="4" fill="#fff"/><circle cx="52" cy="66" r="4" fill="#fff"/><circle cx="80" cy="66" r="4" fill="#fff"/><circle cx="108" cy="66" r="4" fill="#fff"/><circle cx="38" cy="86" r="4" fill="#fff"/><circle cx="66" cy="86" r="4" fill="#fff"/><circle cx="94" cy="86" r="4" fill="#fff"/><circle cx="122" cy="86" r="4" fill="#fff"/><circle cx="86" cy="54" r="9" fill="#fbbf24" stroke="#fff" stroke-width="2"/></svg>'},
+  {id:'towers', title:'TOWERS', sub:'CLIMB UP', badge:'NEW', bCol:'#14b8a6', grad:'linear-gradient(160deg,#062624 0%,#0f766e 55%,#03100f 100%)',
+   art:'<svg viewBox="0 0 160 150" style="width:100%;height:135px;display:block"><rect x="44" y="24" width="72" height="20" rx="5" fill="#2dd4bf" stroke="#ccfbf1" stroke-width="2"/><rect x="44" y="50" width="72" height="20" rx="5" fill="#14b8a6"/><rect x="44" y="76" width="72" height="20" rx="5" fill="#0d9488"/><polygon points="80,27 83,33 90,34 85,38 86,44 80,41 74,44 75,38 70,34 77,33" fill="#fef08a"/></svg>'},
+  {id:'cases', title:'CASES 3D', sub:'LOOT BOX', badge:'x25', bCol:'#f43f5e', grad:'linear-gradient(160deg,#2c0914 0%,#be123c 55%,#110308 100%)',
+   art:'<svg viewBox="0 0 160 150" style="width:100%;height:135px;display:block"><rect x="38" y="46" width="84" height="52" rx="10" fill="#f43f5e" stroke="#fecdd3" stroke-width="2.5"/><path d="M38 64 L122 64" stroke="#881337" stroke-width="4"/><rect x="70" y="54" width="20" height="20" rx="4" fill="#fbbf24" stroke="#fff" stroke-width="2"/></svg>'},
+  {id:'hilo', title:'HI-LO 3D', sub:'HIGH / LOW', badge:'NEW', bCol:'#06b6d4', grad:'linear-gradient(160deg,#08202c 0%,#0284c7 55%,#040c12 100%)',
+   art:'<svg viewBox="0 0 160 150" style="width:100%;height:135px;display:block"><rect x="52" y="22" width="56" height="78" rx="9" fill="#fff" stroke="#38bdf8" stroke-width="3"/><text x="80" y="68" text-anchor="middle" font-size="30" font-weight="900" fill="#0f172a">Q♦</text><polygon points="34,54 44,42 44,66" fill="#10b981"/><polygon points="126,64 116,52 116,76" fill="#ef4444"/></svg>'}
 ];
 
 function renderGamesHub(){
@@ -715,10 +725,13 @@ function renderGamesHub(){
   hub.style.display = 'grid';
   document.getElementById('game-arena').style.display = 'none';
   hub.innerHTML = GAMES_LIST.map(g=>
-    '<div onclick="openGame(\'' + g.id + '\')" style="background:' + g.grad + ';border:1px solid rgba(255,255,255,0.18);border-radius:22px;padding:18px 12px 14px;cursor:pointer;position:relative;overflow:hidden;text-align:center;box-shadow:0 12px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2);transition:transform .15s" onpointerdown="this.style.transform=\'scale(0.95) rotateX(8deg)\'" onpointerup="this.style.transform=\'none\'" onpointerleave="this.style.transform=\'none\'">' +
-      '<div style="width:76px;height:76px;margin:0 auto 10px;border-radius:22px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.22),rgba(15,23,42,0.75));border:1px solid rgba(255,255,255,0.2);box-shadow:0 10px 22px ' + g.glow + ', inset 0 2px 6px rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:48px;filter:drop-shadow(0 8px 10px rgba(0,0,0,0.6))">' + g.icon + '</div>' +
-      '<div style="font-weight:900;font-size:15px;color:#fff;letter-spacing:0.2px">' + g.name + '</div>' +
-      '<div style="font-size:11px;color:rgba(226,232,240,0.75);margin-top:3px">' + g.desc + '</div>' +
+    '<div onclick="openGame(\'' + g.id + '\')" style="background:' + g.grad + ';border:1px solid rgba(255,255,255,0.22);border-radius:20px;height:182px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.25);transition:transform .14s" onpointerdown="this.style.transform=\'scale(0.95)\'" onpointerup="this.style.transform=\'none\'" onpointerleave="this.style.transform=\'none\'">' +
+      '<div style="position:absolute;top:9px;left:9px;background:rgba(9,13,26,0.78);border:1px solid ' + g.bCol + ';color:' + g.bCol + ';font-size:10px;font-weight:900;padding:2px 7px;border-radius:8px;z-index:3;letter-spacing:0.4px">' + g.badge + '</div>' +
+      '<div style="position:relative;z-index:1;padding-top:4px">' + g.art + '</div>' +
+      '<div style="position:absolute;inset:auto 0 0 0;padding:22px 8px 10px;background:linear-gradient(to top,rgba(4,7,17,0.96) 45%,transparent);text-align:center;z-index:2">' +
+        '<div style="font-size:10px;font-weight:800;color:' + g.bCol + ';letter-spacing:1px">' + g.sub + '</div>' +
+        '<div style="font-weight:900;font-size:18px;color:#fff;letter-spacing:0.5px;text-shadow:0 3px 10px rgba(0,0,0,0.95);line-height:1.1">' + g.title + '</div>' +
+      '</div>' +
     '</div>'
   ).join('');
 }
