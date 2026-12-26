@@ -452,20 +452,23 @@ function renderUI(){
     }).join('');
   }
  
-
   document.getElementById('nick-colors').innerHTML = COLORS.map(c=>{
     const own = S.ownCols.includes(c.id);
     const eq = S.col === c.id;
-    return `<div class="skin-item 
+    return '<div class="skin-item ' + (own?'owned':'') + ' ' + (eq?'equipped':'') + '" onclick="pickColor(\'' + c.id + '\',' + c.price + ')">' +
+      '<div style="font-weight:900;font-size:13px;color:' + c.hex + ';text-shadow:0 0 10px ' + c.hex + '66;margin-bottom:4px">' + c.name + '</div>' +
+      '<div style="font-size:10px;color:var(--muted)">' + (eq?'Активен':(own?'Надеть':fmt(c.price)+' W')) + '</div>' +
+    '</div>';
+  }).join('');
 
   document.getElementById('coin-skins').innerHTML = SKINS.map(sk=>{
     const own = S.ownSkins.includes(sk.id);
     const eq = S.skin === sk.id;
-    return `<div class="skin-item ${own?'owned':''} ${eq?'equipped':''}" onclick="pickSkin('${sk.id}',${sk.price})">
-      <div class="mini-coin" style="background:${sk.bg}">W</div>
-      <div style="font-weight:800;font-size:11px;margin-bottom:2px">${sk.name}</div>
-      <div style="font-size:10px;color:var(--muted)">${eq?'Активен':(own?'Надеть':fmt(sk.price)+' W')}</div>
-    </div>`;
+    return '<div class="skin-item ' + (own?'owned':'') + ' ' + (eq?'equipped':'') + '" onclick="pickSkin(\'' + sk.id + '\',' + sk.price + ')">' +
+      '<div class="mini-coin" style="background:' + sk.bg + '">W</div>' +
+      '<div style="font-weight:800;font-size:11px;margin-bottom:2px">' + sk.name + '</div>' +
+      '<div style="font-size:10px;color:var(--muted)">' + (eq?'Активен':(own?'Надеть':fmt(sk.price)+' W')) + '</div>' +
+    '</div>';
   }).join('');
 }
 
