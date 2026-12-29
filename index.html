@@ -735,7 +735,6 @@ function renderGamesHub(){
     '</div>'
   ).join('');
 }
-</script><script>
 async function pushLive(game, bet, mult, win){
   try{
     const item = {name:UNAME, game, mult:Number(mult.toFixed(2)), win:Number(win.toFixed(8)), t:Date.now()};
@@ -1530,6 +1529,7 @@ async function renderP2P(){
     </div>`;
     return;
   }
+  </script><script>
   if(p2pView === 'market'){
     try{
       const r = await fetch(DB + '/wp_p2p_orders.json');
