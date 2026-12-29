@@ -1618,7 +1618,7 @@ async function renderP2P(){
   }
 }
 clearInterval(window._p2pTick);
-window._p2pTick = setInterval(()=>{ if(p2pView==='deals' && document.getElementById('tab-p2p').classList.contains('act')) renderP2P(); }, 1000);
+window._p2pTick = setInterval(()=>{ if(p2pView==='deals' && document.getElementById('tab-p2p').classList.contains('act')) renderP2P(); }, 15000);
 
 async function publishOrder(){
   const price = Number(document.getElementById('p2-price').value);
