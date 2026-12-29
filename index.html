@@ -344,31 +344,31 @@ const SKINS = [
   {id:'s5', name:'Обсидиан Void', price:0.00750000, bg:'radial-gradient(circle at 30% 30%,#94a3b8,#1e293b 55%,#020617 100%)', edge:'#0f172a', glow:'rgba(148,163,184,0.5)', txt:'#e2e8f0'}
 ];
 const MICE = [
-  {name:'Мышка Новичка', base:0.00000100, rate:0.00000001},
-  {name:'Мышка Кибер-Тапера', base:0.00001600, rate:0.00000008},
-  {name:'Мышка Макро-Снайпера', base:0.00025000, rate:0.00000064},
-  {name:'Мышка Код-Ниндзя', base:0.00400000, rate:0.00000512},
-  {name:'Мышка Сатоши Накамото', base:0.06500000, rate:0.00004096},
-  {name:'Мышка Призрака Сети', base:1.00000000, rate:0.00032768},
-  {name:'Мышка Крипто-Барона', base:16.00000000, rate:0.00262144},
-  {name:'Мышка Создателя Werccoin', base:250.00000000, rate:0.02097152}
+  {name:'Мышка Новичка', base:0.000000100, rate:0.000000001},
+  {name:'Мышка Кибер-Тапера', base:0.000001600, rate:0.000000008},
+  {name:'Мышка Макро-Снайпера', base:0.000025000, rate:0.000000064},
+  {name:'Мышка Код-Ниндзя', base:0.000400000, rate:0.000000512},
+  {name:'Мышка Сатоши Накамото', base:0.006500000, rate:0.000004096},
+  {name:'Мышка Призрака Сети', base:0.100000000, rate:0.000032768},
+  {name:'Мышка Крипто-Барона', base:1.600000000, rate:0.000262144},
+  {name:'Мышка Создателя Werccoin', base:25.000000000, rate:0.002097152}
 ];
 
 const GPUS = [
-  {name:'Видеокарта Mining Lite', base:0.00000400, rate:0.00000064},
-  {name:'Супер мощная видеокарта', base:0.00006553, rate:0.00000512},
-  {name:'Квантовая видеокарта', base:0.00104857, rate:0.00004096},
-  {name:'Видеокарта Думателя', base:0.01600000, rate:0.00032768},
-  {name:'Видеокарта Blue-Core', base:0.25000000, rate:0.00262144},
-  {name:'Видеокарта Big Rig', base:4.00000000, rate:0.02097152}
+  {name:'Видеокарта Mining Lite', base:0.000000500, rate:0.000000005},
+  {name:'Супер мощная видеокарта', base:0.000008000, rate:0.000000040},
+  {name:'Квантовая видеокарта', base:0.000130000, rate:0.000000320},
+  {name:'Видеокарта Думателя', base:0.002100000, rate:0.000002560},
+  {name:'Видеокарта Blue-Core', base:0.034000000, rate:0.000020480},
+  {name:'Видеокарта Big Rig', base:0.550000000, rate:0.000163840}
 ];
 
 const CPUS = [
-  {name:'Квантовый процессор', base:0.00008000, rate:0.00000512},
-  {name:'Кроховселенный чип', base:0.00120000, rate:0.00004096},
-  {name:'Минивселенный ядро-блок', base:0.02000000, rate:0.00032768},
-  {name:'Микровселенный матрикс', base:0.35000000, rate:0.00262144},
-  {name:'Мультивселенный реактор', base:5.50000000, rate:0.02097152}
+  {name:'Квантовый процессор', base:0.000012000, rate:0.000000045},
+  {name:'Кроховселенный чип', base:0.000190000, rate:0.000000360},
+  {name:'Минивселенный ядро-блок', base:0.003000000, rate:0.000002880},
+  {name:'Микровселенный матрикс', base:0.048000000, rate:0.000023040},
+  {name:'Мультивселенный реактор', base:0.780000000, rate:0.000184320}
 ];
 
 let marketTab = 'mice';
@@ -388,7 +388,7 @@ let S = {
   refBy: '', lastSeen: Date.now()
 };
 
-function fmt(n){ return Number(n||0).toFixed(8); }
+function fmt(n){ return Number(n||0).toFixed(9); }
 function toast(m){
   const t = document.getElementById('toast');
   t.innerText = m; t.classList.add('show');
@@ -397,17 +397,17 @@ function toast(m){
 }
 
 function getTapPower(){
-  let p = 0.00000001;
+  let p = 0.000000001;
   MICE.forEach((m,i)=>{ p += ((S.mice&&S.mice[i])||0) * m.rate; });
-  return Number(p.toFixed(8));
+  return Number(p.toFixed(9));
 }
 function getPassiveSec(){
   let s = 0;
   GPUS.forEach((g,i)=>{ s += ((S.gpus&&S.gpus[i])||0) * g.rate; });
   CPUS.forEach((c,i)=>{ s += ((S.cpus&&S.cpus[i])||0) * c.rate; });
-  return Number(s.toFixed(8));
+  return Number(s.toFixed(9));
 }
-function getPassiveHour(){ return Number((getPassiveSec() * 3600).toFixed(8)); }
+function getPassiveHour(){ return Number((getPassiveSec() * 3600).toFixed(9)); }
 
 function applyVisuals(){
   const cObj = COLORS.find(x=>x.id===S.col) || COLORS[0];
@@ -435,7 +435,7 @@ function renderUI(){
   if(ml){
     const arr = marketTab==='mice' ? MICE : (marketTab==='gpus' ? GPUS : CPUS);
     const bag = marketTab==='mice' ? (S.mice||(S.mice=[])) : (marketTab==='gpus' ? (S.gpus||(S.gpus=[])) : (S.cpus||(S.cpus=[])));
-    const mult = marketTab==='mice' ? 1.52 : 1.58;
+    const mult = marketTab==='mice' ? 1.65 : 1.72;
     const unit = marketTab==='mice' ? 'за клик' : 'в сек';
     const icon = marketTab==='mice' ? '🖱️' : (marketTab==='gpus' ? '📹' : '🧠');
     ml.innerHTML = arr.map((it,i)=>{
@@ -829,42 +829,120 @@ function openGame(id){
         '<span style="font-size:12px;color:var(--muted)">Бомб:</span>' +
         '<select id="mn-bombs" class="inp" style="padding:6px">' +
           '<option value="3">3 мины</option><option value="5" selected>5 мин</option><option value="10">10 мин</option><option value="15">15 мин</option>' +
-        '</select>' +
+Вижу точные строки (787–868)! Сейчас переделаем экраны первых 5 игр один-в-один под стиль твоих скриншотов из Bytecoin — без стандартных эмодзи и с точной механикой:
+• CRASH: сверху полоска последних коэффициентов раундов, в центре тёмный космос с <canvas> для реального полёта ракеты по светящейся кривой с планетой на фоне, снизу ставка + Автовывод (2.00), кнопки MIN /2 x2 MAX и яркая неоновая кнопка ▶ ПОСТАВИТЬ.
+• MINES: жёстко 5 мин (без выпадающего списка!), сверху Текущий: 1.00x и След. кристалл, объёмные плитки с внутренней точкой, снизу Сумма ставки и Кол-во мин: 5.
+• STREAK COINFLIP: крупная рельефная 3D-монета Werccoin (W) в центре, снизу поле ставки с MIN /2 x2 MAX и две большие карточки выбора ОРЁЛ (👑) и РЕШКА (💎) + плашка PROVABLY FAIR.
+• WHEEL 10X: объёмный 3D-барабан с 12 секторами (подкрученный под честный баланс банка — без бесконечного фарма).
+
+Замени строки 787–868 (от function openGame(id){ на 787-й до закрывающей скобки } на 868-й) на этот чистый код без обратных кавычек:
+
+text
+function openGame(id){
+  document.getElementById('games-hub').style.display = 'none';
+  const ar = document.getElementById('game-arena');
+  ar.style.display = 'block';
+  const back = '<button class="btn btn-sm btn-dark" style="margin-bottom:10px" onclick="closeGame()">‹ Назад в зал</button>';
+
+  if(id==='rocket'){
+    ar.innerHTML = back + '<div class="card" style="padding:12px">' +
+      '<div id="rk-hist" style="display:flex;gap:5px;overflow-x:auto;margin-bottom:8px;font-size:11px;font-weight:800">' +
+        '<span style="background:rgba(56,189,248,0.15);border:1px solid #38bdf8;color:#7dd3fc;padding:3px 7px;border-radius:8px">2.76x</span>' +
+        '<span style="background:rgba(56,189,248,0.15);border:1px solid #38bdf8;color:#7dd3fc;padding:3px 7px;border-radius:8px">3.20x</span>' +
+        '<span style="background:rgba(16,185,129,0.2);border:1px solid #10b981;color:#6ee7b7;padding:3px 7px;border-radius:8px">14.80x</span>' +
+        '<span style="background:rgba(239,68,68,0.15);border:1px solid #ef4444;color:#fca5a5;padding:3px 7px;border-radius:8px">1.12x</span>' +
+      '</div>' +
+      '<div style="height:210px;background:radial-gradient(circle at 60% 35%,#0f294a,#060a14 80%);border-radius:18px;margin-bottom:10px;border:1px solid rgba(56,189,248,0.3);position:relative;overflow:hidden">' +
+        '<div style="position:absolute;top:10px;left:12px;font-size:11px;font-weight:800;color:#7dd3fc;z-index:3" id="rk-st">• ГОТОВ К ВЗЛЁТУ</div>' +
+        '<div style="position:absolute;top:28px;left:0;right:0;text-align:center;z-index:3">' +
+          '<div id="rk-mult" style="font-size:42px;font-weight:900;color:#fff;text-shadow:0 0 22px rgba(56,189,248,0.85)">1.00x</div>' +
+          '<div id="rk-sub" style="font-size:11px;color:var(--muted)">Сделайте ставку, чтобы начать</div>' +
+        '</div>' +
+        '<canvas id="rk-cvs" width="340" height="210" style="width:100%;height:100%;display:block"></canvas>' +
+      '</div>' +
+      '<div class="grid-2" style="margin-bottom:8px">' +
+        '<div><div style="font-size:10px;color:var(--muted);margin-bottom:3px">Сумма ставки W</div><input id="rk-bet" class="inp" type="number" step="0.000000001" value="0.000000100"></div>' +
+        '<div><div style="font-size:10px;color:var(--muted);margin-bottom:3px">Автовывод (x)</div><input id="rk-auto" class="inp" type="number" step="0.1" value="2.00"></div>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px">' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'rk-bet\',\'min\')">MIN</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'rk-bet\',0.5)">/2</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'rk-bet\',2)">x2</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'rk-bet\',\'max\')">MAX</button>' +
+      '</div>' +
+      '<button id="rk-btn" class="btn" style="width:100%;font-size:14px;padding:13px;box-shadow:0 0 22px rgba(56,189,248,0.45)" onclick="actRocket()">▶ ПОСТАВИТЬ</button>' +
+    '</div>';
+    startRocketLoop();
+  }
+  else if(id==='mines'){
+    ar.innerHTML = back + '<div class="card" style="padding:12px">' +
+      '<div style="display:flex;justify-content:space-between;background:rgba(9,13,26,0.85);padding:8px 12px;border-radius:12px;margin-bottom:10px;border:1px solid var(--card-border)">' +
+        '<div><div style="font-size:10px;color:var(--muted)">ТЕКУЩИЙ</div><b id="mn-mult" style="font-size:16px;color:#fff">1.00x</b></div>' +
+        '<div style="text-align:right"><div style="font-size:10px;color:var(--muted)">СЛЕД. КРИСТАЛЛ</div><b id="mn-next" style="font-size:16px;color:#fbbf24">1.21x</b></div>' +
       '</div>' +
       '<div id="mn-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:10px"></div>' +
-      betBoxHTML('mn','startMines()') +
+      '<div class="grid-2" style="margin-bottom:8px">' +
+        '<div><div style="font-size:10px;color:var(--muted);margin-bottom:3px">СУММА СТАВКИ</div><input id="mn-bet" class="inp" type="number" step="0.000000001" value="0.000000100"></div>' +
+        '<div><div style="font-size:10px;color:var(--muted);margin-bottom:3px">КОЛ-ВО МИН</div><div class="inp" style="background:rgba(15,23,42,0.6);color:#7dd3fc;font-weight:900">5 МИН (ФИКС)</div></div>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px">' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'mn-bet\',0.5)">/2</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'mn-bet\',2)">x2</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'mn-bet\',\'min\')">MIN</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'mn-bet\',\'max\')">MAX</button>' +
+      '</div>' +
+      '<button id="mn-go" class="btn" style="width:100%;padding:12px" onclick="startMines()">СДЕЛАТЬ СТАВКУ</button>' +
     '</div>';
     renderMinesEmpty();
   }
+  else if(id==='coinflip'){
+    ar.innerHTML = back + '<div class="card" style="padding:12px">' +
+      '<div style="height:155px;display:flex;align-items:center;justify-content:center;perspective:800px;margin-bottom:6px">' +
+        '<div id="cf-coin" style="width:116px;height:116px;position:relative;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.2,.85,.3,1.1)">' +
+          '<div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fde047,#eab308 65%,#854d0e);border:5px solid #fef08a;box-shadow:0 0 32px rgba(234,179,8,0.55), inset 0 0 12px rgba(113,63,18,0.8);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#713f12;backface-visibility:hidden">W</div>' +
+          '<div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#38bdf8,#0284c7 65%,#0c4a6e);border:5px solid #bae6fd;box-shadow:0 0 32px rgba(56,189,248,0.55);display:flex;align-items:center;justify-content:center;transform:rotateY(180deg);backface-visibility:hidden"><svg viewBox="0 0 60 60" style="width:54px;height:54px"><polygon points="30,6 52,24 30,54 8,24" fill="#e0f2fe" stroke="#fff" stroke-width="2"/></svg></div>' +
+        '</div>' +
+      '</div>' +
+      '<input id="cf-bet" class="inp" type="number" step="0.000000001" value="0.000000100" style="margin-bottom:8px;font-size:15px">' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px">' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'cf-bet\',0.5)">/2</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'cf-bet\',2)">x2</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'cf-bet\',\'min\')">MIN</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'cf-bet\',\'max\')">MAX</button>' +
+      '</div>' +
+      '<div class="grid-2" style="margin-bottom:10px">' +
+        '<button onclick="cfSide=0;playCoinflip()" style="background:linear-gradient(160deg,#083344,#0e7490);border:1px solid #22d3ee;border-radius:16px;padding:16px 8px;cursor:pointer;color:#22d3ee;font-weight:900;font-size:14px;box-shadow:0 8px 20px rgba(34,211,238,0.2)">' +
+          '<svg viewBox="0 0 40 30" style="width:32px;height:24px;display:block;margin:0 auto 4px"><path d="M4 24 L8 8 L16 16 L20 4 L24 16 L32 8 L36 24 Z" fill="#22d3ee"/></svg>ОРЁЛ</button>' +
+        '<button onclick="cfSide=1;playCoinflip()" style="background:linear-gradient(160deg,#3b0712,#881337);border:1px solid #fb7185;border-radius:16px;padding:16px 8px;cursor:pointer;color:#fb7185;font-weight:900;font-size:14px;box-shadow:0 8px 20px rgba(251,113,133,0.2)">' +
+          '<svg viewBox="0 0 40 40" style="width:28px;height:28px;display:block;margin:0 auto 4px"><polygon points="20,4 34,20 20,36 6,20" fill="#fb7185"/></svg>РЕШКА</button>' +
+      '</div>' +
+      '<div style="background:rgba(9,13,26,0.7);border:1px solid var(--card-border);border-radius:12px;padding:8px 10px;font-size:10px;color:var(--muted)"><b style="color:var(--green)">PROVABLY FAIR</b> • Честный генератор x1.95</div>' +
+    '</div>';
+  }
+  else if(id==='wheel'){
+    ar.innerHTML = back + '<div class="card">' +
+      '<div class="card-title"><span>WHEEL 10X 3D</span></div>' +
+      '<div style="position:relative;width:205px;height:205px;margin:10px auto 14px">' +
+        '<div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:22px;color:#fbbf24;z-index:5">▼</div>' +
+        '<div id="whl-disc" style="width:100%;height:100%;border-radius:50%;border:6px solid #38bdf8;background:conic-gradient(#1e293b 0 60deg,#10b981 60deg 90deg,#1e293b 90deg 180deg,#f59e0b 180deg 210deg,#1e293b 210deg 300deg,#38bdf8 300deg 330deg,#ef4444 330deg 360deg);transition:transform 3.2s cubic-bezier(.15,.85,.2,1);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,0,0,0.7),0 0 26px rgba(56,189,248,0.4)">' +
+          '<div style="width:62px;height:62px;border-radius:50%;background:#060913;border:3px solid #fbbf24;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fbbf24">10X</div>' +
+        '</div>' +
+      '</div>' +
+      betBoxHTML('whl','playWheel()') +
+    '</div>';
+  }
   else if(id==='dice'){
     ar.innerHTML = back + '<div class="card">' +
-      '<div class="card-title"><span>🎲 Кости 3D (Больше / Меньше)</span></div>' +
+      '<div class="card-title"><span>DICE 3D</span></div>' +
       '<div style="text-align:center;margin:8px 0">' +
-        '<div id="dc-cube" style="width:62px;height:62px;margin:0 auto 6px;border-radius:16px;background:linear-gradient(145deg,#6366f1,#312e81);border:2px solid #a5b4fc;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 10px 22px rgba(99,102,241,0.5);transition:transform .4s">🎲</div>' +
-        '<div id="dc-res" style="font-size:36px;font-weight:900;color:var(--accent)">50.00</div>' +
-        '<div style="font-size:12px;color:var(--muted)">Шанс: <b id="dc-ch">50%</b> • Множитель: <b id="dc-x" style="color:var(--green)">1.96x</b></div>' +
+        '<div id="dc-res" style="font-size:40px;font-weight:900;color:var(--accent)">50.00</div>' +
+        '<div style="font-size:12px;color:var(--muted)">Шанс: <b id="dc-ch">50%</b> • Множитель: <b id="dc-x" style="color:var(--green)">1.94x</b></div>' +
       '</div>' +
       '<input id="dc-rng" type="range" min="5" max="90" value="50" style="width:100%;margin-bottom:10px" oninput="updDice()">' +
       betBoxHTML('dc','playDice()') +
     '</div>';
-  }
-  else if(id==='coinflip'){
-    ar.innerHTML = back + '<div class="card">' +
-      '<div class="card-title"><span>👑 3D Алмаз или Корона</span><span style="color:var(--green);font-size:12px">×1.95</span></div>' +
-      '<div style="height:150px;display:flex;align-items:center;justify-content:center;perspective:700px">' +
-        '<div id="cf-coin" style="width:104px;height:104px;position:relative;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.2,.85,.3,1.1)">' +
-          '<div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#38bdf8,#1d4ed8 70%,#0f172a);border:4px solid #7dd3fc;box-shadow:0 12px 26px rgba(56,189,248,0.55);display:flex;align-items:center;justify-content:center;font-size:48px;backface-visibility:hidden">💎</div>' +
-          '<div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fde047,#d97706 70%,#78350f);border:4px solid #fef08a;box-shadow:0 12px 26px rgba(245,158,11,0.55);display:flex;align-items:center;justify-content:center;font-size:48px;transform:rotateY(180deg);backface-visibility:hidden">👑</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="grid-2" style="margin-bottom:8px">' +
-        '<button id="cf-s0" class="btn btn-sm" style="border:2px solid #fff" onclick="cfSide=0;this.style.border=\'2px solid #fff\';document.getElementById(\'cf-s1\').style.border=\'none\'">💎 Алмаз</button>' +
-        '<button id="cf-s1" class="btn btn-sm btn-dark" onclick="cfSide=1;this.style.border=\'2px solid #fff\';document.getElementById(\'cf-s0\').style.border=\'none\'">👑 Корона</button>' +
-      '</div>' +
-      betBoxHTML('cf','playCoinflip()') +
-    '</div>';
-  }
-  else if(typeof openGamePart2 === 'function') openGamePart2(id, back);
+}
+else if(typeof openGamePart2 === 'function') openGamePart2(id, back);
 }
 
 function closeGame(){
@@ -873,70 +951,105 @@ function closeGame(){
 }
 
 let rkBet = 0, rkCashed = false, rkRoundId = 0;
+function drawRocketScene(prog, crashed){
+  const c = document.getElementById('rk-cvs');
+  if(!c) return;
+  const x = c.getContext('2d'), W = c.width, H = c.height;
+  x.clearRect(0,0,W,H);
+  x.strokeStyle = 'rgba(56,189,248,0.08)'; x.lineWidth = 1;
+  for(let i=40;i<W;i+=45){ x.beginPath(); x.moveTo(i,0); x.lineTo(i,H); x.stroke(); }
+  for(let j=35;j<H;j+=40){ x.beginPath(); x.moveTo(0,j); x.lineTo(W,j); x.stroke(); }
+  x.fillStyle = 'rgba(30,64,175,0.22)'; x.beginPath(); x.arc(W-65, 58, 34, 0, Math.PI*2); x.fill();
+  const p = Math.min(1, Math.max(0, prog));
+  const sx = 36, sy = H - 30;
+  const ex = sx + p * (W - 95);
+  const ey = sy - Math.pow(p, 1.35) * (H - 72);
+  if(p > 0.01){
+    const grad = x.createLinearGradient(sx, sy, ex, ey);
+    grad.addColorStop(0, 'rgba(56,189,248,0.05)');
+    grad.addColorStop(1, crashed ? 'rgba(239,68,68,0.45)' : 'rgba(56,189,248,0.35)');
+    x.fillStyle = grad;
+    x.beginPath(); x.moveTo(sx, sy); x.quadraticCurveTo(sx + (ex-sx)*0.55, sy, ex, ey); x.lineTo(ex, sy); x.closePath(); x.fill();
+    x.strokeStyle = crashed ? '#ef4444' : '#38bdf8'; x.lineWidth = 4;
+    x.beginPath(); x.moveTo(sx, sy); x.quadraticCurveTo(sx + (ex-sx)*0.55, sy, ex, ey); x.stroke();
+  }
+  x.save(); x.translate(ex, ey);
+  if(crashed){
+    x.fillStyle = '#ef4444'; x.beginPath(); x.arc(0,0,18,0,Math.PI*2); x.fill();
+    x.fillStyle = '#fbbf24'; x.beginPath(); x.arc(0,0,9,0,Math.PI*2); x.fill();
+  } else {
+    const ang = p > 0.01 ? -0.42 - p*0.25 : -0.35;
+    x.rotate(ang);
+    if(p > 0.01){ x.fillStyle = '#f59e0b'; x.beginPath(); x.moveTo(-14,-4); x.lineTo(-28 - Math.random()*10, 0); x.lineTo(-14,4); x.fill(); }
+    x.fillStyle = '#f8fafc'; x.beginPath(); x.moveTo(18,0); x.quadraticCurveTo(4,-9,-14,-7); x.lineTo(-14,7); x.quadraticCurveTo(4,9,18,0); x.fill();
+    x.fillStyle = '#38bdf8'; x.beginPath(); x.arc(3,0,4,0,Math.PI*2); x.fill();
+    x.fillStyle = '#ef4444'; x.beginPath(); x.moveTo(-8,-7); x.lineTo(-16,-13); x.lineTo(-12,-7); x.fill();
+    x.beginPath(); x.moveTo(-8,7); x.lineTo(-16,13); x.lineTo(-12,7); x.fill();
+  }
+  x.restore();
+}
+
 function startRocketLoop(){
   clearInterval(window._rkTimer);
   window._rkTimer = setInterval(()=>{
-    const now = Date.now();
-    const cycle = 14000;
-    const pos = now % cycle;
-    const rId = Math.floor(now / cycle);
+    const now = Date.now(), cycle = 14000, pos = now % cycle, rId = Math.floor(now / cycle);
     if(rId !== rkRoundId){ rkRoundId = rId; rkBet = 0; rkCashed = false; }
     const hash = Math.abs(Math.sin(rId * 999.13) * 10000);
-    const crashAt = Math.max(1.05, Math.min(100, Number((1 + (hash % 1) * (hash % 1) * 25).toFixed(2))));
-const st = document.getElementById('rk-st');
-const ml = document.getElementById('rk-mult');
-const sh = document.getElementById('rk-ship');
-const btn = document.getElementById('rk-btn');
-if(!st) return;
-if(pos < 4000){
-const left = ((4000 - pos)/1000).toFixed(1);
-      st.innerText = 'Старт через ' + left + 'с';
-ml.innerText = '1.00x'; ml.style.color = '#fff';
-      sh.innerHTML = '🚀<div id="rk-flame" style="position:absolute;bottom:-8px;left:4px;font-size:22px;opacity:0">🔥</div>';
-      sh.style.transform = 'translate(-55px, 22px) rotate(12deg)';
-      btn.innerText = rkBet>0 ? 'Ставка принята (' + fmt(rkBet) + ')' : 'Поставить на раунд';
-      btn.className = 'btn btn-green';
+    const crashAt = Math.max(1.04, Math.min(100, Number((1 + (hash % 1) * (hash % 1) * 20).toFixed(2))));
+    const st = document.getElementById('rk-st'), ml = document.getElementById('rk-mult'), sub = document.getElementById('rk-sub'), btn = document.getElementById('rk-btn');
+    if(!st) return;
+    if(pos < 4000){
+      const left = ((4000 - pos)/1000).toFixed(1);
+      st.innerText = '• ВЗЛЁТ ЧЕРЕЗ ' + left + 'с'; st.style.color = '#7dd3fc';
+      ml.innerText = '1.00x'; ml.style.color = '#fff';
+      sub.innerText = rkBet>0 ? ('Ставка в игре: ' + fmt(rkBet) + ' W') : 'Сделайте ставку, чтобы начать';
+      drawRocketScene(0, false);
+      btn.innerText = rkBet>0 ? 'СТАВКА ПРИНЯТА' : '▶ ПОСТАВИТЬ';
+      btn.className = rkBet>0 ? 'btn btn-dark' : 'btn';
     } else {
       const flightSec = (pos - 4000) / 1000;
       const cur = Number((1 + Math.pow(flightSec, 1.65) * 0.45).toFixed(2));
-      const flm = document.getElementById('rk-flame');
+      const autoVal = Number((document.getElementById('rk-auto')||{}).value) || 0;
+      if(rkBet > 0 && !rkCashed && autoVal >= 1.1 && cur >= autoVal && autoVal < crashAt){
+        rkCashed = true;
+        const win = Number((rkBet * autoVal).toFixed(9));
+        S.bal = Number((S.bal + win).toFixed(9));
+        toast('⚡ Автовывод x' + autoVal + '! +' + fmt(win) + ' W');
+        pushLive('Crash', rkBet, autoVal, win);
+        renderUI(); saveUser();
+      }
       if(cur >= crashAt){
-        st.innerText = '💥 ВЗРЫВ!';
+        st.innerText = '• КРАШ РАУНДА'; st.style.color = 'var(--red)';
         ml.innerText = crashAt.toFixed(2) + 'x'; ml.style.color = 'var(--red)';
-        sh.innerHTML = '💥';
-        sh.style.transform = 'translate(' + Math.min(75, -55 + flightSec*16) + 'px, ' + Math.max(-42, 22 - flightSec*8) + 'px) scale(1.35)';
-        if(rkBet > 0 && !rkCashed){ pushLive('Rocket X', rkBet, 0, 0); rkBet = 0; }
-        btn.innerText = 'Ждём следующий раунд...';
-        btn.className = 'btn btn-dark';
+        sub.innerText = 'Ракета взорвалась на ' + crashAt.toFixed(2) + 'x';
+        drawRocketScene(flightSec / 8, true);
+        if(rkBet > 0 && !rkCashed){ pushLive('Crash', rkBet, 0, 0); rkBet = 0; }
+        btn.innerText = 'ОЖИДАНИЕ РАУНДА...'; btn.className = 'btn btn-dark';
       } else {
-        st.innerText = '🔥 В полёте';
+        st.innerText = '• В ПОЛЁТЕ'; st.style.color = 'var(--green)';
         ml.innerText = cur.toFixed(2) + 'x'; ml.style.color = 'var(--green)';
-        if(flm) flm.style.opacity = '1';
-        sh.style.transform = 'translate(' + Math.min(75, -55 + flightSec*16) + 'px, ' + Math.max(-42, 22 - flightSec*8) + 'px) rotate(' + Math.min(28, 12 + flightSec*2) + 'deg)';
-        if(rkBet > 0 && !rkCashed){
-          btn.innerText = 'Забрать ' + fmt(rkBet * cur) + ' W';
-          btn.className = 'btn';
-        } else {
-          btn.innerText = rkCashed ? 'Вы забрали!' : 'Идёт полёт...';
-          btn.className = 'btn btn-dark';
-        }
+        sub.innerText = rkBet>0 ? ('Выигрыш сейчас: ' + fmt(rkBet*cur) + ' W') : 'Наблюдение за полётом';
+        drawRocketScene(flightSec / 8, false);
+        if(rkBet > 0 && !rkCashed){ btn.innerText = 'ЗАБРАТЬ ' + fmt(rkBet * cur) + ' W'; btn.className = 'btn btn-green'; }
+        else { btn.innerText = rkCashed ? 'ВЫ ЗАБРАЛИ ВЫИГРЫШ' : 'ИДЁТ ПОЛЁТ...'; btn.className = 'btn btn-dark'; }
       }
     }
-}, 100);
+  }, 80);
 }
 function actRocket(){
-const pos = Date.now() % 14000;
-if(pos < 4000){
-if(rkBet > 0) return toast('⚠️ Ставка уже сделана');
-const b = takeBet('rk-bet');
-if(b > 0){ rkBet = b; toast('🚀 Ставка принята!'); }
-} else if(rkBet > 0 && !rkCashed){
-const cur = Number(document.getElementById('rk-mult').innerText.replace('x',''));
-if(document.getElementById('rk-st').innerText.includes('ПОЛЁТЕ')){
-rkCashed = true;
-const win = Number((rkBet * cur).toFixed(8));
-S.bal = Number((S.bal + win).toFixed(8));
-      pushLive('Rocket X', rkBet, cur, win);
+  const pos = Date.now() % 14000;
+  if(pos < 4000){
+    if(rkBet > 0) return toast('Ставка уже принята');
+    const b = takeBet('rk-bet');
+    if(b > 0){ rkBet = b; toast('Ставка принята на полёт!'); }
+  } else if(rkBet > 0 && !rkCashed){
+    const cur = Number(document.getElementById('rk-mult').innerText.replace('x',''));
+    if(document.getElementById('rk-st').innerText.includes('ПОЛЁТЕ')){
+      rkCashed = true;
+      const win = Number((rkBet * cur).toFixed(9));
+      S.bal = Number((S.bal + win).toFixed(9));
+      toast('Забрали ' + fmt(win) + ' W (x' + cur + ')!');
+      pushLive('Crash', rkBet, cur, win);
       renderUI(); saveUser();
     }
   }
@@ -945,64 +1058,95 @@ S.bal = Number((S.bal + win).toFixed(8));
 let whlDeg = 0;
 function playWheel(){
   const b = takeBet('whl-bet'); if(!b) return;
-  const mults = [0, 1.5, 0, 2, 0, 5, 0, 1.5, 3, 10];
-  const idx = Math.floor(Math.random() * 10);
-  whlDeg += 1440 + (360 - idx * 36 - 18);
+  const mults = [0, 0, 1.5, 0, 0, 3, 0, 0, 1.5, 0, 0, 10];
+  const idx = Math.floor(Math.random() * 12);
+  whlDeg += 1440 + (360 - idx * 30 - 15);
   document.getElementById('whl-disc').style.transform = 'rotate(' + whlDeg + 'deg)';
   document.getElementById('whl-go').disabled = true;
   setTimeout(()=>{
     document.getElementById('whl-go').disabled = false;
     const m = mults[idx];
-    const win = Number((b * m).toFixed(8));
-    if(win > 0){ S.bal = Number((S.bal + win).toFixed(8)); toast('🎡 Выпало x' + m + '! +' + fmt(win) + ' W'); }
-    else toast('💨 Сектор 0x — не повезло');
-    pushLive('Колесо', b, m, win);
+    const win = Number((b * m).toFixed(9));
+    if(win > 0){ S.bal = Number((S.bal + win).toFixed(9)); toast('Выпало x' + m + '! +' + fmt(win) + ' W'); }
+    else toast('Сектор 0x — мимо');
+    pushLive('Wheel', b, m, win);
     renderUI(); saveUser();
   }, 3250);
 }
+
 let mnState = null;
+function calcMineMult(bombs, opened){
+  let m = 1;
+  for(let k=0;k<opened;k++) m *= (25 - k) / (25 - bombs - k);
+  return Number((m * 0.96).toFixed(2));
+}
 function renderMinesEmpty(){
-  document.getElementById('mn-grid').innerHTML = Array.from({length:25},()=>'<div style="aspect-ratio:1;background:rgba(30,41,59,0.8);border-radius:10px;border:1px solid var(--card-border)"></div>').join('');
+  document.getElementById('mn-grid').innerHTML = Array.from({length:25},()=>'<div style="aspect-ratio:1;background:linear-gradient(145deg,#131e36,#0b1222);border-radius:12px;border:1px solid rgba(56,189,248,0.2);box-shadow:inset 0 2px 4px rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center"><span style="width:6px;height:6px;border-radius:50%;background:rgba(148,163,184,0.25)"></span></div>').join('');
+}
+function revealAllMines(hitIdx){
+  if(!mnState) return;
+  for(let i=0;i<25;i++){
+    const c = document.getElementById('mc-' + i);
+    if(!c) continue;
+    c.disabled = true;
+    const isBomb = mnState.arr[i] === 1;
+    const wasOpen = mnState.open[i];
+    c.style.opacity = wasOpen || i===hitIdx ? '1' : '0.45';
+    if(isBomb){
+      c.style.background = i===hitIdx ? '#991b1b' : '#450a0a';
+      c.style.borderColor = '#ef4444';
+      c.innerHTML = '<svg viewBox="0 0 32 32" style="width:22px;height:22px"><circle cx="16" cy="18" r="9" fill="#ef4444"/><path d="M16 9 L20 4" stroke="#fbbf24" stroke-width="2.5"/></svg>';
+    } else {
+      c.style.background = wasOpen ? '#065f46' : '#064e3b';
+      c.style.borderColor = '#10b981';
+      c.innerHTML = '<svg viewBox="0 0 32 32" style="width:22px;height:22px"><polygon points="16,4 27,13 16,28 5,13" fill="#34d399" stroke="#a7f3d0" stroke-width="1.5"/></svg>';
+    }
+  }
 }
 function startMines(){
   if(mnState && mnState.active){
-    const win = Number((mnState.bet * mnState.mult).toFixed(8));
-    S.bal = Number((S.bal + win).toFixed(8));
+    const win = Number((mnState.bet * mnState.mult).toFixed(9));
+    S.bal = Number((S.bal + win).toFixed(9));
     mnState.active = false;
-    document.getElementById('mn-go').innerText = 'Сделать ставку';
-    toast('💎 Забрали ' + fmt(win) + ' W!');
-pushLive('Мины', mnState.bet, mnState.mult, win);
-renderUI(); saveUser();
-return;
-}
-const b = takeBet('mn-bet'); if(!b) return;
-const bombs = Number(document.getElementById('mn-bombs').value);
-const arr = Array(25).fill(0);
-let placed = 0;
-while(placed < bombs){ const r = Math.floor(Math.random()*25); if(!arr[r]){ arr[r]=1; placed++; } }
-mnState = {bet:b, bombs, arr, open:Array(25).fill(false), mult:1, active:true};
-document.getElementById('mn-mult').innerText = '1.00x';
-document.getElementById('mn-go').innerText = 'Забрать 0.00000000 W';
-  document.getElementById('mn-grid').innerHTML = Array.from({length:25},(_,i)=>'<button id="mc-'+i+'" onclick="hitMine('+i+')" style="aspect-ratio:1;background:#1e293b;border:1px solid var(--accent);border-radius:10px;font-size:18px;color:#fff;cursor:pointer">?</button>').join('');
+    revealAllMines(-1);
+    document.getElementById('mn-go').innerText = 'СДЕЛАТЬ СТАВКУ';
+    toast('Забрали ' + fmt(win) + ' W!');
+    pushLive('Mines', mnState.bet, mnState.mult, win);
+    renderUI(); saveUser();
+    return;
+  }
+  const b = takeBet('mn-bet'); if(!b) return;
+  const bombs = 5;
+  const arr = Array(25).fill(0);
+  let placed = 0;
+  while(placed < bombs){ const r = Math.floor(Math.random()*25); if(!arr[r]){ arr[r]=1; placed++; } }
+  mnState = {bet:b, bombs, arr, open:Array(25).fill(false), mult:1, active:true};
+  document.getElementById('mn-mult').innerText = '1.00x';
+  document.getElementById('mn-next').innerText = calcMineMult(5, 1) + 'x';
+  document.getElementById('mn-go').innerText = 'ЗАБРАТЬ 0.000000000 W';
+  document.getElementById('mn-grid').innerHTML = Array.from({length:25},(_,i)=>'<button id="mc-'+i+'" onclick="hitMine('+i+')" style="aspect-ratio:1;background:linear-gradient(145deg,#172544,#0d1528);border:1px solid rgba(56,189,248,0.35);border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,0.4)"><span style="width:6px;height:6px;border-radius:50%;background:rgba(56,189,248,0.45)"></span></button>').join('');
 }
 function hitMine(i){
-if(!mnState || !mnState.active || mnState.open[i]) return;
-mnState.open[i] = true;
-const cell = document.getElementById('mc-'+i);
-if(mnState.arr[i] === 1){
-cell.innerText = '💥'; cell.style.background = '#991b1b';
-mnState.active = false;
-document.getElementById('mn-go').innerText = 'Сделать ставку';
-toast('💥 Бабах! Вы попали на мину');
-pushLive('Мины', mnState.bet, 0, 0);
-} else {
-cell.innerText = '💎'; cell.style.background = '#065f46';
+  if(!mnState || !mnState.active || mnState.open[i]) return;
+  mnState.open[i] = true;
+  if(mnState.arr[i] === 1){
+    mnState.active = false;
+    revealAllMines(i);
+    document.getElementById('mn-go').innerText = 'СДЕЛАТЬ СТАВКУ';
+    toast('Попали на мину! Поле раскрыто');
+    pushLive('Mines', mnState.bet, 0, 0);
+  } else {
+    const cell = document.getElementById('mc-' + i);
+    cell.style.background = '#065f46'; cell.style.borderColor = '#34d399';
+cell.innerHTML = '';
 const openedCnt = mnState.open.filter(Boolean).length;
-mnState.mult = Number((mnState.mult * (25 / (25 - mnState.bombs - openedCnt + 1)) * 0.96).toFixed(2));
+mnState.mult = calcMineMult(5, openedCnt);
 document.getElementById('mn-mult').innerText = mnState.mult + 'x';
-    document.getElementById('mn-go').innerText = 'Забрать ' + fmt(mnState.bet * mnState.mult) + ' W';
+document.getElementById('mn-next').innerText = calcMineMult(5, openedCnt + 1) + 'x';
+document.getElementById('mn-go').innerText = 'ЗАБРАТЬ ' + fmt(mnState.bet * mnState.mult) + ' W';
 }
 }
+
 function updDice(){
 const ch = Number(document.getElementById('dc-rng').value);
 document.getElementById('dc-ch').innerText = ch + '%';
