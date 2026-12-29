@@ -1189,53 +1189,52 @@ function playCoinflip(){
 }
 renderGamesHub();
 loadLive();
+
 function openGamePart2(id, back){
   const ar = document.getElementById('game-arena');
-
   if(id==='plinko'){
-    ar.innerHTML = back + `<div class="card">
-      <div class="card-title"><span>🔮 Плинко (8 рядов)</span></div>
-      <div style="background:rgba(9,13,26,0.9);border:1px solid var(--card-border);border-radius:16px;padding:12px;margin-bottom:10px;text-align:center">
-        <div id="pl-ball" style="font-size:24px;transition:transform .25s ease-out;margin-bottom:8px">🔮</div>
-        <div style="font-size:11px;color:var(--muted);letter-spacing:4px;line-height:1.4">• • •<br>• • • •<br>• • • • •<br>• • • • • •<br>• • • • • • •</div>
-        <div id="pl-slots" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px">
-          ${[5, 2, 1.2, 0.4, 1.2, 2, 5].map((m,i)=>`<div id="pls-${i}" style="background:rgba(56,189,248,0.18);border:1px solid var(--accent);border-radius:6px;padding:5px 0;font-size:10px;font-weight:900">${m}x</div>`).join('')}
-        </div>
-      </div>
-      ${betBoxHTML('pl','playPlinko()')}
-    </div>`;
+    const slots = [5, 2, 1.2, 0.4, 1.2, 2, 5].map((m,i)=>'<div id="pls-'+i+'" style="background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.4);border-radius:6px;padding:4px 0;font-size:10px;font-weight:800">'+m+'x</div>').join('');
+    ar.innerHTML = back + '<div class="card">' +
+      '<div class="card-title"><span>🔮 Плинко 3D</span></div>' +
+      '<div style="background:rgba(9,13,26,0.85);border-radius:14px;padding:12px;margin-bottom:10px;text-align:center">' +
+        '<div id="pl-ball" style="font-size:24px;transition:transform .45s">🟡</div>' +
+        '<div style="font-size:11px;color:var(--muted);margin:14px 0">• • • • •<br>• • • • • •<br>• • • • • • •</div>' +
+        '<div id="pl-slots" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">' + slots + '</div>' +
+      '</div>' +
+      betBoxHTML('pl','playPlinko()') +
+    '</div>';
   }
   else if(id==='towers'){
-    ar.innerHTML = back + `<div class="card">
-      <div class="card-title"><span>🏰 Башня (6 этажей)</span><span id="tw-mult" style="color:var(--green)">1.00x</span></div>
-      <div id="tw-grid" style="display:flex;flex-direction:column-reverse;gap:6px;margin-bottom:10px"></div>
-      ${betBoxHTML('tw','startTowers()')}
-    </div>`;
+    ar.innerHTML = back + '<div class="card">' +
+      '<div class="card-title"><span>🏰 Башня 3D</span><span id="tw-mult" style="color:var(--green)">1.00x</span></div>' +
+      '<div id="tw-grid" style="display:flex;flex-direction:column-reverse;gap:6px;margin-bottom:10px"></div>' +
+      betBoxHTML('tw','startTowers()') +
+    '</div>';
     renderTowersEmpty();
   }
   else if(id==='cases'){
-    ar.innerHTML = back + `<div class="card">
-      <div class="card-title"><span>📦 Крипто-Кейс Werccoin</span></div>
-      <div style="position:relative;overflow:hidden;height:74px;background:rgba(9,13,26,0.9);border:1px solid var(--gold);border-radius:14px;margin-bottom:10px;display:flex;align-items:center">
-        <div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--gold);z-index:5"></div>
-        <div id="cs-strip" style="display:flex;gap:8px;padding-left:50%;transition:transform 2.8s cubic-bezier(.12,.85,.2,1)"></div>
-      </div>
-      <div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:8px">Возможный дроп: 0.2x • 0.5x • 1.2x • 2.5x • 5x • 15x</div>
-      ${betBoxHTML('cs','playCase()')}
-    </div>`;
+    ar.innerHTML = back + '<div class="card">' +
+      '<div class="card-title"><span>🧰 Крипто-Кейсы</span></div>' +
+      '<div style="position:relative;overflow:hidden;height:66px;background:rgba(9,13,26,0.9);border-radius:12px;border:1px solid var(--card-border);margin-bottom:10px;display:flex;align-items:center">' +
+        '<div style="position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--gold);z-index:5"></div>' +
+        '<div id="cs-strip" style="display:flex;gap:8px;padding-left:50%;transition:transform 2.8s cubic-bezier(.12,.85,.2,1)"></div>' +
+      '</div>' +
+      '<div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:8px">Призы: 0.2x • 0.5x • 1.2x • 2.5x • 5x • 15x</div>' +
+      betBoxHTML('cs','playCase()') +
+    '</div>';
   }
   else if(id==='hilo'){
-    ar.innerHTML = back + `<div class="card">
-      <div class="card-title"><span>🃏 ХиЛо (Выше или Ниже)</span><span id="hl-mult" style="color:var(--green)">1.00x</span></div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin:12px 0">
-        <div id="hl-card" style="width:76px;height:106px;background:#fff;color:#0f172a;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,0.5)">7♠</div>
-      </div>
-      <div id="hl-ctrls" class="grid-2" style="display:none;margin-bottom:8px">
-        <button class="btn btn-green" onclick="guessHilo(1)">⬆️ Выше / Равно</button>
-        <button class="btn btn-red" onclick="guessHilo(-1)">⬇️ Ниже / Равно</button>
-      </div>
-      ${betBoxHTML('hl','startHilo()')}
-    </div>`;
+    ar.innerHTML = back + '<div class="card">' +
+      '<div class="card-title"><span>🃏 ХиЛо 3D</span><span id="hl-mult" style="color:var(--green)">1.00x</span></div>' +
+      '<div style="display:flex;align-items:center;justify-content:center;height:110px">' +
+        '<div id="hl-card" style="width:76px;height:104px;background:#fff;color:#0f172a;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,0.5)">A♠</div>' +
+      '</div>' +
+      '<div id="hl-ctrls" class="grid-2" style="display:none;margin-bottom:8px">' +
+        '<button class="btn btn-green" onclick="guessHilo(1)">Выше или равно ▲</button>' +
+        '<button class="btn btn-red" onclick="guessHilo(-1)">Ниже или равно ▼</button>' +
+      '</div>' +
+      betBoxHTML('hl','startHilo()') +
+    '</div>';
   }
   else if(id==='bj'){
     ar.innerHTML = back + '<div class="card" style="padding:12px">' +
