@@ -1525,11 +1525,9 @@ async function renderP2P(){
         </div>
         <input id="p2-req" class="inp" placeholder="Реквизиты (номер карты / телефон СБП / кошелёк)">
         <button class="btn btn-green" onclick="publishOrder()">Опубликовать ордер</button>
-      </div>
-    </div>`;
+            </div>`;
     return;
   }
-  </script><script>
   if(p2pView === 'market'){
     try{
       const r = await fetch(DB + '/wp_p2p_orders.json');
