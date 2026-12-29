@@ -735,7 +735,7 @@ function renderGamesHub(){
     '</div>'
   ).join('');
 }
-
+</script><script>
 async function pushLive(game, bet, mult, win){
   try{
     const item = {name:UNAME, game, mult:Number(mult.toFixed(2)), win:Number(win.toFixed(8)), t:Date.now()};
@@ -940,7 +940,6 @@ function closeGame(){
   clearInterval(window._rkTimer);
   renderGamesHub();
 }
-</script><script>
 let rkBet = 0, rkCashed = false, rkRoundId = 0;
 function drawRocketScene(prog, crashed){
   const c = document.getElementById('rk-cvs');
