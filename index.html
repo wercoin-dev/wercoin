@@ -1240,20 +1240,28 @@ function openGamePart2(id, back){
     </div>`;
   }
   else if(id==='bj'){
-    ar.innerHTML = back + `<div class="card">
-      <div class="card-title"><span>♠️ Блэкджек (21)</span></div>
-      <div style="background:rgba(6,78,59,0.35);border:1px solid rgba(16,185,129,0.35);border-radius:14px;padding:10px;margin-bottom:10px">
-        <div style="font-size:11px;color:var(--muted)">Дилер: <b id="bj-d-sc" style="color:#fff">0</b></div>
-        <div id="bj-d-cards" style="display:flex;gap:6px;min-height:44px;margin:4px 0 10px"></div>
-        <div style="font-size:11px;color:var(--muted)">Вы: <b id="bj-p-sc" style="color:var(--green)">0</b></div>
-        <div id="bj-p-cards" style="display:flex;gap:6px;min-height:44px;margin-top:4px"></div>
-      </div>
-      <div id="bj-acts" class="grid-2" style="display:none;margin-bottom:8px">
-        <button class="btn" onclick="bjHit()">➕ Ещё карту</button>
-        <button class="btn btn-green" onclick="bjStand()">✋ Хватит</button>
-      </div>
-      ${betBoxHTML('bj','startBJ()')}
-    </div>`;
+    ar.innerHTML = back + '<div class="card" style="padding:12px">' +
+      '<div style="background:radial-gradient(ellipse at top,#134e4a,#042f2e 65%,#021817);border:2px solid #2dd4bf;border-radius:20px 20px 90px 90px;padding:14px 12px 22px;margin-bottom:10px;position:relative;box-shadow:inset 0 0 28px rgba(0,0,0,0.75),0 10px 24px rgba(0,0,0,0.6)">' +
+        '<div style="text-align:center;font-size:11px;font-weight:800;color:#99f6e4;margin-bottom:4px">ДИЛЕР: <b id="bj-d-sc" style="color:#fff">0</b></div>' +
+        '<div id="bj-d-cards" style="display:flex;justify-content:center;gap:6px;min-height:54px;margin-bottom:10px"></div>' +
+        '<div style="text-align:center;font-weight:900;font-size:16px;letter-spacing:3px;color:rgba(45,212,191,0.35);margin:6px 0">BLACKJACK</div>' +
+        '<div style="width:42px;height:42px;margin:4px auto 10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fde047,#d97706);border:3px dashed #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#451a03;box-shadow:0 4px 12px rgba(0,0,0,0.6)">W</div>' +
+        '<div id="bj-p-cards" style="display:flex;justify-content:center;gap:6px;min-height:54px;margin-bottom:4px"></div>' +
+        '<div style="text-align:center;font-size:11px;font-weight:800;color:#99f6e4">ВЫ: <b id="bj-p-sc" style="color:#34d399">0</b></div>' +
+      '</div>' +
+      '<div id="bj-acts" class="grid-2" style="display:none;margin-bottom:8px">' +
+        '<button class="btn" onclick="bjHit()">+ ЕЩЁ КАРТУ</button>' +
+        '<button class="btn btn-green" onclick="bjStand()">ХВАТИТ</button>' +
+      '</div>' +
+      '<input id="bj-bet" class="inp" type="number" step="0.000000001" value="0.000000100" style="margin-bottom:8px">' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px">' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'bj-bet\',0.5)">/2</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'bj-bet\',2)">x2</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'bj-bet\',\'min\')">MIN</button>' +
+        '<button class="btn btn-sm btn-dark" onclick="setBet(\'bj-bet\',\'max\')">MAX</button>' +
+      '</div>' +
+      '<button id="bj-go" class="btn btn-green" style="width:100%;padding:13px;font-size:15px" onclick="startBJ()">РАЗДАТЬ</button>' +
+    '</div>';
   }
 }
 
@@ -1523,42 +1531,39 @@ async function renderP2P(){
     </div>`;
     return;
   }
-
   if(p2pView === 'market'){
     try{
-      const r = await fetch(`${DB}/wp_p2p_orders.json`);
+      const r = await fetch(DB + '/wp_p2p_orders.json');
       const data = await r.json() || {};
       const list = Object.entries(data).map(([id,o])=>({id,...o})).filter(o=>o.active && o.max > 0).reverse();
       if(!list.length){
-        body.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px">Активных объявлений пока нет. Стань первым продавцом во вкладке «Продать»!</div>`;
+        body.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px">Активных объявлений пока нет. Стань первым продавцом во вкладке «Продать»!</div>';
         return;
       }
       body.innerHTML = list.map(o=>{
         const cObj = COLORS.find(x=>x.id===o.col) || COLORS[0];
         const sObj = SKINS.find(x=>x.id===o.skin) || SKINS[0];
-        const banksHTML = (o.banks||[]).map(b=>`<span style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.35);padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700">${b}</span>`).join(' ');
+        const banksHTML = (o.banks||[]).map(b=>'<span style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.35);padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700">' + b + '</span>').join(' ');
         const isMine = o.sellerId === UID;
-        return `<div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-            <div style="display:flex;align-items:center;gap:6px">
-              <span class="mini-coin" style="width:20px;height:20px;font-size:10px;margin:0;background:${sObj.bg}">W</span>
-              <b style="font-size:13px;color:${cObj.hex}">${o.sellerName}</b>
-            </div>
-            <div style="text-align:right">
-              <div style="font-size:10px;color:var(--muted)">Цена за 1 000 W</div>
-              <b style="font-size:15px;color:var(--green)">${o.price} ₽</b>
-            </div>
-          </div>
-          <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Лимиты: <b style="color:#fff">${fmt(o.min)} — ${fmt(o.max)} W</b></div>
-          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px">${banksHTML}</div>
-          ${isMine
-            ? `<button class="btn btn-sm btn-red" style="width:100%" onclick="cancelOrder('${o.id}')">Снять моё объявление</button>`
-            : `<div style="display:flex;gap:6px">
-                <input id="buy-amt-${o.id}" class="inp" type="number" step="0.00000001" placeholder="Сколько W купить">
-                <button class="btn btn-sm btn-green" onclick="startDeal('${o.id}')">Купить</button>
-              </div>`
-          }
-        </div>`;
+        return '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+            '<div style="display:flex;align-items:center;gap:6px">' +
+              '<span class="mini-coin" style="width:20px;height:20px;font-size:10px;margin:0;background:' + sObj.bg + '">W</span>' +
+              '<b style="font-size:13px;color:' + cObj.hex + '">' + o.sellerName + '</b>' +
+            '</div>' +
+            '<div style="text-align:right">' +
+              '<div style="font-size:10px;color:var(--muted)">Цена за 1 000 W</div>' +
+              '<b style="font-size:15px;color:var(--green)">' + o.price + ' ₽</b>' +
+            '</div>' +
+          '</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-bottom:6px">В резерве (Escrow): <b style="color:#fff">' + fmt(o.min) + ' – ' + fmt(o.max) + ' W</b></div>' +
+          '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px">' + banksHTML + '</div>' +
+          (isMine
+            ? '<button class="btn btn-sm btn-red" style="width:100%" onclick="cancelOrder(\'' + o.id + '\')">Снять ордер (вернуть W)</button>'
+            : '<div id="rub-calc-' + o.id + '" style="font-size:11px;color:var(--accent);margin-bottom:4px">К оплате: 0.00 ₽</div>' +
+              '<div style="display:flex;gap:6px"><input id="buy-amt-' + o.id + '" class="inp" type="number" step="0.000000001" placeholder="Сколько W купить" oninput="document.getElementById(\'rub-calc-' + o.id + '\').innerText=\'К оплате: \'+((Number(this.value)||0)/1000*' + o.price + ').toFixed(2)+\' ₽\'"><button class="btn btn-sm btn-green" onclick="startDeal(\'' + o.id + '\')">Купить</button></div>'
+          ) +
+        '</div>';
       }).join('');
     }catch(e){ body.innerHTML = '<div class="card">Ошибка загрузки рынка</div>'; }
     return;
@@ -1566,53 +1571,55 @@ async function renderP2P(){
 
   if(p2pView === 'deals'){
     try{
-      const r = await fetch(`${DB}/wp_p2p_deals.json`);
+      const r = await fetch(DB + '/wp_p2p_deals.json');
       const data = await r.json() || {};
       const myDeals = Object.entries(data).map(([id,d])=>({id,...d})).filter(d=>d.buyerId===UID || d.sellerId===UID).reverse();
       if(!myDeals.length){
-        body.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px">У вас пока нет P2P-сделок.</div>`;
+        body.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13px">У вас пока нет P2P-сделок.</div>';
         return;
       }
       body.innerHTML = myDeals.map(d=>{
         const isBuyer = d.buyerId === UID;
         const rub = ((d.amount / 1000) * d.price).toFixed(2);
+        const leftMs = (d.t + 900000) - Date.now();
         let statusBadge = '', actionBtn = '';
         if(d.status === 'wait_pay'){
-          statusBadge = '<span style="color:var(--gold);font-weight:800">⏳ Ожидает оплаты покупателем</span>';
-          if(isBuyer){
-            actionBtn = `
-              <div style="background:rgba(9,13,26,0.9);padding:8px;border-radius:10px;font-size:12px;margin:8px 0;border:1px dashed var(--accent)">
-                Переведите <b>${rub} ₽</b> по реквизитам (${(d.banks||[]).join(', ')}):<br>
-                <b style="color:var(--accent);user-select:all">${d.req}</b>
-              </div>
-              <button class="btn btn-green" style="width:100%" onclick="markPaid('${d.id}')">✅ Я оплатил</button>
-            `;
+          if(leftMs <= 0){
+            statusBadge = '<span style="color:var(--red);font-weight:800">⏰ Истекло время (15:00)</span>';
+          } else {
+            const mm = String(Math.floor(leftMs/60000)).padStart(2,'0');
+            const ss = String(Math.floor((leftMs%60000)/1000)).padStart(2,'0');
+            statusBadge = '<span style="color:var(--gold);font-weight:800">⏱️ ' + mm + ':' + ss + ' • Ожидает оплаты</span>';
+            if(isBuyer){
+              actionBtn = '<div style="background:rgba(9,13,26,0.9);padding:8px;border-radius:10px;font-size:12px;margin:8px 0;border:1px dashed var(--accent)">Переведите <b>' + rub + ' ₽</b> по реквизитам (' + (d.banks||[]).join(', ') + '):<br><b style="color:var(--accent);user-select:all">' + d.req + '</b></div>' +
+                '<button class="btn btn-green" style="width:100%" onclick="markPaid(\'' + d.id + '\')">✅ Я оплатил</button>';
+            }
           }
         } else if(d.status === 'paid'){
           statusBadge = '<span style="color:var(--accent);font-weight:800">💸 Покупатель отметил оплату</span>';
           if(!isBuyer){
-            actionBtn = `
-              <div style="font-size:11px;color:var(--muted);margin:6px 0">Проверьте поступление <b>${rub} ₽</b> на ваш счёт и подтвердите перевод монет:</div>
-              <button class="btn btn-green" style="width:100%" onclick="confirmRelease('${d.id}')">🔓 Подтвердить получение и отпустить W</button>
-            `;
+            actionBtn = '<div style="font-size:11px;color:var(--muted);margin:6px 0">Проверьте поступление <b>' + rub + ' ₽</b> на ваш счёт и отпустите монеты из резерва:</div>' +
+              '<button class="btn btn-green" style="width:100%" onclick="confirmRelease(\'' + d.id + '\')">🔓 Подтвердить и отпустить W</button>';
           } else {
-            actionBtn = `<div style="font-size:11px;color:var(--muted);margin-top:6px">Ожидаем подтверждения от продавца <b>${d.sellerName}</b>...</div>`;
+            actionBtn = '<div style="font-size:11px;color:var(--muted);margin-top:6px">Ожидаем подтверждения от продавца <b>' + d.sellerName + '</b>...</div>';
           }
         } else if(d.status === 'done'){
           statusBadge = '<span style="color:var(--green);font-weight:800">✅ Сделка завершена</span>';
         }
-        return `<div class="card">
-          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
-            <span>${isBuyer ? 'Покупка у <b>'+d.sellerName+'</b>' : 'Продажа для <b>'+d.buyerName+'</b>'}</span>
-            ${statusBadge}
-          </div>
-          <div style="font-size:13px;margin-bottom:4px">Сумма: <b>${fmt(d.amount)} W</b> • К оплате: <b style="color:var(--green)">${rub} ₽</b></div>
-          ${actionBtn}
-        </div>`;
+        return '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">' +
+            '<span>' + (isBuyer ? 'Покупка у <b>'+d.sellerName+'</b>' : 'Продажа для <b>'+d.buyerName+'</b>') + '</span>' +
+            statusBadge +
+          '</div>' +
+          '<div style="font-size:13px;margin-bottom:4px">Сумма: <b>' + fmt(d.amount) + ' W</b> • К оплате: <b style="color:var(--green)">' + rub + ' ₽</b></div>' +
+          actionBtn +
+        '</div>';
       }).join('');
     }catch(e){ body.innerHTML = '<div class="card">Ошибка загрузки сделок</div>'; }
   }
 }
+clearInterval(window._p2pTick);
+window._p2pTick = setInterval(()=>{ if(p2pView==='deals' && document.getElementById('tab-p2p').classList.contains('act')) renderP2P(); }, 1000);
 
 async function publishOrder(){
   const price = Number(document.getElementById('p2-price').value);
@@ -1620,39 +1627,48 @@ async function publishOrder(){
   const max = Number(document.getElementById('p2-max').value);
   const req = document.getElementById('p2-req').value.trim();
   if(!price || price<=0 || !min || !max || min>max || !req) return toast('❌ Заполните все поля корректно');
-  if(S.bal < max) return toast('❌ На балансе меньше W, чем Макс. лимит');
+  if(S.bal < max) return toast('❌ Недостаточно W для заморозки в ордер');
+  S.bal = Number((S.bal - max).toFixed(9));
+  renderUI(); saveUser();
   const order = {
     sellerId: UID, sellerName: UNAME, col: S.col, skin: S.skin,
-    price, min: Number(min.toFixed(8)), max: Number(max.toFixed(8)),
+    price, min: Number(min.toFixed(9)), max: Number(max.toFixed(9)),
     banks: p2pSelBanks, req, active: true, t: Date.now()
   };
-  await fetch(`${DB}/wp_p2p_orders.json`, {method:'POST', body: JSON.stringify(order)});
-  toast('📢 Объявление опубликовано на P2P!');
+  await fetch(DB + '/wp_p2p_orders.json', {method:'POST', body: JSON.stringify(order)});
+  toast('🔒 ' + fmt(max) + ' W заморожены в ордере!');
   p2pView = 'market';
   renderP2P();
 }
 
 async function cancelOrder(id){
-  await fetch(`${DB}/wp_p2p_orders/${id}.json`, {method:'DELETE'});
-  toast('🗑️ Объявление снято');
+  const r = await fetch(DB + '/wp_p2p_orders/' + id + '.json');
+  const o = await r.json();
+  if(o && o.sellerId === UID && o.max > 0){
+    S.bal = Number((S.bal + Number(o.max)).toFixed(9));
+    renderUI(); saveUser();
+  }
+  await fetch(DB + '/wp_p2p_orders/' + id + '.json', {method:'DELETE'});
+  toast('🗑️ Ордер снят, резерв возвращён на баланс');
   renderP2P();
 }
 
 async function startDeal(orderId){
   const inp = document.getElementById('buy-amt-'+orderId);
-  const amt = Number(Number(inp.value).toFixed(8));
-  const r = await fetch(`${DB}/wp_p2p_orders/${orderId}.json`);
+  const amt = Number(Number(inp.value).toFixed(9));
+  const r = await fetch(DB + '/wp_p2p_orders/' + orderId + '.json');
   const o = await r.json();
   if(!o || !o.active) return toast('❌ Объявление уже неактивно');
-  if(!amt || amt < o.min || amt > o.max) return toast(`❌ Введите сумму от ${fmt(o.min)} до ${fmt(o.max)} W`);
-
+  if(!amt || amt < o.min || amt > o.max) return toast('❌ Введите сумму от ' + fmt(o.min) + ' до ' + fmt(o.max) + ' W');
+  const rem = Number((o.max - amt).toFixed(9));
+  await fetch(DB + '/wp_p2p_orders/' + orderId + '.json', {method:'PATCH', body: JSON.stringify({max: rem, active: rem >= o.min})});
   const deal = {
     orderId, sellerId: o.sellerId, sellerName: o.sellerName,
     buyerId: UID, buyerName: UNAME, amount: amt, price: o.price,
     banks: o.banks, req: o.req, status: 'wait_pay', t: Date.now()
   };
-  await fetch(`${DB}/wp_p2p_deals.json`, {method:'POST', body: JSON.stringify(deal)});
-    toast('🤝 Сделка открыта! Оплатите и нажмите «Я оплатил»');
+  await fetch(DB + '/wp_p2p_deals.json', {method:'POST', body: JSON.stringify(deal)});
+  toast('⏱️ Сделка открыта! У вас 15:00 на оплату');
   p2pView = 'deals';
   renderP2P();
 }
