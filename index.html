@@ -1318,13 +1318,15 @@ function startTowers(){
 }
 function drawTowers(){
   const g = document.getElementById('tw-grid');
-  g.innerHTML = Array.from({length:6},(_,r)=>{
+    g.innerHTML = Array.from({length:6},(_,r)=>{
     const cur = twState && twState.active && twState.row === r;
-    return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${[0,1,2].map(c=>{
-      let txt = r < twState.row ? (twState.mines[r]===c?'💣':'💎') : (cur?'❓':'');
-      let bg = r < twState.row ? (twState.mines[r]===c?'#7f1d1d':'#065f46') : (cur?'#1e293b':'rgba(15,23,42,0.7)');
-      return `<button ${cur?'':'disabled'} onclick="pickTower(${r},${c})" style="height:36px;background:${bg};border:1px solid ${cur?'var(--accent)':'var(--card-border)'};border-radius:8px;color:#fff;font-size:15px;cursor:pointer">${txt}</button>`;
-    }).join('')}</div>`;
+    const cols = [0,1,2].map(c=>{
+      const txt = r < twState.row ? (twState.mines[r]===c ? '💣' : '💎') : (cur ? '?' : '');
+      const bg = r < twState.row ? (twState.mines[r]===c ? '#7f1d1d' : '#065f46') : (cur ? '#1e293b' : 'rgba(15,23,42,0.7)');
+      const brd = cur ? 'var(--accent)' : 'var(--card-border)';
+      return '<button ' + (cur?'':'disabled') + ' onclick="pickTower(' + r + ',' + c + ')" style="height:36px;background:' + bg + ';border:1px solid ' + brd + ';border-radius:8px;color:#fff;font-size:15px;cursor:pointer">' + txt + '</button>';
+    }).join('');
+    return '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">' + cols + '</div>';
   }).join('');
 }
 function pickTower(r, c){
@@ -1680,16 +1682,12 @@ async function confirmRelease(dealId){
   const r = await fetch(DB + '/wp_p2p_deals/' + dealId + '.json');
   const d = await r.json();
   if(!d || d.status !== 'paid' || d.sellerId !== UID) return;
-  if(S.bal < d.amount) return toast('❌ Недостаточно W на балансе для завершения сделки');
-
-  S.bal = Number((S.bal - d.amount).toFixed(8));
-  renderUI(); saveUser();
-
-  const br = await fetch(DB + '/wp_users/' + d.buyerId + '/bal.json');
+    const br = await fetch(DB + '/wp_users/' + d.buyerId + '/bal.json');
   const bBal = Number(await br.json()) || 0;
   await fetch(DB + '/wp_users/' + d.buyerId + '/bal.json', {
-    method:'PUT', body: JSON.stringify(Number((bBal + d.amount).toFixed(8)))
+    method:'PUT', body: JSON.stringify(Number((bBal + d.amount).toFixed(9)))
   });
+
   await fetch(DB + '/wp_p2p_deals/' + dealId + '/status.json', {method:'PUT', body: JSON.stringify('done')});
   toast('🎉 Сделка завершена! ' + fmt(d.amount) + ' W отправлены покупателю');
   renderP2P();
